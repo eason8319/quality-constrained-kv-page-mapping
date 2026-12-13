@@ -35,5 +35,5 @@
 
 ## 4. 项目导航
 
-- [项目总规划（2.0 两阶段版）](../README.md)
+- [项目总规划](../README.md)
 - [Phase 2: Dedicated Read/Write Hardware Architecture](../hw-architecture/README.md)
