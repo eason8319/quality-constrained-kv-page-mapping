@@ -1,0 +1,101 @@
+experiment: EXP-17_4090_warmup_patch
+baseline: runs/EXP-16_fair_kernel_protocol_and_dispatch_ablation_4090/metrics.json
+sha256: {runs/EXP-16_fair_kernel_protocol_and_dispatch_ablation_4090/metrics.json: 135d0a2a1ff1ddfdbdfe0eae7ef19f1a01650bf6fbb275bfedb92f66ed37b211,
+  exp15_bundle.json: 99ec015cd1e76ed40fedeb0856fadf430811340290b62502f27f6e3f04785d53, exp_16_engine.py: 4db71f170804131aa985b2eaf4e1cf7e37c338322c0ba65921093a3c8525074e,
+  exp_16_kernels.py: 275149c5d0d59c98dcbd9258845ccedd0b69d54e812d2a9e78485a7d6ef5bb00, exp_16_m0.py: a9b3a86980fd4c5d7bd63abb75283c688b10f5f03c166698ff747eb5a648abed,
+  exp_16_measure.py: 0d7b7a5f11c92dc7a14f8c8d31148fd9a8a06ace4b04ff4592bdd9a86f5652ff, exp_16_precompile.py: e21e2f0a97d4614566aa37593fe5a7ddd780b64320cb94d66b763ffe11ea5bf3,
+  exp_16_run.py: 398277fe928828a53558bb7d46bdb43c3cb465dea526a936e92354f8632ad011, exp_17_4090_warmup_patch.py: b7fd01460354022eec519c00f635e17bc594316b66c83b805146a5bd3246fceb,
+  exp_17_measure.py: 135a913fbfd581838e0b434a587ef76330a97067b34a7ea9c4bc3acf713a11aa, exp_17_results.py: eb986ff15335dec031b0ca25130ad948f8becf40586784db0b85f316b71eec68}
+hardware: {uuid: GPU-a8874449-9b48-cff8-b5fb-0c32c5a81afb, name: NVIDIA GeForce RTX 4090, sm: 89, memory_bytes: 25386352640,
+  cap_bytes: 25232932864, torch: 2.5.1+cu121, transformers: 5.14.1, triton: 3.1.0, cuda: '12.1', memory_clock_kHz: 10501000,
+  memory_bus_bits: 384, peak_GB_s: 1008.096}
+seed: 42
+dtype: torch.bfloat16
+weights_frozen: true
+L_page: 128
+W: 1
+g: 128
+allow_bf16_reduced_precision_reduction: true
+format: BF16_32b SoA
+K: channel
+V: token
+budget: '3.000'
+lut_source: EXP-12 B3 NLGN_Unverified, four books x R=8, W=1. Frozen main-model layouts from EXP-14, 14B from EXP-12
+  LUTs.
+split: EXP-11 Dev_Val PG-19
+test_split_touched: false
+enable_thinking: false
+stage_a_rerun: false
+book0_rerun: false
+models:
+  qwen3:
+    name: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    shape: [36, 2, 8]
+    GQA: 4
+    head_dim: 128
+    enable_thinking: false
+    repo_id: Qwen/Qwen3-8B
+  qwen:
+    name: Qwen2.5-7B-Instruct
+    shape: [28, 2, 4]
+    head_dim: 128
+    GQA: 7
+    revision: a09a35458c702b33eeacc393d103063234e8bc28
+    repo_id: Qwen/Qwen2.5-7B-Instruct
+  llama:
+    name: Llama-3.1-8B-Instruct
+    shape: [32, 2, 8]
+    head_dim: 128
+    GQA: 4
+    revision: 0e9e39f249a16976918f6564b8830bc894c89659
+    repo_id: meta-llama/Llama-3.1-8B-Instruct
+  mistral:
+    name: mistralai/Mistral-7B-Instruct-v0.3
+    shape: [32, 2, 8]
+    head_dim: 128
+    GQA: 4
+    revision: c170c708c41dac9275d15a8fff4eca08d52bab71
+    repo_id: mistralai/Mistral-7B-Instruct-v0.3
+model_paths: {qwen3: /cluster/home/zengy/hf-cache/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218,
+  qwen: /cluster/home/zengy/workspace/EXP-01_gate0/model, llama: /cluster/home/zengy/hf-cache/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659,
+  mistral: /cluster/home/zengy/hf-cache/hub/models--mistralai--Mistral-7B-Instruct-v0.3/snapshots/c170c708c41dac9275d15a8fff4eca08d52bab71}
+rule1: [qwen3/16384/4, qwen3/4096/16, qwen/16384/4, qwen/16384/16, qwen/4096/16, llama/16384/4, llama/4096/16, mistral/16384/4,
+  mistral/4096/16]
+rule2: [qwen3/16384/1, qwen3/16384/4, qwen3/4096/4, qwen/16384/1, qwen/16384/4, qwen/16384/16, qwen/4096/1, qwen/4096/4,
+  llama/16384/1, llama/16384/4, llama/4096/1, llama/4096/4, mistral/16384/1, mistral/16384/4, mistral/4096/4, mistral/4096/16]
+PPS: [1, 2, 4, 8]
+modes:
+  Unconstrained: [Cartesian_Hoisted, Factored_Hoisted, Split, FusedLUT]
+  Shared_PA: [Cartesian_Hoisted, Factored_Hoisted, 2bucket, FusedLUT]
+  BF16_Dense: [Dense]
+dense_num_stages: 2
+dense_num_warps: 4
+decode_steps: 256
+protocol:
+  triple: [USD, SDU, DUS, SUD, UDS, DSU]
+  dual: [US, SU, SU, US]
+  warm_order: round + reverse(round)
+  warm_seconds: 0.35
+  warm_replays_per_sync: 4
+  scan: Cartesian_Hoisted or BF16_Dense PPS=1 warmup, Random(42), median of 5
+  fill: 1 real decode per resident method if attention only, discard timings
+  seal_counts: {U: 2, S: 2, D: 0}
+  attention: [hot, clear_128MiB]
+  clock_gap: 100 * (pooled U MHz / pooled S MHz - 1), NVML 10 ms and endpoints
+  max_abs_gap_pct: 2
+  target_abs_gap_pct: 0.5
+  max_groups: 3
+  cool_C: [78, 73]
+  repeat_cool_C: [74, 69]
+  pivot_cool_C: [69, 64]
+  reversal_removed: qwen/16384/1 hot U/S >= 1
+safety_limit_s: 3600
+completed: true
+jobs: ['32162']
+device_peak_bytes: 23258791936
+start_utc: '2026-12-04T13:01:07.215145+00:00'
+seconds: 2695.1467334227636
+checks: {frozen_hashes: true, warm_scans: true, e2e: true, attention: true}
+decision: Go
+end_utc: '2026-12-04T13:46:01.392547+00:00'

@@ -1,0 +1,1052 @@
+{
+  "reanchors": {
+    "qwen-A": {
+      "Head_b": [
+        {
+          "anchor_target_bpe": 2.25,
+          "anchor_actual_bpe": 2.25,
+          "next_target_bpe": 2.375,
+          "cal_kld": 0.06668354314751923,
+          "cal_max_sample_share": 0.1166507532863488,
+          "tested_pairs": 672,
+          "track_pairs": 224,
+          "shared_round0": true,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.375": false
+          }
+        },
+        {
+          "anchor_target_bpe": 2.375,
+          "anchor_actual_bpe": 2.375,
+          "next_target_bpe": 2.625,
+          "cal_kld": 0.023013906087726355,
+          "cal_max_sample_share": 0.0955909664255304,
+          "tested_pairs": 210,
+          "track_pairs": 210,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.500": false,
+            "2.625": false
+          }
+        },
+        {
+          "anchor_target_bpe": 2.625,
+          "anchor_actual_bpe": 2.625,
+          "next_target_bpe": 3.0,
+          "cal_kld": 0.00957679029670544,
+          "cal_max_sample_share": 0.08164575411233412,
+          "tested_pairs": 182,
+          "track_pairs": 182,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.750": false,
+            "3.000": false
+          }
+        },
+        {
+          "anchor_target_bpe": 3.0,
+          "anchor_actual_bpe": 3.0,
+          "next_target_bpe": 3.25,
+          "cal_kld": 0.0050315555854467675,
+          "cal_max_sample_share": 0.09934694913075384,
+          "tested_pairs": 140,
+          "track_pairs": 140,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "3.250": false
+          }
+        },
+        {
+          "anchor_target_bpe": 3.25,
+          "anchor_actual_bpe": 3.25,
+          "next_target_bpe": 3.625,
+          "cal_kld": 0.003407606913242489,
+          "cal_max_sample_share": 0.09896442126293047,
+          "tested_pairs": 112,
+          "track_pairs": 112,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "3.375": false,
+            "3.625": false
+          }
+        }
+      ],
+      "Head_g": [
+        {
+          "anchor_target_bpe": 2.25,
+          "anchor_actual_bpe": 2.25,
+          "next_target_bpe": 2.375,
+          "cal_kld": 0.06668354314751923,
+          "cal_max_sample_share": 0.1166507532863488,
+          "tested_pairs": 672,
+          "track_pairs": 448,
+          "shared_round0": true,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.375": false
+          }
+        },
+        {
+          "anchor_target_bpe": 2.375,
+          "anchor_actual_bpe": 2.375,
+          "next_target_bpe": 2.625,
+          "cal_kld": 0.02658038807567209,
+          "cal_max_sample_share": 0.12245074150068327,
+          "tested_pairs": 362,
+          "track_pairs": 362,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.500": false,
+            "2.625": false
+          }
+        },
+        {
+          "anchor_target_bpe": 2.625,
+          "anchor_actual_bpe": 2.625,
+          "next_target_bpe": 3.0,
+          "cal_kld": 0.021830541314557195,
+          "cal_max_sample_share": 0.10150872115783265,
+          "tested_pairs": 204,
+          "track_pairs": 204,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.750": true,
+            "3.000": false
+          }
+        }
+      ],
+      "Head_joint": [
+        {
+          "anchor_target_bpe": 2.25,
+          "anchor_actual_bpe": 2.25,
+          "next_target_bpe": 2.375,
+          "cal_kld": 0.06668354314751923,
+          "cal_max_sample_share": 0.1166507532863488,
+          "tested_pairs": 672,
+          "track_pairs": 672,
+          "shared_round0": true,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.375": false
+          }
+        },
+        {
+          "anchor_target_bpe": 2.375,
+          "anchor_actual_bpe": 2.375,
+          "next_target_bpe": 2.625,
+          "cal_kld": 0.0210379168856889,
+          "cal_max_sample_share": 0.10456143682684158,
+          "tested_pairs": 611,
+          "track_pairs": 611,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.500": false,
+            "2.625": false
+          }
+        },
+        {
+          "anchor_target_bpe": 2.625,
+          "anchor_actual_bpe": 2.625,
+          "next_target_bpe": 3.0,
+          "cal_kld": 0.01020791454357095,
+          "cal_max_sample_share": 0.08902593565029343,
+          "tested_pairs": 511,
+          "track_pairs": 511,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.750": false,
+            "3.000": false
+          }
+        },
+        {
+          "anchor_target_bpe": 3.0,
+          "anchor_actual_bpe": 3.0,
+          "next_target_bpe": 3.25,
+          "cal_kld": 0.00536270703014452,
+          "cal_max_sample_share": 0.07965328112288723,
+          "tested_pairs": 309,
+          "track_pairs": 309,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "3.250": false
+          }
+        },
+        {
+          "anchor_target_bpe": 3.25,
+          "anchor_actual_bpe": 3.25,
+          "next_target_bpe": 3.625,
+          "cal_kld": 0.003938726746127941,
+          "cal_max_sample_share": 0.08485825589806045,
+          "tested_pairs": 220,
+          "track_pairs": 220,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "3.375": false,
+            "3.625": false
+          }
+        }
+      ]
+    },
+    "qwen-B": {
+      "Head_b": [
+        {
+          "anchor_target_bpe": 2.25,
+          "anchor_actual_bpe": 2.25,
+          "next_target_bpe": 2.375,
+          "cal_kld": 0.1886743958098691,
+          "cal_max_sample_share": 0.3189652240407208,
+          "tested_pairs": 672,
+          "track_pairs": 224,
+          "shared_round0": true,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.375": false
+          }
+        },
+        {
+          "anchor_target_bpe": 2.375,
+          "anchor_actual_bpe": 2.375,
+          "next_target_bpe": 2.625,
+          "cal_kld": 0.005558256471472159,
+          "cal_max_sample_share": 0.7714930164158018,
+          "tested_pairs": 210,
+          "track_pairs": 210,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.500": false,
+            "2.625": false
+          }
+        },
+        {
+          "anchor_target_bpe": 2.625,
+          "anchor_actual_bpe": 2.625,
+          "next_target_bpe": 3.0,
+          "cal_kld": 0.0002519980245451322,
+          "cal_max_sample_share": 0.993174383056447,
+          "tested_pairs": 182,
+          "track_pairs": 182,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.750": false,
+            "3.000": false
+          }
+        },
+        {
+          "anchor_target_bpe": 3.0,
+          "anchor_actual_bpe": 3.0,
+          "next_target_bpe": 3.25,
+          "cal_kld": 0.0011473314566039865,
+          "cal_max_sample_share": 0.9985041688062495,
+          "tested_pairs": 140,
+          "track_pairs": 140,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "3.250": false
+          }
+        },
+        {
+          "anchor_target_bpe": 3.25,
+          "anchor_actual_bpe": 3.25,
+          "next_target_bpe": 3.625,
+          "cal_kld": 0.000692827127137253,
+          "cal_max_sample_share": 0.9987569680041587,
+          "tested_pairs": 112,
+          "track_pairs": 112,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "3.375": false,
+            "3.625": false
+          }
+        }
+      ],
+      "Head_g": [
+        {
+          "anchor_target_bpe": 2.25,
+          "anchor_actual_bpe": 2.25,
+          "next_target_bpe": 2.375,
+          "cal_kld": 0.1886743958098691,
+          "cal_max_sample_share": 0.3189652240407208,
+          "tested_pairs": 672,
+          "track_pairs": 448,
+          "shared_round0": true,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.375": false
+          }
+        },
+        {
+          "anchor_target_bpe": 2.375,
+          "anchor_actual_bpe": 2.375,
+          "next_target_bpe": 2.625,
+          "cal_kld": 0.08391094401608701,
+          "cal_max_sample_share": 0.38236182977663274,
+          "tested_pairs": 344,
+          "track_pairs": 344,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.500": false,
+            "2.625": false
+          }
+        },
+        {
+          "anchor_target_bpe": 2.625,
+          "anchor_actual_bpe": 2.625,
+          "next_target_bpe": 3.0,
+          "cal_kld": 0.024308564804087496,
+          "cal_max_sample_share": 0.6272312567132315,
+          "tested_pairs": 192,
+          "track_pairs": 192,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.750": true,
+            "3.000": false
+          }
+        }
+      ],
+      "Head_joint": [
+        {
+          "anchor_target_bpe": 2.25,
+          "anchor_actual_bpe": 2.25,
+          "next_target_bpe": 2.375,
+          "cal_kld": 0.1886743958098691,
+          "cal_max_sample_share": 0.3189652240407208,
+          "tested_pairs": 672,
+          "track_pairs": 672,
+          "shared_round0": true,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.375": false
+          }
+        },
+        {
+          "anchor_target_bpe": 2.375,
+          "anchor_actual_bpe": 2.375,
+          "next_target_bpe": 2.625,
+          "cal_kld": 0.0008082452883013645,
+          "cal_max_sample_share": 0.7344600849600108,
+          "tested_pairs": 581,
+          "track_pairs": 581,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.500": false,
+            "2.625": false
+          }
+        },
+        {
+          "anchor_target_bpe": 2.625,
+          "anchor_actual_bpe": 2.625,
+          "next_target_bpe": 3.0,
+          "cal_kld": 0.025251711100937935,
+          "cal_max_sample_share": 0.9999414196620179,
+          "tested_pairs": 462,
+          "track_pairs": 462,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.750": false,
+            "3.000": false
+          }
+        },
+        {
+          "anchor_target_bpe": 3.0,
+          "anchor_actual_bpe": 3.0,
+          "next_target_bpe": 3.25,
+          "cal_kld": 0.0008444233855725508,
+          "cal_max_sample_share": 0.9991723146687399,
+          "tested_pairs": 300,
+          "track_pairs": 300,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "3.250": false
+          }
+        },
+        {
+          "anchor_target_bpe": 3.25,
+          "anchor_actual_bpe": 3.25,
+          "next_target_bpe": 3.625,
+          "cal_kld": 0.005539925418211564,
+          "cal_max_sample_share": 0.999789252081833,
+          "tested_pairs": 223,
+          "track_pairs": 223,
+          "shared_round0": false,
+          "early_saturated": true,
+          "target_saturation": {
+            "3.375": true,
+            "3.625": true
+          }
+        }
+      ]
+    },
+    "llama-A": {
+      "Head_b": [
+        {
+          "anchor_target_bpe": 2.25,
+          "anchor_actual_bpe": 2.25,
+          "next_target_bpe": 2.375,
+          "cal_kld": 0.029650992015376687,
+          "cal_max_sample_share": 0.10987853549257985,
+          "tested_pairs": 1536,
+          "track_pairs": 512,
+          "shared_round0": true,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.375": false
+          }
+        },
+        {
+          "anchor_target_bpe": 2.375,
+          "anchor_actual_bpe": 2.375,
+          "next_target_bpe": 2.625,
+          "cal_kld": 0.013678763876669109,
+          "cal_max_sample_share": 0.10030638634807597,
+          "tested_pairs": 480,
+          "track_pairs": 480,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.625": false
+          }
+        },
+        {
+          "anchor_target_bpe": 2.625,
+          "anchor_actual_bpe": 2.625,
+          "next_target_bpe": 3.0,
+          "cal_kld": 0.009003858867799863,
+          "cal_max_sample_share": 0.09748459479303172,
+          "tested_pairs": 416,
+          "track_pairs": 416,
+          "shared_round0": false,
+          "early_saturated": true,
+          "target_saturation": {
+            "3.000": true
+          }
+        }
+      ],
+      "Head_g": [
+        {
+          "anchor_target_bpe": 2.25,
+          "anchor_actual_bpe": 2.25,
+          "next_target_bpe": 2.375,
+          "cal_kld": 0.029650992015376687,
+          "cal_max_sample_share": 0.10987853549257985,
+          "tested_pairs": 1536,
+          "track_pairs": 1024,
+          "shared_round0": true,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.375": false
+          }
+        },
+        {
+          "anchor_target_bpe": 2.375,
+          "anchor_actual_bpe": 2.375,
+          "next_target_bpe": 2.625,
+          "cal_kld": 0.01922739762812853,
+          "cal_max_sample_share": 0.11436702108052788,
+          "tested_pairs": 782,
+          "track_pairs": 782,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.625": false
+          }
+        },
+        {
+          "anchor_target_bpe": 2.625,
+          "anchor_actual_bpe": 2.625,
+          "next_target_bpe": 3.0,
+          "cal_kld": 0.014877459674607962,
+          "cal_max_sample_share": 0.11867624868369243,
+          "tested_pairs": 0,
+          "track_pairs": 0,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "3.000": false
+          }
+        }
+      ],
+      "Head_joint": [
+        {
+          "anchor_target_bpe": 2.25,
+          "anchor_actual_bpe": 2.25,
+          "next_target_bpe": 2.375,
+          "cal_kld": 0.029650992015376687,
+          "cal_max_sample_share": 0.10987853549257985,
+          "tested_pairs": 1536,
+          "track_pairs": 1536,
+          "shared_round0": true,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.375": false
+          }
+        },
+        {
+          "anchor_target_bpe": 2.375,
+          "anchor_actual_bpe": 2.375,
+          "next_target_bpe": 2.625,
+          "cal_kld": 0.016778173914644867,
+          "cal_max_sample_share": 0.1086655200128426,
+          "tested_pairs": 1316,
+          "track_pairs": 1316,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "2.625": false
+          }
+        },
+        {
+          "anchor_target_bpe": 2.625,
+          "anchor_actual_bpe": 2.625,
+          "next_target_bpe": 3.0,
+          "cal_kld": 0.009291931928601116,
+          "cal_max_sample_share": 0.09145931940951867,
+          "tested_pairs": 1025,
+          "track_pairs": 1025,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "3.000": false
+          }
+        },
+        {
+          "anchor_target_bpe": 3.0,
+          "anchor_actual_bpe": 3.0,
+          "next_target_bpe": 3.25,
+          "cal_kld": 0.005709963908884674,
+          "cal_max_sample_share": 0.10568738009056863,
+          "tested_pairs": 662,
+          "track_pairs": 662,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "3.250": false
+          }
+        },
+        {
+          "anchor_target_bpe": 3.25,
+          "anchor_actual_bpe": 3.25,
+          "next_target_bpe": 3.625,
+          "cal_kld": 0.004115159623324871,
+          "cal_max_sample_share": 0.09939472887343308,
+          "tested_pairs": 494,
+          "track_pairs": 494,
+          "shared_round0": false,
+          "early_saturated": false,
+          "target_saturation": {
+            "3.625": false
+          }
+        }
+      ]
+    }
+  },
+  "swap": {
+    "2.625": {
+      "swapped_slots": 16,
+      "exchanges": [
+        [
+          25,
+          0,
+          3,
+          1
+        ],
+        [
+          10,
+          0,
+          180,
+          1
+        ],
+        [
+          31,
+          0,
+          126,
+          1
+        ],
+        [
+          149,
+          0,
+          72,
+          1
+        ],
+        [
+          13,
+          0,
+          171,
+          1
+        ],
+        [
+          21,
+          0,
+          177,
+          1
+        ],
+        [
+          24,
+          1,
+          44,
+          1
+        ],
+        [
+          214,
+          0,
+          110,
+          1
+        ]
+      ],
+      "tested_pairs": 274,
+      "Dev/Cal": {
+        "KLD": -0.0005379790964070708,
+        "PPL": -0.0152388980131839
+      },
+      "Dev/Val": {
+        "KLD": -0.00020879527437500656,
+        "PPL": -0.011099456104235017
+      }
+    },
+    "3.250": {
+      "swapped_slots": 16,
+      "exchanges": [
+        [
+          182,
+          0,
+          174,
+          1
+        ],
+        [
+          207,
+          0,
+          61,
+          1
+        ],
+        [
+          125,
+          0,
+          11,
+          1
+        ],
+        [
+          118,
+          0,
+          173,
+          1
+        ],
+        [
+          97,
+          1,
+          124,
+          2
+        ],
+        [
+          144,
+          0,
+          14,
+          1
+        ],
+        [
+          63,
+          1,
+          178,
+          2
+        ],
+        [
+          191,
+          1,
+          44,
+          2
+        ]
+      ],
+      "tested_pairs": 370,
+      "Dev/Cal": {
+        "KLD": -4.3786902097053826e-05,
+        "PPL": 0.002687149076031403
+      },
+      "Dev/Val": {
+        "KLD": 0.00012086554488632828,
+        "PPL": -0.0010343569842827804
+      }
+    }
+  },
+  "self_check": {
+    "status": "passed",
+    "test_split_touched": false,
+    "dtype": "bfloat16",
+    "BF16_self_KLD": 0.0,
+    "all_finite": true,
+    "protected_BF16": true,
+    "cache_checks": {
+      "qwen-A": {
+        "pairs": [
+          [
+            8,
+            2
+          ],
+          [
+            38,
+            1
+          ],
+          [
+            218,
+            1
+          ]
+        ],
+        "max_abs_error": 0.0
+      },
+      "qwen-B": {
+        "pairs": [
+          [
+            8,
+            2
+          ],
+          [
+            38,
+            1
+          ],
+          [
+            218,
+            1
+          ]
+        ],
+        "max_abs_error": 0.0
+      },
+      "llama-A": {
+        "pairs": [
+          [
+            17,
+            1
+          ],
+          [
+            76,
+            1
+          ],
+          [
+            436,
+            2
+          ]
+        ],
+        "max_abs_error": 0.0
+      }
+    },
+    "LUT_budgets_verified": true
+  },
+  "runtime": {
+    "llama-B/baseline": {
+      "runtime_seconds": 28.555674562230706,
+      "peak_vram_allocated_bytes": 19689034240,
+      "peak_vram_reserved_bytes": 20413677568
+    },
+    "qwen-A/Head_b-round1": {
+      "runtime_seconds": 123.97486180998385,
+      "peak_vram_allocated_bytes": 17464578048
+    },
+    "qwen-A/Head_b-round2": {
+      "runtime_seconds": 121.91306448355317,
+      "peak_vram_allocated_bytes": 17464578048
+    },
+    "qwen-A/Head_b-round3": {
+      "runtime_seconds": 98.20101500395685,
+      "peak_vram_allocated_bytes": 17464578048
+    },
+    "qwen-A/Head_b-round4": {
+      "runtime_seconds": 86.32219435088336,
+      "peak_vram_allocated_bytes": 17464578048
+    },
+    "qwen-A/Head_b-val": {
+      "runtime_seconds": 22.304468729533255,
+      "peak_vram_allocated_bytes": 17468959744,
+      "peak_vram_reserved_bytes": 18641584128
+    },
+    "qwen-A/Head_g-round1": {
+      "runtime_seconds": 224.1688654469326,
+      "peak_vram_allocated_bytes": 17464578048
+    },
+    "qwen-A/Head_g-round2": {
+      "runtime_seconds": 127.76044623367488,
+      "peak_vram_allocated_bytes": 17464578048
+    },
+    "qwen-A/Head_g-val": {
+      "runtime_seconds": 19.489913498982787,
+      "peak_vram_allocated_bytes": 17468959744,
+      "peak_vram_reserved_bytes": 18641584128
+    },
+    "qwen-A/Head_joint-round1": {
+      "runtime_seconds": 317.29284473881125,
+      "peak_vram_allocated_bytes": 17464578048
+    },
+    "qwen-A/Head_joint-round2": {
+      "runtime_seconds": 273.3209792850539,
+      "peak_vram_allocated_bytes": 17464578048
+    },
+    "qwen-A/Head_joint-round3": {
+      "runtime_seconds": 172.82279399223626,
+      "peak_vram_allocated_bytes": 17464578048
+    },
+    "qwen-A/Head_joint-round4": {
+      "runtime_seconds": 131.29763180855662,
+      "peak_vram_allocated_bytes": 17464578048
+    },
+    "qwen-A/Head_joint-val": {
+      "runtime_seconds": 21.009220611304045,
+      "peak_vram_allocated_bytes": 17468959744,
+      "peak_vram_reserved_bytes": 18641584128
+    },
+    "qwen-A/baseline": {
+      "runtime_seconds": 22.822547377087176,
+      "peak_vram_allocated_bytes": 17468959744,
+      "peak_vram_reserved_bytes": 18641584128
+    },
+    "qwen-A/round0": {
+      "runtime_seconds": 316.80673054698855,
+      "peak_vram_allocated_bytes": 17464578048
+    },
+    "qwen-A/swap-2.625": {
+      "runtime_seconds": 163.8054135600105,
+      "peak_vram_allocated_bytes": 17464578048
+    },
+    "qwen-A/swap-3.250": {
+      "runtime_seconds": 227.23395426291972,
+      "peak_vram_allocated_bytes": 17464578048
+    },
+    "qwen-A/swap-cal": {
+      "runtime_seconds": 17.227982878684998,
+      "peak_vram_allocated_bytes": 17468959744,
+      "peak_vram_reserved_bytes": 18641584128
+    },
+    "qwen-A/swap-val": {
+      "runtime_seconds": 16.225238542072475,
+      "peak_vram_allocated_bytes": 17468959744,
+      "peak_vram_reserved_bytes": 18641584128
+    },
+    "qwen-A/transfer-Head_b": {
+      "runtime_seconds": 19.796900026500225,
+      "peak_vram_allocated_bytes": 17468959744,
+      "peak_vram_reserved_bytes": 18641584128
+    },
+    "qwen-A/transfer-Head_joint": {
+      "runtime_seconds": 19.651898439973593,
+      "peak_vram_allocated_bytes": 17468959744,
+      "peak_vram_reserved_bytes": 18641584128
+    },
+    "qwen-B/Head_b-round1": {
+      "runtime_seconds": 81.96073967032135,
+      "peak_vram_allocated_bytes": 16726433280
+    },
+    "qwen-B/Head_b-round2": {
+      "runtime_seconds": 73.49489594157785,
+      "peak_vram_allocated_bytes": 16726433280
+    },
+    "qwen-B/Head_b-round3": {
+      "runtime_seconds": 62.56729379482567,
+      "peak_vram_allocated_bytes": 16726433280
+    },
+    "qwen-B/Head_b-round4": {
+      "runtime_seconds": 52.2551488969475,
+      "peak_vram_allocated_bytes": 16726433280
+    },
+    "qwen-B/Head_b-val": {
+      "runtime_seconds": 108.81414605397731,
+      "peak_vram_allocated_bytes": 16947021824,
+      "peak_vram_reserved_bytes": 17720934400
+    },
+    "qwen-B/Head_g-round1": {
+      "runtime_seconds": 119.645289237611,
+      "peak_vram_allocated_bytes": 16726433280
+    },
+    "qwen-B/Head_g-round2": {
+      "runtime_seconds": 75.45699008647352,
+      "peak_vram_allocated_bytes": 16726433280
+    },
+    "qwen-B/Head_g-val": {
+      "runtime_seconds": 68.81411544792354,
+      "peak_vram_allocated_bytes": 16947021824,
+      "peak_vram_reserved_bytes": 17720934400
+    },
+    "qwen-B/Head_joint-round1": {
+      "runtime_seconds": 192.79406187683344,
+      "peak_vram_allocated_bytes": 16726433280
+    },
+    "qwen-B/Head_joint-round2": {
+      "runtime_seconds": 165.0939316721633,
+      "peak_vram_allocated_bytes": 16726433280
+    },
+    "qwen-B/Head_joint-round3": {
+      "runtime_seconds": 117.13289486803114,
+      "peak_vram_allocated_bytes": 16726433280
+    },
+    "qwen-B/Head_joint-round4": {
+      "runtime_seconds": 89.04637214541435,
+      "peak_vram_allocated_bytes": 16726433280
+    },
+    "qwen-B/Head_joint-val": {
+      "runtime_seconds": 106.38972837198526,
+      "peak_vram_allocated_bytes": 16947021824,
+      "peak_vram_reserved_bytes": 17720934400
+    },
+    "qwen-B/baseline": {
+      "runtime_seconds": 130.99208043143153,
+      "peak_vram_allocated_bytes": 16947021824,
+      "peak_vram_reserved_bytes": 17702060032
+    },
+    "qwen-B/round0": {
+      "runtime_seconds": 229.84873365517706,
+      "peak_vram_allocated_bytes": 16727374848
+    },
+    "qwen-B/transfer-Head_b": {
+      "runtime_seconds": 95.50818827282637,
+      "peak_vram_allocated_bytes": 16947021824,
+      "peak_vram_reserved_bytes": 17702060032
+    },
+    "qwen-B/transfer-Head_joint": {
+      "runtime_seconds": 96.42834057472646,
+      "peak_vram_allocated_bytes": 16947021824,
+      "peak_vram_reserved_bytes": 17702060032
+    },
+    "llama-A/Head_b-round1": {
+      "runtime_seconds": 325.98581211734563,
+      "peak_vram_allocated_bytes": 19853895680
+    },
+    "llama-A/Head_b-round2": {
+      "runtime_seconds": 281.0437925187871,
+      "peak_vram_allocated_bytes": 19853895680
+    },
+    "llama-A/Head_b-val": {
+      "runtime_seconds": 23.89341457374394,
+      "peak_vram_allocated_bytes": 20157296640,
+      "peak_vram_reserved_bytes": 21074280448
+    },
+    "llama-A/Head_g-round1": {
+      "runtime_seconds": 530.2817261246964,
+      "peak_vram_allocated_bytes": 19853895680
+    },
+    "llama-A/Head_g-round2": {
+      "runtime_seconds": 18.568115617148578,
+      "peak_vram_allocated_bytes": 19722301440
+    },
+    "llama-A/Head_g-val": {
+      "runtime_seconds": 21.162652186118066,
+      "peak_vram_allocated_bytes": 20157296640,
+      "peak_vram_reserved_bytes": 21074280448
+    },
+    "llama-A/Head_joint-round1": {
+      "runtime_seconds": 670.0948665188625,
+      "peak_vram_allocated_bytes": 19853895680
+    },
+    "llama-A/Head_joint-round2": {
+      "runtime_seconds": 541.3135038726032,
+      "peak_vram_allocated_bytes": 19853895680
+    },
+    "llama-A/Head_joint-round3": {
+      "runtime_seconds": 352.22834272589535,
+      "peak_vram_allocated_bytes": 19853895680
+    },
+    "llama-A/Head_joint-round4": {
+      "runtime_seconds": 271.1576489629224,
+      "peak_vram_allocated_bytes": 19853895680
+    },
+    "llama-A/Head_joint-val": {
+      "runtime_seconds": 22.155364517122507,
+      "peak_vram_allocated_bytes": 20157296640,
+      "peak_vram_reserved_bytes": 21074280448
+    },
+    "llama-A/baseline": {
+      "runtime_seconds": 25.15292150527239,
+      "peak_vram_allocated_bytes": 20157296640,
+      "peak_vram_reserved_bytes": 21074280448
+    },
+    "llama-A/round0": {
+      "runtime_seconds": 926.2586033372208,
+      "peak_vram_allocated_bytes": 19853895680
+    }
+  },
+  "llama_B_gate": {
+    "BF16": {
+      "KLD": {
+        "mean": 0.0,
+        "median": 0.0
+      },
+      "Ordered_EM": 0.75,
+      "Needle_Recall": 0.96875,
+      "failed_sample_ids": [
+        "train/45677.txt",
+        "train/35942.txt",
+        "train/56302.txt",
+        "train/53074.txt"
+      ],
+      "actual_bpe": 16.0,
+      "K": [
+        0,
+        0,
+        0,
+        0
+      ],
+      "V": [
+        0,
+        0,
+        0,
+        0
+      ]
+    },
+    "uniform_2g128": {
+      "KLD": {
+        "mean": 0.20677505899220705,
+        "median": 0.18805789947509766
+      },
+      "Ordered_EM": 0.125,
+      "Needle_Recall": 0.578125,
+      "failed_sample_ids": [
+        "train/36055.txt",
+        "train/45677.txt",
+        "train/30072.txt",
+        "train/35942.txt",
+        "train/47883.txt",
+        "train/56302.txt",
+        "train/40473.txt",
+        "train/37782.txt",
+        "train/36336.txt",
+        "train/49557.txt",
+        "train/53074.txt",
+        "train/34873.txt",
+        "train/42027.txt",
+        "train/33619.txt"
+      ],
+      "actual_bpe": 2.25,
+      "K": [
+        256,
+        0,
+        0,
+        0
+      ],
+      "V": [
+        256,
+        0,
+        0,
+        0
+      ]
+    },
+    "BF16_failed_first_lines": {
+      "train/45677.txt": "2324869 8410995 2789344 2324869",
+      "train/35942.txt": "6686328 8159911 1863121 7942639",
+      "train/56302.txt": "8225192 1349914 8202195 9935249",
+      "train/53074.txt": "1734947 4346548 3238241 6784825"
+    },
+    "passed": false
+  }
+}

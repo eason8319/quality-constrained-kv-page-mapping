@@ -1,0 +1,36 @@
+{"event": "module_start", "arch": "qwen", "module": "module_a_recency_scaling"}
+{"event": "module_a_length", "arch": "qwen", "length": 4096, "n": 16}
+{"event": "module_a_length", "arch": "qwen", "length": 8192, "n": 16}
+{"event": "module_a_length", "arch": "qwen", "length": 16384, "n": 16}
+{"event": "module_finish", "arch": "qwen", "module": "module_a_recency_scaling", "seconds": 112.7344443751499, "peak_cuda_allocated_bytes": 18733115392}
+{"event": "module_start", "arch": "qwen", "module": "module_b_uuid_niah"}
+{"event": "module_b_gate", "arch": "qwen", "task": "niah_4k", "tier": "tier_1", "needle_count": 28, "BF16_Exact_Match": 0.96875, "uniform_2g128_Exact_Match": 0.0, "bf16_vs_2g128_ties": 1, "cliff_drop_pt": 96.875, "bf16_sane": true, "qualified_cliff": true, "cliff_passed": true, "blocked": false, "skipped": false, "status": "qualified_cliff"}
+{"event": "module_b_gate", "arch": "qwen", "task": "niah_16k", "tier": "tier_1", "needle_count": 62, "BF16_Exact_Match": 0.8125, "uniform_2g128_Exact_Match": 0.0, "bf16_vs_2g128_ties": 3, "cliff_drop_pt": 81.25, "bf16_sane": false, "qualified_cliff": false, "cliff_passed": false, "blocked": false, "skipped": true, "status": "bf16_below_threshold"}
+{"event": "module_b_gate", "arch": "qwen", "task": "niah_16k", "tier": "reduced_28", "needle_count": 28, "BF16_Exact_Match": 1.0, "uniform_2g128_Exact_Match": 0.0, "bf16_vs_2g128_ties": 0, "cliff_drop_pt": 100.0, "bf16_sane": true, "qualified_cliff": true, "cliff_passed": true, "blocked": false, "skipped": false, "status": "qualified_cliff"}
+{"event": "module_finish", "arch": "qwen", "module": "module_b_uuid_niah", "seconds": 413.63331863842905, "peak_cuda_allocated_bytes": 18489449984}
+{"event": "module_start", "arch": "qwen", "module": "module_c_clean_downstream"}
+{"event": "module_c_pool", "arch": "qwen", "task": "hotpotqa", "controllable_fraction": {"mean": 0.9653349053548629, "min": 0.915039868023096, "max": 0.96875}, "question_in_stage1_count": 0}
+{"event": "module_c_gate", "arch": "qwen", "task": "hotpotqa", "bf16_score_pt": 38.27651515151515, "minimum_bf16_pt": 35.0, "bf16_sanity_passed": true, "bf16_template_anomaly": false, "cliff_drop_pt": 0.2556818181818181, "cliff_passed": false, "bf16_vs_2g128_ties": 25, "skip_reason": "cliff_drop_below_2pt"}
+{"event": "module_c_pool", "arch": "qwen", "task": "2wikimqa", "controllable_fraction": {"mean": 0.9462653871749699, "min": 0.8648648648648649, "max": 0.96875}, "question_in_stage1_count": 0}
+{"event": "module_c_gate", "arch": "qwen", "task": "2wikimqa", "bf16_score_pt": 32.50306372549019, "minimum_bf16_pt": 25.0, "bf16_sanity_passed": true, "bf16_template_anomaly": false, "cliff_drop_pt": 3.956463267125032, "cliff_passed": false, "bf16_vs_2g128_ties": 20, "skip_reason": null}
+{"event": "module_c_pool", "arch": "qwen", "task": "repobench-p", "controllable_fraction": {"mean": 0.9543704656647974, "min": 0.8917036098796707, "max": 0.96875}, "question_in_stage1_count": null}
+{"event": "module_c_gate", "arch": "qwen", "task": "repobench-p", "bf16_score_pt": 64.0, "minimum_bf16_pt": 35.0, "bf16_sanity_passed": true, "bf16_template_anomaly": false, "cliff_drop_pt": 4.156249999999999, "cliff_passed": false, "bf16_vs_2g128_ties": 12, "skip_reason": null}
+{"event": "module_finish", "arch": "qwen", "module": "module_c_clean_downstream", "seconds": 448.8003274509683, "peak_cuda_allocated_bytes": 17597542400}
+{"event": "module_start", "arch": "llama", "module": "module_a_recency_scaling"}
+{"event": "module_a_length", "arch": "llama", "length": 4096, "n": 16}
+{"event": "module_a_length", "arch": "llama", "length": 8192, "n": 16}
+{"event": "module_a_length", "arch": "llama", "length": 16384, "n": 16}
+{"event": "module_finish", "arch": "llama", "module": "module_a_recency_scaling", "seconds": 133.2667748387903, "peak_cuda_allocated_bytes": 23107678208}
+{"event": "module_start", "arch": "llama", "module": "module_b_uuid_niah"}
+{"event": "module_b_gate", "arch": "llama", "task": "niah_4k", "tier": "tier_1", "needle_count": 28, "BF16_Exact_Match": 1.0, "uniform_2g128_Exact_Match": 0.65625, "bf16_vs_2g128_ties": 21, "cliff_drop_pt": 34.375, "bf16_sane": true, "qualified_cliff": false, "cliff_passed": true, "blocked": false, "skipped": false, "status": "shallow_cliff"}
+{"event": "module_b_gate", "arch": "llama", "task": "niah_16k", "tier": "tier_1", "needle_count": 62, "BF16_Exact_Match": 1.0, "uniform_2g128_Exact_Match": 0.125, "bf16_vs_2g128_ties": 2, "cliff_drop_pt": 87.5, "bf16_sane": true, "qualified_cliff": true, "cliff_passed": true, "blocked": false, "skipped": false, "status": "qualified_cliff"}
+{"event": "module_finish", "arch": "llama", "module": "module_b_uuid_niah", "seconds": 356.8701868187636, "peak_cuda_allocated_bytes": 22734899712}
+{"event": "module_start", "arch": "llama", "module": "module_c_clean_downstream"}
+{"event": "module_c_pool", "arch": "llama", "task": "hotpotqa", "controllable_fraction": {"mean": 0.9648147767946051, "min": 0.9034443817052513, "max": 0.96875}, "question_in_stage1_count": 0}
+{"event": "module_c_gate", "arch": "llama", "task": "hotpotqa", "bf16_score_pt": 45.50730519480519, "minimum_bf16_pt": 35.0, "bf16_sanity_passed": true, "bf16_template_anomaly": false, "cliff_drop_pt": 12.708333333333332, "cliff_passed": true, "bf16_vs_2g128_ties": 26, "skip_reason": null}
+{"event": "module_c_pool", "arch": "llama", "task": "2wikimqa", "controllable_fraction": {"mean": 0.9439220987125464, "min": 0.8600223964165733, "max": 0.96875}, "question_in_stage1_count": 0}
+{"event": "module_c_gate", "arch": "llama", "task": "2wikimqa", "bf16_score_pt": 52.482638888888886, "minimum_bf16_pt": 25.0, "bf16_sanity_passed": true, "bf16_template_anomaly": false, "cliff_drop_pt": 10.260416666666666, "cliff_passed": true, "bf16_vs_2g128_ties": 21, "skip_reason": null}
+{"event": "module_c_pool", "arch": "llama", "task": "repobench-p", "controllable_fraction": {"mean": 0.9535505849893647, "min": 0.8874881815316735, "max": 0.96875}, "question_in_stage1_count": null}
+{"event": "module_c_gate", "arch": "llama", "task": "repobench-p", "bf16_score_pt": 55.71874999999999, "minimum_bf16_pt": 35.0, "bf16_sanity_passed": true, "bf16_template_anomaly": false, "cliff_drop_pt": 6.468749999999999, "cliff_passed": true, "bf16_vs_2g128_ties": 12, "skip_reason": null}
+{"event": "module_finish", "arch": "llama", "module": "module_c_clean_downstream", "seconds": 578.1419463725761, "peak_cuda_allocated_bytes": 21387355136}
+{"event": "self_check", "passed": true, "split_dtype_finite": true, "two_stage_prefill": true, "equal_bytes_3bpe": true, "coverage_and_reproduction": true, "reproduction_max_abs_delta": {"qwen": {"KLD": 0.0, "PPL": 0.0}, "llama": {"KLD": 0.0, "PPL": 0.0}}, "elapsed_seconds": 2076.913221478462}

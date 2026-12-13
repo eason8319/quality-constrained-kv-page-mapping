@@ -1,0 +1,52 @@
+{"time_utc": "2026-12-03T07:04:12.060642+00:00", "event": "M5_start"}
+{"time_utc": "2026-12-03T07:04:13.806031+00:00", "event": "M5_end"}
+{"time_utc": "2026-12-03T07:20:22.966400+00:00", "event": "GPU_start", "gpu_uuid": "cb129fa3-b9f9-f464-65ed-2a494f4e6d77", "job": "31770"}
+{"time_utc": "2026-12-03T07:20:23.053118+00:00", "event": "M1_gate_start", "model": "qwen"}
+{"time_utc": "2026-12-03T07:21:03.960257+00:00", "event": "M1_gate_end", "model": "qwen", "peak_allocated_bytes": 4307336192, "peak_reserved_bytes": 4445962240}
+{"time_utc": "2026-12-03T07:21:04.043920+00:00", "event": "M1_gate_start", "model": "llama"}
+{"time_utc": "2026-12-03T07:21:37.042823+00:00", "event": "M1_gate_end", "model": "llama", "peak_allocated_bytes": 9672418304, "peak_reserved_bytes": 9688842240}
+{"time_utc": "2026-12-03T07:21:37.128810+00:00", "event": "M1_gate_start", "model": "mistral"}
+{"time_utc": "2026-12-03T07:21:37.509432+00:00", "event": "M1_gate_end", "model": "mistral", "peak_allocated_bytes": 9672418304, "peak_reserved_bytes": 9688842240}
+{"time_utc": "2026-12-03T07:21:37.566652+00:00", "event": "M1_gate_start", "model": "qwen3"}
+{"time_utc": "2026-12-03T07:21:37.979160+00:00", "event": "M1_gate_end", "model": "qwen3", "peak_allocated_bytes": 10863602688, "peak_reserved_bytes": 10880024576}
+{"time_utc": "2026-12-03T07:21:38.037762+00:00", "event": "M3a_start", "model": "qwen"}
+{"time_utc": "2026-12-03T07:21:46.761011+00:00", "event": "M3a_end", "model": "qwen", "peak_allocated_bytes": 397319168, "peak_reserved_bytes": 461373440}
+{"time_utc": "2026-12-03T07:21:46.866899+00:00", "event": "M3a_start", "model": "llama"}
+{"time_utc": "2026-12-03T07:21:48.947277+00:00", "event": "M3a_end", "model": "llama", "peak_allocated_bytes": 735093760, "peak_reserved_bytes": 744488960}
+{"time_utc": "2026-12-03T07:21:49.051603+00:00", "event": "M3a_start", "model": "mistral"}
+{"time_utc": "2026-12-03T07:21:50.234070+00:00", "event": "M3a_end", "model": "mistral", "peak_allocated_bytes": 735814656, "peak_reserved_bytes": 748683264}
+{"time_utc": "2026-12-03T07:21:50.340232+00:00", "event": "M3a_start", "model": "qwen3"}
+{"time_utc": "2026-12-03T07:21:51.612041+00:00", "event": "M3a_end", "model": "qwen3", "peak_allocated_bytes": 808037376, "peak_reserved_bytes": 836763648}
+{"time_utc": "2026-12-03T07:21:51.719939+00:00", "event": "M1_start", "model": "qwen"}
+{"time_utc": "2026-12-03T07:22:07.674154+00:00", "event": "M1_end", "model": "qwen", "peak_allocated_bytes": 11637996544, "peak_reserved_bytes": 11744051200}
+{"time_utc": "2026-12-03T07:22:07.874147+00:00", "event": "M1_start", "model": "llama"}
+{"time_utc": "2026-12-03T07:22:35.149561+00:00", "event": "M1_end", "model": "llama", "peak_allocated_bytes": 23185507328, "peak_reserved_bytes": 23194501120}
+{"time_utc": "2026-12-03T07:22:35.332715+00:00", "event": "M1_start", "model": "mistral"}
+{"time_utc": "2026-12-03T07:22:58.027748+00:00", "event": "M1_end", "model": "mistral", "peak_allocated_bytes": 23186686976, "peak_reserved_bytes": 23194501120}
+{"time_utc": "2026-12-03T07:22:58.199725+00:00", "event": "M1_start", "model": "qwen3"}
+{"time_utc": "2026-12-03T07:23:24.072428+00:00", "event": "M1_end", "model": "qwen3", "peak_allocated_bytes": 7906880512, "peak_reserved_bytes": 7931428864}
+{"time_utc": "2026-12-03T07:23:24.253720+00:00", "event": "M4_ncu_start"}
+{"time_utc": "2026-12-03T07:23:58.771346+00:00", "event": "M4_ncu_end", "output": ["==WARNING== Note: Running with unmodified GPU clocks. If not controlled otherwise, profiling results may be inconsistent.", "==PROF== Connected to process 2991677 (/cluster/home/zengy/.conda/envs/r1-kv-baseline/bin/python3.11)", "==PROF== Disconnected from process 2991677"], "ncu_available": true}
+{"time_utc": "2026-12-03T07:23:58.876691+00:00", "event": "M4_start", "model": "qwen"}
+{"time_utc": "2026-12-03T07:24:51.663976+00:00", "event": "M4_end", "model": "qwen", "peak_allocated_bytes": 3178716160, "peak_reserved_bytes": 3349151744}
+{"time_utc": "2026-12-03T07:24:51.808745+00:00", "event": "M4_start", "model": "llama"}
+{"time_utc": "2026-12-03T07:25:41.119422+00:00", "event": "M4_end", "model": "llama", "peak_allocated_bytes": 7073981440, "peak_reserved_bytes": 7098859520}
+{"time_utc": "2026-12-03T07:25:41.286290+00:00", "event": "M2_start", "model": "qwen"}
+{"time_utc": "2026-12-03T07:32:26.478739+00:00", "event": "M2_end", "model": "qwen", "peak_allocated_bytes": 18514782208, "peak_reserved_bytes": 19151192064}
+{"time_utc": "2026-12-03T07:32:26.686607+00:00", "event": "M3b_start", "model": "qwen"}
+{"time_utc": "2026-12-03T07:32:30.747934+00:00", "event": "M3b_end", "model": "qwen", "peak_allocated_bytes": 19198790144, "peak_reserved_bytes": 19352518656}
+{"time_utc": "2026-12-03T07:32:31.036297+00:00", "event": "M2_start", "model": "llama"}
+{"time_utc": "2026-12-03T07:38:18.603877+00:00", "event": "M2_end", "model": "llama", "peak_allocated_bytes": 21001055232, "peak_reserved_bytes": 21766340608}
+{"time_utc": "2026-12-03T07:38:18.829131+00:00", "event": "M3b_start", "model": "llama"}
+{"time_utc": "2026-12-03T07:38:21.233108+00:00", "event": "M3b_end", "model": "llama", "peak_allocated_bytes": 18362093056, "peak_reserved_bytes": 18524143616}
+{"time_utc": "2026-12-03T07:38:21.542459+00:00", "event": "M2_start", "model": "mistral"}
+{"time_utc": "2026-12-03T07:40:27.360862+00:00", "event": "M2_end", "model": "mistral", "peak_allocated_bytes": 19227847680, "peak_reserved_bytes": 20027801600}
+{"time_utc": "2026-12-03T07:40:27.587256+00:00", "event": "M3b_start", "model": "mistral"}
+{"time_utc": "2026-12-03T07:40:31.240063+00:00", "event": "M3b_end", "model": "mistral", "peak_allocated_bytes": 23248461312, "peak_reserved_bytes": 23404216320}
+{"time_utc": "2026-12-03T07:40:31.602019+00:00", "event": "M2_start", "model": "qwen3"}
+{"time_utc": "2026-12-03T07:45:09.652945+00:00", "event": "M2_end", "model": "qwen3", "peak_allocated_bytes": 21950728704, "peak_reserved_bytes": 23171432448}
+{"time_utc": "2026-12-03T07:45:09.899140+00:00", "event": "M3b_start", "model": "qwen3"}
+{"time_utc": "2026-12-03T07:45:12.333755+00:00", "event": "M3b_end", "model": "qwen3", "peak_allocated_bytes": 18953639936, "peak_reserved_bytes": 19132317696}
+{"time_utc": "2026-12-03T07:45:12.491672+00:00", "event": "GPU_end", "gpu_uuid": "cb129fa3-b9f9-f464-65ed-2a494f4e6d77"}
+{"event": "memory", "peak_allocated_bytes": 23248461312, "peak_reserved_bytes": 23404216320, "peak_device_used_mib_sampled_200ms": 23380}
+{"event": "self_checks", "uuid_alignment_bandwidth": true, "b3_slot_diff_zero": true, "pack_exact": true, "test_split_untouched": true}

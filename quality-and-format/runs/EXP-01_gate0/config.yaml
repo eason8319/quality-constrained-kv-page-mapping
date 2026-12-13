@@ -1,0 +1,1073 @@
+{
+  "experiment": "EXP-01_gate0",
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "revision": "a09a35458c702b33eeacc393d103063234e8bc28",
+  "model_file_manifest": {
+    "config.json": {
+      "rfilename": "config.json",
+      "blobId": "0178295f88afc3c7f279ed284f961f8c1be00654",
+      "size": 663
+    },
+    "generation_config.json": {
+      "rfilename": "generation_config.json",
+      "blobId": "0eb3c536657dcd12626e09eca4b6198c0cbcde1e",
+      "size": 243
+    },
+    "merges.txt": {
+      "rfilename": "merges.txt",
+      "blobId": "20024bfe7c83998e9aeaf98a0cd6a2ce6306c2f0",
+      "size": 1671839
+    },
+    "model-00001-of-00004.safetensors": {
+      "rfilename": "model-00001-of-00004.safetensors",
+      "blobId": "5e68dcea92e3696ddd4e1d44d9b420a31fe5622c",
+      "size": 3945441440,
+      "lfs": {
+        "sha256": "a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7",
+        "size": 3945441440,
+        "pointerSize": 135
+      }
+    },
+    "model-00002-of-00004.safetensors": {
+      "rfilename": "model-00002-of-00004.safetensors",
+      "blobId": "e07e23d4595678a717aaad11eef9bc22056c284a",
+      "size": 3864726352,
+      "lfs": {
+        "sha256": "f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185",
+        "size": 3864726352,
+        "pointerSize": 135
+      }
+    },
+    "model-00003-of-00004.safetensors": {
+      "rfilename": "model-00003-of-00004.safetensors",
+      "blobId": "114c07bb791bac8d2b32109b7729ef2f9a489dfe",
+      "size": 3864726424,
+      "lfs": {
+        "sha256": "8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5",
+        "size": 3864726424,
+        "pointerSize": 135
+      }
+    },
+    "model-00004-of-00004.safetensors": {
+      "rfilename": "model-00004-of-00004.safetensors",
+      "blobId": "f4841c787f178938010ce784a3ec99e5568524b5",
+      "size": 3556377672,
+      "lfs": {
+        "sha256": "1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd",
+        "size": 3556377672,
+        "pointerSize": 135
+      }
+    },
+    "model.safetensors.index.json": {
+      "rfilename": "model.safetensors.index.json",
+      "blobId": "14d037fdda5a1311dcc0275003a7a370d84114e6",
+      "size": 27752
+    },
+    "tokenizer.json": {
+      "rfilename": "tokenizer.json",
+      "blobId": "443909a61d429dff23010e5bddd28ff530edda00",
+      "size": 7031645
+    },
+    "tokenizer_config.json": {
+      "rfilename": "tokenizer_config.json",
+      "blobId": "07bfe0640cb5a0037f9322287fbfc682806cf672",
+      "size": 7305
+    },
+    "vocab.json": {
+      "rfilename": "vocab.json",
+      "blobId": "4783fe10ac3adce15ac8f358ef5462739852c569",
+      "size": 2776833
+    }
+  },
+  "dtype": "bfloat16",
+  "weights_frozen": true,
+  "attention": "sdpa",
+  "seed": 42,
+  "page_tokens": 128,
+  "prefix_tokens": 3840,
+  "protected": [
+    "page 0",
+    "entire suffix"
+  ],
+  "pool_pages": [
+    1,
+    29
+  ],
+  "grid": {
+    "order": [
+      "layer",
+      "K/V",
+      "kv_head",
+      "page_minus_one"
+    ],
+    "shape": [
+      28,
+      2,
+      4,
+      29
+    ],
+    "units": 6496
+  },
+  "quantizer": {
+    "K": "group token axis per channel",
+    "V": "group channel axis per token",
+    "zero_point": "minimum",
+    "scale": "max((max-min)/(2**bits-1),1e-8)",
+    "rounding": "ties to even",
+    "arithmetic": "FP32 fake quant, BF16 reconstruction",
+    "metadata": "4 bytes/group (FP16 scale + FP16 minimum) in byte model"
+  },
+  "formats": {
+    "C0": {
+      "bits": 2,
+      "group": 128,
+      "unit_bytes": 4608
+    },
+    "C_b": {
+      "bits": 4,
+      "group": 128,
+      "unit_bytes": 8704
+    },
+    "C_g": {
+      "bits": 2,
+      "group": 32,
+      "unit_bytes": 6144
+    }
+  },
+  "axes": {
+    "1A_b": [
+      "C_b",
+      1299
+    ],
+    "1B_g": [
+      "C_g",
+      3465
+    ]
+  },
+  "rounds": 5,
+  "target_bpe": 2.65,
+  "rounding": "nearest final whole slot; nearest cumulative r/5; ties up",
+  "score": "negative gradient dot (target minus C0), divided by delta bytes",
+  "ranking": "stable descending, ties in storage order; only remaining C0 slots or units",
+  "fp_reference": "one clean prefix prefill per document; first A target uses its final cached logit",
+  "data": "PG-19 train, deepmind-gutenberg, sorted train/<integer>.txt of at least 65536 bytes, random.Random(42).shuffle",
+  "partition": "first 96 IDs for A, next 96 for B; each Cal 16, Val 16, Test 64",
+  "splits": {
+    "A": {
+      "Dev/Cal": [
+        "train/74.txt",
+        "train/9973.txt",
+        "train/36110.txt",
+        "train/25974.txt",
+        "train/31639.txt",
+        "train/46063.txt",
+        "train/10849.txt",
+        "train/32262.txt",
+        "train/44348.txt",
+        "train/56833.txt",
+        "train/36703.txt",
+        "train/44904.txt",
+        "train/42393.txt",
+        "train/52898.txt",
+        "train/58455.txt",
+        "train/42913.txt"
+      ],
+      "Dev/Val": [
+        "train/49479.txt",
+        "train/45585.txt",
+        "train/41109.txt",
+        "train/27967.txt",
+        "train/52813.txt",
+        "train/608.txt",
+        "train/55380.txt",
+        "train/48084.txt",
+        "train/45997.txt",
+        "train/996.txt",
+        "train/4225.txt",
+        "train/9793.txt",
+        "train/56505.txt",
+        "train/40798.txt",
+        "train/42307.txt",
+        "train/41310.txt"
+      ],
+      "Test": [
+        "train/49561.txt",
+        "train/51710.txt",
+        "train/32981.txt",
+        "train/40396.txt",
+        "train/10937.txt",
+        "train/34513.txt",
+        "train/54509.txt",
+        "train/28199.txt",
+        "train/318.txt",
+        "train/2273.txt",
+        "train/44039.txt",
+        "train/45946.txt",
+        "train/11388.txt",
+        "train/54061.txt",
+        "train/4064.txt",
+        "train/37156.txt",
+        "train/48594.txt",
+        "train/39370.txt",
+        "train/33742.txt",
+        "train/43922.txt",
+        "train/49351.txt",
+        "train/25188.txt",
+        "train/24614.txt",
+        "train/42535.txt",
+        "train/53824.txt",
+        "train/47926.txt",
+        "train/49057.txt",
+        "train/30314.txt",
+        "train/28101.txt",
+        "train/33601.txt",
+        "train/4836.txt",
+        "train/53601.txt",
+        "train/56634.txt",
+        "train/44805.txt",
+        "train/36242.txt",
+        "train/43288.txt",
+        "train/49679.txt",
+        "train/3901.txt",
+        "train/5601.txt",
+        "train/45752.txt",
+        "train/10996.txt",
+        "train/36322.txt",
+        "train/30193.txt",
+        "train/54772.txt",
+        "train/34071.txt",
+        "train/43424.txt",
+        "train/11702.txt",
+        "train/48892.txt",
+        "train/43149.txt",
+        "train/26319.txt",
+        "train/6955.txt",
+        "train/46109.txt",
+        "train/9393.txt",
+        "train/40542.txt",
+        "train/49567.txt",
+        "train/40454.txt",
+        "train/47678.txt",
+        "train/2316.txt",
+        "train/6010.txt",
+        "train/45348.txt",
+        "train/48356.txt",
+        "train/51087.txt",
+        "train/38467.txt",
+        "train/25405.txt"
+      ]
+    },
+    "B": {
+      "Dev/Cal": [
+        "train/48583.txt",
+        "train/57921.txt",
+        "train/27162.txt",
+        "train/43880.txt",
+        "train/50785.txt",
+        "train/15384.txt",
+        "train/35615.txt",
+        "train/48197.txt",
+        "train/57858.txt",
+        "train/37889.txt",
+        "train/44165.txt",
+        "train/49618.txt",
+        "train/27221.txt",
+        "train/39064.txt",
+        "train/7234.txt",
+        "train/33466.txt"
+      ],
+      "Dev/Val": [
+        "train/36055.txt",
+        "train/45677.txt",
+        "train/30072.txt",
+        "train/45907.txt",
+        "train/46918.txt",
+        "train/35942.txt",
+        "train/47883.txt",
+        "train/56302.txt",
+        "train/40473.txt",
+        "train/37782.txt",
+        "train/36336.txt",
+        "train/49557.txt",
+        "train/53074.txt",
+        "train/34873.txt",
+        "train/42027.txt",
+        "train/33619.txt"
+      ],
+      "Test": [
+        "train/8501.txt",
+        "train/3447.txt",
+        "train/42197.txt",
+        "train/15609.txt",
+        "train/35648.txt",
+        "train/1445.txt",
+        "train/2248.txt",
+        "train/9485.txt",
+        "train/47509.txt",
+        "train/8452.txt",
+        "train/53533.txt",
+        "train/3913.txt",
+        "train/5736.txt",
+        "train/10007.txt",
+        "train/35600.txt",
+        "train/49309.txt",
+        "train/1041.txt",
+        "train/41467.txt",
+        "train/37476.txt",
+        "train/440.txt",
+        "train/40111.txt",
+        "train/27629.txt",
+        "train/47359.txt",
+        "train/37865.txt",
+        "train/54813.txt",
+        "train/2826.txt",
+        "train/47179.txt",
+        "train/40987.txt",
+        "train/56288.txt",
+        "train/2961.txt",
+        "train/11342.txt",
+        "train/34359.txt",
+        "train/12064.txt",
+        "train/48984.txt",
+        "train/10024.txt",
+        "train/32332.txt",
+        "train/40106.txt",
+        "train/890.txt",
+        "train/33165.txt",
+        "train/32731.txt",
+        "train/1203.txt",
+        "train/38817.txt",
+        "train/44125.txt",
+        "train/40840.txt",
+        "train/6055.txt",
+        "train/56659.txt",
+        "train/53286.txt",
+        "train/36648.txt",
+        "train/7025.txt",
+        "train/41743.txt",
+        "train/43636.txt",
+        "train/26309.txt",
+        "train/3922.txt",
+        "train/48757.txt",
+        "train/51218.txt",
+        "train/53031.txt",
+        "train/34436.txt",
+        "train/57067.txt",
+        "train/31247.txt",
+        "train/30090.txt",
+        "train/52596.txt",
+        "train/42557.txt",
+        "train/47181.txt",
+        "train/36071.txt"
+      ]
+    }
+  },
+  "split_hashes": {
+    "A": {
+      "Dev/Cal": "4dddbb4f4e2ac05082e1ab21582cc2ed60f3733fb7468242d3e8c488342245bb",
+      "Dev/Val": "6752c4a46005796b1ed187659cb5c0ab80a0b83df810a367b99d4487b7672011",
+      "Test": "0514d46580f4439a08bdfd80e3e9ed15a2dd8f14c5f95be6e86e83a5140d50be"
+    },
+    "B": {
+      "Dev/Cal": "726d1f4257211f2967bddfd3af88eb4bb1020bbab1a9a5b595cc49da0d453426",
+      "Dev/Val": "982f566fba0bf5372b611e5d0c10ab6201565b659378ca0802bf6e0992b780c8",
+      "Test": "36b71ee39f76409b22a0f8332fbcc47fb2317b63755bcf6548107178a6eb7c87"
+    }
+  },
+  "test_split_touched": false,
+  "samples": {
+    "A": {
+      "Dev/Cal": [
+        {
+          "id": "train/74.txt",
+          "source_sha256": "620bd1395dd4c2d30f86e5b977bde8e875c60f6f0f366cb3fbc292925ac65d4f",
+          "start_token": 77013,
+          "tokens_sha256": "66b01f4b98437fe15379dd953a2f8f24ad148c9df9f279f7c5339aed90c853dd"
+        },
+        {
+          "id": "train/9973.txt",
+          "source_sha256": "3e11ecc4daa875e7d166961b655c45abdd77a139dc409559a5c8d9f7fb372bb2",
+          "start_token": 7037,
+          "tokens_sha256": "3a114d6309ebc2992bde11fabe832e804714678cba0053fa49490b51579bd09b"
+        },
+        {
+          "id": "train/36110.txt",
+          "source_sha256": "a114001e002eb4a0f1e1fb84e4c884d54da121f631f60200dd44aa574b20a68d",
+          "start_token": 3143,
+          "tokens_sha256": "15e59b3cc55e19518be5de095000bf1a6910bd5171089ada4da1c65f3bfbf31e"
+        },
+        {
+          "id": "train/25974.txt",
+          "source_sha256": "0454baff213709cbdc0f7594168c2b05c3b7c4f5e0fdc3c9faa866680b337fda",
+          "start_token": 23885,
+          "tokens_sha256": "4a5b19655e5c17859fff87d1d3bf9ceaecb33392761e97d43caef987f4c46eae"
+        },
+        {
+          "id": "train/31639.txt",
+          "source_sha256": "39fa272fabb60471be1a0ab00e6675dff7d5cdd7b726f670706afb139c33d1e1",
+          "start_token": 32405,
+          "tokens_sha256": "c53ce90c2df71b817a8d3cf1a37fd3f1915c76934067ad2bad8d1a063e190b80"
+        },
+        {
+          "id": "train/46063.txt",
+          "source_sha256": "b5c53fdf16957a8b1200a98d14c9774a21370797029f23d43ecf1e54e7b49ead",
+          "start_token": 67033,
+          "tokens_sha256": "5b805497afb2f59b3d15c184ad631f159462009c855c6251623cad9ecc117b1d"
+        },
+        {
+          "id": "train/10849.txt",
+          "source_sha256": "832babf889d9dd68482ff41bdace2b3673dc589c3046b1db3d59f26b158d910a",
+          "start_token": 13440,
+          "tokens_sha256": "43a3e140eec67a650446f242045dc72d5b996084e7cd5b20bba15d410a40107d"
+        },
+        {
+          "id": "train/32262.txt",
+          "source_sha256": "19f7062b38a85a5199294d448932b403ae8fe1b64a092500bdff88f198801063",
+          "start_token": 115446,
+          "tokens_sha256": "bc38dad289aebe7fed7f772bf778915a5e857311de552e16f1f105e74c93d547"
+        },
+        {
+          "id": "train/44348.txt",
+          "source_sha256": "d6c6c956753d6880e1e17ee5d25cf9356f1889613135668396f10f178cd6bc40",
+          "start_token": 25614,
+          "tokens_sha256": "62ed2d740be59622a5b6ef0613414df614026c8c238f4d3de0a3090bf2e916e3"
+        },
+        {
+          "id": "train/56833.txt",
+          "source_sha256": "657985b9bbc6dbe6638a48ff6717add38a3fb6721a7e1f9c58a21d2c697f69e6",
+          "start_token": 73671,
+          "tokens_sha256": "6efa9194d55d4f107fa02e5c41d715cc2210d9cc1497373a429cb2ce81d198cf"
+        },
+        {
+          "id": "train/36703.txt",
+          "source_sha256": "0bc0720468c49788dc3ddecb8396132f31393ab0bca6439a6649c0fb4131668c",
+          "start_token": 27246,
+          "tokens_sha256": "de35ec491764b37b844dc420f78c5f48b1056818a847bde1c57a84b76e1e51ea"
+        },
+        {
+          "id": "train/44904.txt",
+          "source_sha256": "abfed9717252cd5ddc1d15b35fb72481cc3d4167da5d70025ad3405edf420274",
+          "start_token": 4610,
+          "tokens_sha256": "95cef7f889b6886259757b2f62dbefe95f0f13a4268d0f2505e8206a23d0d7e8"
+        },
+        {
+          "id": "train/42393.txt",
+          "source_sha256": "16347b00a81cb7f0ca6b6787caa068615de8f7434e998db13df52e6a9f6a5c7f",
+          "start_token": 144645,
+          "tokens_sha256": "47f359dbec6ceb11b14167ee0bb812d4a7c0620bc784ab0965e546ee059ec1b2"
+        },
+        {
+          "id": "train/52898.txt",
+          "source_sha256": "00f32b2eb970e45bf040733c6cddf4d5eb711c9bbfc28ee2ae1a2c03e5818346",
+          "start_token": 10802,
+          "tokens_sha256": "dd5b0af9e56942b72a43fdf7fdcd18beac00f8a646ee88b1a60e8233aa5437a4"
+        },
+        {
+          "id": "train/58455.txt",
+          "source_sha256": "acf6e4e3d88ee4ecd8acfcbfd6254f6b0387f873ac424df396d40a2ddaaec71b",
+          "start_token": 123356,
+          "tokens_sha256": "5a25dab098cd705c3bf0d2dfda366d61f6ff4cd69282e6763dee6bc185d7ba67"
+        },
+        {
+          "id": "train/42913.txt",
+          "source_sha256": "b7a68ae3dfe175c8e84815d8213a41ab1689f6fea45c11fe3d19edf2676c270b",
+          "start_token": 13095,
+          "tokens_sha256": "82607846cdef4fd95effa2627bd27e029a905167664e79e6ff2b79ea0c6950ac"
+        }
+      ],
+      "Dev/Val": [
+        {
+          "id": "train/49479.txt",
+          "source_sha256": "ae3f3e0ffe24811cd84e3a6fba749c7a5f14159e18eca03af6a7593d864cab18",
+          "start_token": 6421,
+          "tokens_sha256": "de4dc96498f7c44ab7d6b728134b7df2ef43d953583693f6c714e574864cddc0"
+        },
+        {
+          "id": "train/45585.txt",
+          "source_sha256": "44bca39279dbe8a18dc22a967c19d5f68f4122602914b908661a02a94118d30a",
+          "start_token": 164175,
+          "tokens_sha256": "414494c072f9b39edbcd5509864215a23496a9b9d01dfc8ca5c3a85f6e7f70e2"
+        },
+        {
+          "id": "train/41109.txt",
+          "source_sha256": "b15096464d1bf76d1d5484d03683e530b387a9186b0add9ca193afa0b6885342",
+          "start_token": 20106,
+          "tokens_sha256": "5db0ee7d89139ab9e1944e4e466b892c46d63adafd9ce473b41cfafd069b9ba3"
+        },
+        {
+          "id": "train/27967.txt",
+          "source_sha256": "0c49564cf392c631cccb071e5afc093bade7c0a9b2900d96f59bc88a092be943",
+          "start_token": 12076,
+          "tokens_sha256": "f6629a763558504d226abbffea206a65a0a2e8e87541c1259732451a444b1854"
+        },
+        {
+          "id": "train/52813.txt",
+          "source_sha256": "bfcad643c363b7579914702518ac17fb30cefbdc8b7b331efd97024833de4473",
+          "start_token": 91116,
+          "tokens_sha256": "9fa5936f78a39767c01d137a540a2eef79331382f24696764f6078a800467732"
+        },
+        {
+          "id": "train/608.txt",
+          "source_sha256": "a913a5954b270e92aad1f06d8706c31ff79aa27488d39c083a0c2e58a7a6e29e",
+          "start_token": 19068,
+          "tokens_sha256": "0da36adebf27dbb42b397a2a8c84125051e9f41310835ea5d55faeb3192cc885"
+        },
+        {
+          "id": "train/55380.txt",
+          "source_sha256": "53a026f55663fed68c22cdd514f1d9a7057bd3416788b194c0e5da4bd03b17ee",
+          "start_token": 59833,
+          "tokens_sha256": "f09b820f40711f52779451dd54787437a929245366693f386dbf56160537f469"
+        },
+        {
+          "id": "train/48084.txt",
+          "source_sha256": "2acc9b87b01e1b8f657e44303249932d111848d850663cc7ad4c5137423fb02a",
+          "start_token": 85792,
+          "tokens_sha256": "edcb38a0a305ab39dc8d0f5babfcab533cf8ca2b97e854b3480845e455a58c0f"
+        },
+        {
+          "id": "train/45997.txt",
+          "source_sha256": "29b323a2c4d03fdf2f2f4bad9d3826192ad1f8a437cda2206282d3025bbcd4fa",
+          "start_token": 279661,
+          "tokens_sha256": "bc6dd9740814482193a0ce671bdf80734546b569df2f0b4d3f3307ae8d0fc6a6"
+        },
+        {
+          "id": "train/996.txt",
+          "source_sha256": "d7d5f3e110db9639683e971a287f9e6f30b6f100a3aa02711fd4423e032d888b",
+          "start_token": 3140,
+          "tokens_sha256": "9ec3dd9b1d6fa0910018781fe2e65a1caa7e4f3588cb27e778a4c1771ed3047d"
+        },
+        {
+          "id": "train/4225.txt",
+          "source_sha256": "e1e281a1699b002ba78dc8d72a561399336ed23fe52561a5b3ef1277d370e3be",
+          "start_token": 35240,
+          "tokens_sha256": "97571ef1eb4686cb6c74aa8cc3a0c5a63b0bc63f2dc43de4c5b93fa1f0fc9b5a"
+        },
+        {
+          "id": "train/9793.txt",
+          "source_sha256": "fdc57d1a6c4082c60172e6c35985553a69cc210f50ac7e77f7d116f97bf80864",
+          "start_token": 34058,
+          "tokens_sha256": "f87fc1fbe9badbff04ed5f09a1306a1d5f9f5a83b2a40eaae33f3c5901b8ebb3"
+        },
+        {
+          "id": "train/56505.txt",
+          "source_sha256": "3005b063bd4d3920f63f7ebd515c1db8d4d0688d6dbf5b9dd18db9d40ec0235f",
+          "start_token": 40513,
+          "tokens_sha256": "b91abf3199a47997298bbfa493e302fc68f9aecaacd0f7bc628c5464177c6842"
+        },
+        {
+          "id": "train/40798.txt",
+          "source_sha256": "92975e46d0911b757ad2929d6d0e7fb9543878d0bcce1e2d492307e415c98a2b",
+          "start_token": 331494,
+          "tokens_sha256": "6ec1f67c7727dc58b0dcc40f319d641ec83cea948a47ac948b189f057d660038"
+        },
+        {
+          "id": "train/42307.txt",
+          "source_sha256": "31ea0b7cab9737afdcb8d9d603ee3254cd249a34bc0e2f513f7e51f3fb0bc972",
+          "start_token": 14845,
+          "tokens_sha256": "5ea0f3916590aa84254e448654ba01bc90e0232c44bbd188f20c62ff249fea32"
+        },
+        {
+          "id": "train/41310.txt",
+          "source_sha256": "de969cfe26d696f2a9e89c1905025815017ef3c391792107cff4748d1230ae17",
+          "start_token": 107687,
+          "tokens_sha256": "d4ff7373680a8b75746b4a56225be3d53839ce055e7be2ae0bf680fa5b6e360d"
+        }
+      ]
+    },
+    "B": {
+      "Dev/Cal": [
+        {
+          "id": "train/48583.txt",
+          "source_sha256": "8d613434c62f3711580c29e3640fb3f238071db27219c4eedddf9539a917a511",
+          "start_token": 14461,
+          "needle_pages": [
+            2,
+            10
+          ],
+          "values": [
+            "4719620",
+            "6085781"
+          ],
+          "tokens_sha256": "8931634142a9e881db52f20ae13f5b25ea28545ea3070c4330c8b4b654e35c12"
+        },
+        {
+          "id": "train/57921.txt",
+          "source_sha256": "032b7992ee6e2a2f3b95b77304f9be86d6eb03d5a5381277af097c713e989a49",
+          "start_token": 21273,
+          "needle_pages": [
+            17,
+            2
+          ],
+          "values": [
+            "8538652",
+            "3333346"
+          ],
+          "tokens_sha256": "9472561d078bfd023ab777b69375576a077cd519282071e514c1955e8c8db91b"
+        },
+        {
+          "id": "train/27162.txt",
+          "source_sha256": "8b05c4fa2a0b26e695fe65991686a14ab7e9d12a3d85858b7f23ab27c0c873cc",
+          "start_token": 46454,
+          "needle_pages": [
+            25,
+            3
+          ],
+          "values": [
+            "8636947",
+            "2099962"
+          ],
+          "tokens_sha256": "0cabde4cec5518ca48d280c2044fc7a03b54fdeaac9c7e1e95c834c64cbccd75"
+        },
+        {
+          "id": "train/43880.txt",
+          "source_sha256": "865988dbc33ece9fb740d031161078e10a8782e3dc61ce1a192e54e5c1e45f02",
+          "start_token": 2520,
+          "needle_pages": [
+            28,
+            26
+          ],
+          "values": [
+            "3412005",
+            "8678331"
+          ],
+          "tokens_sha256": "89d1d825e00358bd53e6273c3aafd3d4ca57286bb332d8eaa2ff27c3dbdbdd79"
+        },
+        {
+          "id": "train/50785.txt",
+          "source_sha256": "dd6ffa515e730fed2b894ce8599624e165a1b8c0c8e1d8b9eefdbd158610b37e",
+          "start_token": 58578,
+          "needle_pages": [
+            14,
+            9
+          ],
+          "values": [
+            "1436723",
+            "3570585"
+          ],
+          "tokens_sha256": "af8ed335535efb66218408c65c6012eac524d0b29a8c5b7dcdbb1bf1bbdfd41c"
+        },
+        {
+          "id": "train/15384.txt",
+          "source_sha256": "23f64ef34e465d592611eea7ad4729861c1cefa425a435892acefd8f5f1fa89f",
+          "start_token": 55586,
+          "needle_pages": [
+            29,
+            19
+          ],
+          "values": [
+            "6765956",
+            "1064358"
+          ],
+          "tokens_sha256": "8e2f6a4d81a9a307b2f90eab75a8381c54dc3d9c366869ec427ecfc758fdf10e"
+        },
+        {
+          "id": "train/35615.txt",
+          "source_sha256": "23596c834d75977212d4bdd16285fbb2253005a63d753092c3465fb2b9842738",
+          "start_token": 75155,
+          "needle_pages": [
+            28,
+            19
+          ],
+          "values": [
+            "3987863",
+            "4938173"
+          ],
+          "tokens_sha256": "612340eb5f84246f246ccd635bd9d94fb871736724352ade8f8718167af4bccb"
+        },
+        {
+          "id": "train/48197.txt",
+          "source_sha256": "4f4a5d87103a1b285e1128d2681dfe995e47b1ed315df2664ed094455c92cbcb",
+          "start_token": 83090,
+          "needle_pages": [
+            6,
+            2
+          ],
+          "values": [
+            "3137352",
+            "3524473"
+          ],
+          "tokens_sha256": "26c8e9d160614fff1a82a6a925a9111eacb2f2d52140c9635cbe297dd7c34f06"
+        },
+        {
+          "id": "train/57858.txt",
+          "source_sha256": "3c41c0cfed774971e4298ec5623873d45e60bf4ce7593c3d3147d52e08c98e1e",
+          "start_token": 40949,
+          "needle_pages": [
+            20,
+            11
+          ],
+          "values": [
+            "7649849",
+            "3649537"
+          ],
+          "tokens_sha256": "35c9ebb1c96073194b8f3d08c9c4461485b2420e55607ef670274de72296d32f"
+        },
+        {
+          "id": "train/37889.txt",
+          "source_sha256": "b3f2353d5101c9ddc4202560ee7fc59cb8d257cead02d38ad5e0f006af4b7fa6",
+          "start_token": 50252,
+          "needle_pages": [
+            20,
+            10
+          ],
+          "values": [
+            "5062003",
+            "8338478"
+          ],
+          "tokens_sha256": "1fbdd635eabc7ef49afb5f2b3d5c0c212f442deb91070e57092afde3a868b8bc"
+        },
+        {
+          "id": "train/44165.txt",
+          "source_sha256": "08b04c7e22109b37d0d8cf86e561bb9c5dae3c3f76079b860d91e182f9f7ff20",
+          "start_token": 42981,
+          "needle_pages": [
+            11,
+            8
+          ],
+          "values": [
+            "4077349",
+            "9162158"
+          ],
+          "tokens_sha256": "d620e4b2ba5887905e94a11609be80b772fd3de9beffadbbafc8a7a8017db250"
+        },
+        {
+          "id": "train/49618.txt",
+          "source_sha256": "f2fc40ad80c987b90235b5b42c802dd3a52b1c2a80d292ed45ef705616f265aa",
+          "start_token": 36862,
+          "needle_pages": [
+            27,
+            29
+          ],
+          "values": [
+            "7150049",
+            "6798624"
+          ],
+          "tokens_sha256": "94af6a5a194b5c29beaf10df3af1989ce73d5760cfcc5e2fb3cf8d56d3d0d51e"
+        },
+        {
+          "id": "train/27221.txt",
+          "source_sha256": "3f5b5cfb1816b76bc3fcebda29a33450a2151e5d40aa8cf08112fcc99bfac397",
+          "start_token": 9130,
+          "needle_pages": [
+            6,
+            21
+          ],
+          "values": [
+            "8657745",
+            "2834872"
+          ],
+          "tokens_sha256": "f03a4b6a5950e9cb44c4c9c2402dc0fabaf07186ee5f0422c12c9faee075fad4"
+        },
+        {
+          "id": "train/39064.txt",
+          "source_sha256": "af85f72218cb0c6d643c285bc0d3ba67b4c137bbf30ee788764babea6cdb9a84",
+          "start_token": 82455,
+          "needle_pages": [
+            28,
+            27
+          ],
+          "values": [
+            "2429229",
+            "1647773"
+          ],
+          "tokens_sha256": "51b11ff2e576fabb5b239f44815c4e66abb90bd4a1a7908d068dd972e6e47729"
+        },
+        {
+          "id": "train/7234.txt",
+          "source_sha256": "85d3febd20205049b24355b971b5921ffb373865bb2c549e67c9685a32ae09e0",
+          "start_token": 56797,
+          "needle_pages": [
+            9,
+            15
+          ],
+          "values": [
+            "3306721",
+            "5578192"
+          ],
+          "tokens_sha256": "b8c74cf20012e6ef62f60f844586129b11f5ab2db07221d6215fb8adf1666144"
+        },
+        {
+          "id": "train/33466.txt",
+          "source_sha256": "b868f169abdf45db3c5ebb2988d28ab628f622f3b7d158cefbe6a21607eb8691",
+          "start_token": 12592,
+          "needle_pages": [
+            6,
+            1
+          ],
+          "values": [
+            "1056707",
+            "7455442"
+          ],
+          "tokens_sha256": "810c7d87417c199de6079fa2b3cd6457c3e935bc61ab90930ff11ecc40623c8c"
+        }
+      ],
+      "Dev/Val": [
+        {
+          "id": "train/36055.txt",
+          "source_sha256": "270814cc56e00db494ef39c60298facf0103ec27b800e866dc1f6239b8f86f45",
+          "start_token": 148816,
+          "needle_pages": [
+            13,
+            15
+          ],
+          "values": [
+            "6997955",
+            "6702606"
+          ],
+          "tokens_sha256": "17b17e820bb259624c13947af403beac69afb7c7240a300786fb0171c6c5470d"
+        },
+        {
+          "id": "train/45677.txt",
+          "source_sha256": "c14f099c51e883c3a73830e572f01b57d356c621cd2147d810db9d233cae1f82",
+          "start_token": 7249,
+          "needle_pages": [
+            4,
+            1
+          ],
+          "values": [
+            "3308402",
+            "6381651"
+          ],
+          "tokens_sha256": "b9e4a26bff468c8c6f1c7e8701338a5d250ec81128418351279243bde4e3608d"
+        },
+        {
+          "id": "train/30072.txt",
+          "source_sha256": "a6ad6f21706a70f0833d707855995b80b4a68f7df137c994a5001d1a5b13b5df",
+          "start_token": 62469,
+          "needle_pages": [
+            13,
+            7
+          ],
+          "values": [
+            "9871961",
+            "9873535"
+          ],
+          "tokens_sha256": "f50c2757e36e2bd82689e870aaeb69dcb80d3e459e763dcf1ecf44b67206f0fd"
+        },
+        {
+          "id": "train/45907.txt",
+          "source_sha256": "62ae25bbbb17196f680455a986f1b78151c1aa7c2648826f1a51684680057022",
+          "start_token": 18660,
+          "needle_pages": [
+            27,
+            2
+          ],
+          "values": [
+            "6844441",
+            "1522424"
+          ],
+          "tokens_sha256": "1790af96216338d3622d71cbf90f439d0f2cb6d507e6d11787a5c2c3bf002ba5"
+        },
+        {
+          "id": "train/46918.txt",
+          "source_sha256": "3ba3c5f89bea33baf890b46856a225806f3780b8bfe21eea77ef21fd22c18a70",
+          "start_token": 2477,
+          "needle_pages": [
+            20,
+            7
+          ],
+          "values": [
+            "3117383",
+            "1659552"
+          ],
+          "tokens_sha256": "742aa159d593c83824577d6e4d8f798b5ecbce63190a19ff5de1f23f509da91a"
+        },
+        {
+          "id": "train/35942.txt",
+          "source_sha256": "7947c461bb2d147d02035a32198fef1f8ba0bc260d04044450cac7696a9f8656",
+          "start_token": 104822,
+          "needle_pages": [
+            6,
+            8
+          ],
+          "values": [
+            "6079814",
+            "2584195"
+          ],
+          "tokens_sha256": "ef9fc59111b0780ceac33927b0c961bd714b6d6f578c5762b722506d23f25259"
+        },
+        {
+          "id": "train/47883.txt",
+          "source_sha256": "0d9ec1fabd6c64154693f94e8b727a09400c559ac9b5afa758f2e1e1d36257ff",
+          "start_token": 13708,
+          "needle_pages": [
+            13,
+            2
+          ],
+          "values": [
+            "8875968",
+            "3071669"
+          ],
+          "tokens_sha256": "31c063a24e2be62b636977940efb595854db20ccb65dde88f2992b6b0b69bbfe"
+        },
+        {
+          "id": "train/56302.txt",
+          "source_sha256": "b8d11d6e72bd11c8dc979072776dca56889f77aabf3a49bcb8245c3ea02b571f",
+          "start_token": 104860,
+          "needle_pages": [
+            26,
+            9
+          ],
+          "values": [
+            "5173745",
+            "9096309"
+          ],
+          "tokens_sha256": "fdad9bd48252a243b0ef2995b6f4d4805b4bb83c3794b2cdf213fd91819c7e3b"
+        },
+        {
+          "id": "train/40473.txt",
+          "source_sha256": "0307cb6be94b42111817a3f5fbbbf55ca42aa0c5fd0432da4aef9582fa3a4295",
+          "start_token": 56857,
+          "needle_pages": [
+            23,
+            5
+          ],
+          "values": [
+            "6625485",
+            "7277601"
+          ],
+          "tokens_sha256": "34677742836e60773628fe5ced9d5e12a671221f70f2e7429a0e8a857725db1e"
+        },
+        {
+          "id": "train/37782.txt",
+          "source_sha256": "7198175fdb8146d059d48da724f470283626221eadffa7cd80b77688c8edb86c",
+          "start_token": 36839,
+          "needle_pages": [
+            15,
+            9
+          ],
+          "values": [
+            "8180174",
+            "6932585"
+          ],
+          "tokens_sha256": "d650125ea0ac27bc3f1d265c4f3ebb461d79afc38679370688643c096cb9e019"
+        },
+        {
+          "id": "train/36336.txt",
+          "source_sha256": "8901d3feae7e4626e6c87c565b681278b0552d82c4db015a8ea023914d3f64db",
+          "start_token": 218685,
+          "needle_pages": [
+            13,
+            21
+          ],
+          "values": [
+            "1448978",
+            "5619204"
+          ],
+          "tokens_sha256": "e71649a8f59472b6d8ee823c07b110646c2df5413b174793499f5b6643765cb7"
+        },
+        {
+          "id": "train/49557.txt",
+          "source_sha256": "6ff99bb9f42b55206a6583c84ee3be7a548c425245bc7239c7f6abb7636f98eb",
+          "start_token": 17960,
+          "needle_pages": [
+            12,
+            10
+          ],
+          "values": [
+            "4950476",
+            "8944322"
+          ],
+          "tokens_sha256": "aed97cd4bbd2a757f124ebd5e60df0037f00debd4071e54942eb8890d631d162"
+        },
+        {
+          "id": "train/53074.txt",
+          "source_sha256": "6bc42e9f395499597405f4abb252531d8f1512ee7d08c07383fed02060b8519b",
+          "start_token": 48233,
+          "needle_pages": [
+            23,
+            17
+          ],
+          "values": [
+            "2053527",
+            "6120134"
+          ],
+          "tokens_sha256": "b5a543c7788d68ba9199142e09746917f742aaebd309ff9bbc41bc9dc0095f7c"
+        },
+        {
+          "id": "train/34873.txt",
+          "source_sha256": "550187c205b56e8233d8533a8091eaa5bd58293d4346243425b5e0a4b1bd4432",
+          "start_token": 18757,
+          "needle_pages": [
+            6,
+            5
+          ],
+          "values": [
+            "8658140",
+            "7465908"
+          ],
+          "tokens_sha256": "06133ab97b031f71377da092492b4680a39752ffcaed1e174ea8f619c954ce82"
+        },
+        {
+          "id": "train/42027.txt",
+          "source_sha256": "10eceae0f814e94ce65dafe4fb5538a865178692351a8503bad6d7628283d810",
+          "start_token": 63704,
+          "needle_pages": [
+            14,
+            18
+          ],
+          "values": [
+            "6814775",
+            "3696710"
+          ],
+          "tokens_sha256": "aeb79049b38e9e77d8d71f90b0a465974fcac9a3bb2e60c9853d36865f7e7172"
+        },
+        {
+          "id": "train/33619.txt",
+          "source_sha256": "0228111cbb02ec3d0f45bdd618ec66a0ba4e513833b80979213bfadc688e41ce",
+          "start_token": 9925,
+          "needle_pages": [
+            18,
+            1
+          ],
+          "values": [
+            "3443290",
+            "5379640"
+          ],
+          "tokens_sha256": "0db85ab067caaa108698f7a4a69d81614b5e1771e9ecb7def0fcf5056b55f944"
+        }
+      ]
+    }
+  },
+  "sample_rng": "Python Random(int(SHA256('42/{task}/{document_id}'),16)); uniform contiguous window",
+  "task_A": "256 suffix targets, full vocab forward KL and exp(mean NLL) per sample",
+  "task_B": {
+    "query": "\nRetrieve the values of keys ALPHA and BRAVO. Give the two seven-digit numbers in that order, separated by a space.\nAnswer:",
+    "needle": "\nThe value of key {key} is {value}.\n",
+    "keys": [
+      "ALPHA",
+      "BRAVO"
+    ],
+    "answer": " {ALPHA} {BRAVO}",
+    "placement": "sample two pages without replacement; replace centered equal-length span in each",
+    "teacher_forcing": "answer tokens only; prefix/query/answer encoded separately without special tokens",
+    "decoding": "greedy, stop at model EOS or 32 new tokens",
+    "Strict_EM": "all digit runs exactly equal the ordered pair",
+    "Needle_Recall": "fraction of two values appearing as exact digit runs"
+  },
+  "summary": "unweighted mean and population std over sample metrics",
+  "diagnostic_conventions": "layers zero-based; page bands [1,10], [11,20], [21,29]; enrichment pooled within K or V",
+  "environment": {
+    "A": {
+      "torch": "2.5.1+cu121",
+      "transformers": "5.14.1",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "cuda": "12.1",
+      "eos": [
+        151643,
+        151645
+      ]
+    },
+    "B": {
+      "torch": "2.5.1+cu121",
+      "transformers": "5.14.1",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "cuda": "12.1",
+      "eos": [
+        151643,
+        151645
+      ]
+    }
+  },
+  "plugin_sha256": "c135e83ded4ce6dd63280633a02c55028581ccc26aa2b80d1c0926a640368e69"
+}

@@ -1,0 +1,3598 @@
+{
+  "seed": 42,
+  "weights_frozen": true,
+  "attention": "sdpa",
+  "test_split_touched": false,
+  "models": {
+    "Llama-3.1-8B-Instruct": {
+      "path": "/cluster/home/zengy/hf-cache/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659",
+      "shape": [
+        32,
+        2,
+        8
+      ],
+      "slots": 512,
+      "head_dim": 128,
+      "weight_index_sha256": "146776fce3f6db1103aa6f249e65ee5544c5923ce6f971b092eee79aa6e5d37b",
+      "tokenizer_config_sha256": "177c7b61e616fecb84c17ce0591acb92c6c4d60e9ac5ababfb940ff23bbcd424"
+    },
+    "Qwen2.5-7B-Instruct": {
+      "path": "/cluster/home/zengy/workspace/EXP-01_gate0/model",
+      "shape": [
+        28,
+        2,
+        4
+      ],
+      "slots": 224,
+      "head_dim": 128,
+      "weight_index_sha256": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+      "tokenizer_config_sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+    }
+  },
+  "qwen_source_manifest_sha256": "605f1a206af60816d3481301d96bb8a12e16d533368c1ad0ef027cb33001a59d",
+  "llama_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "context_max": 4096,
+  "prefix": 3840,
+  "page_tokens": 128,
+  "protected": [
+    "Page 0",
+    "Page 29",
+    "entire suffix"
+  ],
+  "controllable_pages": [
+    1,
+    28
+  ],
+  "controllable_tokens": 3584,
+  "samples": {
+    "B": {
+      "Dev/Cal": [
+        {
+          "id": "train/48583.txt",
+          "start_token": 14461,
+          "needle_pages": [
+            11,
+            24,
+            6,
+            2
+          ]
+        },
+        {
+          "id": "train/57921.txt",
+          "start_token": 21273,
+          "needle_pages": [
+            16,
+            3,
+            21,
+            2
+          ]
+        },
+        {
+          "id": "train/27162.txt",
+          "start_token": 46454,
+          "needle_pages": [
+            25,
+            26,
+            5,
+            14
+          ]
+        },
+        {
+          "id": "train/43880.txt",
+          "start_token": 2520,
+          "needle_pages": [
+            12,
+            15,
+            6,
+            11
+          ]
+        },
+        {
+          "id": "train/50785.txt",
+          "start_token": 58578,
+          "needle_pages": [
+            8,
+            18,
+            23,
+            26
+          ]
+        },
+        {
+          "id": "train/15384.txt",
+          "start_token": 55586,
+          "needle_pages": [
+            3,
+            14,
+            19,
+            10
+          ]
+        },
+        {
+          "id": "train/35615.txt",
+          "start_token": 75155,
+          "needle_pages": [
+            17,
+            2,
+            5,
+            15
+          ]
+        },
+        {
+          "id": "train/48197.txt",
+          "start_token": 83090,
+          "needle_pages": [
+            28,
+            6,
+            13,
+            4
+          ]
+        },
+        {
+          "id": "train/57858.txt",
+          "start_token": 40949,
+          "needle_pages": [
+            18,
+            4,
+            27,
+            6
+          ]
+        },
+        {
+          "id": "train/37889.txt",
+          "start_token": 50252,
+          "needle_pages": [
+            26,
+            19,
+            13,
+            7
+          ]
+        },
+        {
+          "id": "train/44165.txt",
+          "start_token": 42981,
+          "needle_pages": [
+            13,
+            28,
+            23,
+            27
+          ]
+        },
+        {
+          "id": "train/49618.txt",
+          "start_token": 36862,
+          "needle_pages": [
+            16,
+            4,
+            25,
+            18
+          ]
+        },
+        {
+          "id": "train/27221.txt",
+          "start_token": 9130,
+          "needle_pages": [
+            16,
+            22,
+            15,
+            4
+          ]
+        },
+        {
+          "id": "train/39064.txt",
+          "start_token": 82455,
+          "needle_pages": [
+            14,
+            10,
+            3,
+            9
+          ]
+        },
+        {
+          "id": "train/7234.txt",
+          "start_token": 56797,
+          "needle_pages": [
+            13,
+            28,
+            9,
+            27
+          ]
+        },
+        {
+          "id": "train/33466.txt",
+          "start_token": 12592,
+          "needle_pages": [
+            18,
+            10,
+            3,
+            26
+          ]
+        }
+      ],
+      "Dev/Val": [
+        {
+          "id": "train/36055.txt",
+          "start_token": 148816,
+          "needle_pages": [
+            17,
+            25,
+            14,
+            23
+          ]
+        },
+        {
+          "id": "train/45677.txt",
+          "start_token": 7249,
+          "needle_pages": [
+            16,
+            17,
+            27,
+            2
+          ]
+        },
+        {
+          "id": "train/30072.txt",
+          "start_token": 62469,
+          "needle_pages": [
+            13,
+            4,
+            23,
+            6
+          ]
+        },
+        {
+          "id": "train/45907.txt",
+          "start_token": 18660,
+          "needle_pages": [
+            6,
+            19,
+            3,
+            22
+          ]
+        },
+        {
+          "id": "train/46918.txt",
+          "start_token": 2477,
+          "needle_pages": [
+            18,
+            15,
+            20,
+            12
+          ]
+        },
+        {
+          "id": "train/35942.txt",
+          "start_token": 104822,
+          "needle_pages": [
+            15,
+            8,
+            28,
+            1
+          ]
+        },
+        {
+          "id": "train/47883.txt",
+          "start_token": 13708,
+          "needle_pages": [
+            5,
+            26,
+            6,
+            11
+          ]
+        },
+        {
+          "id": "train/56302.txt",
+          "start_token": 104860,
+          "needle_pages": [
+            24,
+            2,
+            18,
+            6
+          ]
+        },
+        {
+          "id": "train/40473.txt",
+          "start_token": 56857,
+          "needle_pages": [
+            6,
+            28,
+            10,
+            11
+          ]
+        },
+        {
+          "id": "train/37782.txt",
+          "start_token": 36839,
+          "needle_pages": [
+            21,
+            16,
+            27,
+            2
+          ]
+        },
+        {
+          "id": "train/36336.txt",
+          "start_token": 218685,
+          "needle_pages": [
+            3,
+            18,
+            17,
+            23
+          ]
+        },
+        {
+          "id": "train/49557.txt",
+          "start_token": 17960,
+          "needle_pages": [
+            18,
+            14,
+            28,
+            22
+          ]
+        },
+        {
+          "id": "train/53074.txt",
+          "start_token": 48233,
+          "needle_pages": [
+            28,
+            27,
+            13,
+            9
+          ]
+        },
+        {
+          "id": "train/34873.txt",
+          "start_token": 18757,
+          "needle_pages": [
+            26,
+            15,
+            24,
+            17
+          ]
+        },
+        {
+          "id": "train/42027.txt",
+          "start_token": 63704,
+          "needle_pages": [
+            22,
+            28,
+            1,
+            4
+          ]
+        },
+        {
+          "id": "train/33619.txt",
+          "start_token": 9925,
+          "needle_pages": [
+            13,
+            16,
+            27,
+            7
+          ]
+        }
+      ]
+    },
+    "A": {
+      "Dev/Cal": [
+        {
+          "id": "train/74.txt",
+          "start_token": 77013
+        },
+        {
+          "id": "train/9973.txt",
+          "start_token": 7037
+        },
+        {
+          "id": "train/36110.txt",
+          "start_token": 3143
+        },
+        {
+          "id": "train/25974.txt",
+          "start_token": 23885
+        },
+        {
+          "id": "train/31639.txt",
+          "start_token": 32405
+        },
+        {
+          "id": "train/46063.txt",
+          "start_token": 67033
+        },
+        {
+          "id": "train/10849.txt",
+          "start_token": 13440
+        },
+        {
+          "id": "train/32262.txt",
+          "start_token": 115446
+        },
+        {
+          "id": "train/44348.txt",
+          "start_token": 25614
+        },
+        {
+          "id": "train/56833.txt",
+          "start_token": 73671
+        },
+        {
+          "id": "train/36703.txt",
+          "start_token": 27246
+        },
+        {
+          "id": "train/44904.txt",
+          "start_token": 4610
+        },
+        {
+          "id": "train/42393.txt",
+          "start_token": 144645
+        },
+        {
+          "id": "train/52898.txt",
+          "start_token": 10802
+        },
+        {
+          "id": "train/58455.txt",
+          "start_token": 123356
+        },
+        {
+          "id": "train/42913.txt",
+          "start_token": 13095
+        }
+      ],
+      "Dev/Val": [
+        {
+          "id": "train/49479.txt",
+          "start_token": 6421
+        },
+        {
+          "id": "train/45585.txt",
+          "start_token": 164175
+        },
+        {
+          "id": "train/41109.txt",
+          "start_token": 20106
+        },
+        {
+          "id": "train/27967.txt",
+          "start_token": 12076
+        },
+        {
+          "id": "train/52813.txt",
+          "start_token": 91116
+        },
+        {
+          "id": "train/608.txt",
+          "start_token": 19068
+        },
+        {
+          "id": "train/55380.txt",
+          "start_token": 59833
+        },
+        {
+          "id": "train/48084.txt",
+          "start_token": 85792
+        },
+        {
+          "id": "train/45997.txt",
+          "start_token": 279661
+        },
+        {
+          "id": "train/996.txt",
+          "start_token": 3140
+        },
+        {
+          "id": "train/4225.txt",
+          "start_token": 35240
+        },
+        {
+          "id": "train/9793.txt",
+          "start_token": 34058
+        },
+        {
+          "id": "train/56505.txt",
+          "start_token": 40513
+        },
+        {
+          "id": "train/40798.txt",
+          "start_token": 331494
+        },
+        {
+          "id": "train/42307.txt",
+          "start_token": 14845
+        },
+        {
+          "id": "train/41310.txt",
+          "start_token": 107687
+        }
+      ]
+    }
+  },
+  "native_template_parts": {
+    "Qwen2.5-7B-Instruct": [
+      "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\n",
+      "<|im_end|>\n<|im_start|>assistant\n"
+    ],
+    "Llama-3.1-8B-Instruct": [
+      "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Jul 2024\n\n<|eot_id|><|start_header_id|>user<|end_header_id|>\n\n",
+      "<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n"
+    ]
+  },
+  "experiment": "EXP-06_bg_equal_byte_verdict",
+  "dtype": "bfloat16",
+  "reconstruction_dtype": "bfloat16",
+  "protected_dtype": "bfloat16",
+  "reference_dtype": "bfloat16",
+  "batch_size": 1,
+  "environment": {
+    "qwen-A": {
+      "torch": "2.5.1+cu121",
+      "transformers": "5.14.1",
+      "cuda": "12.1",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "eos": [
+        151643,
+        151645
+      ]
+    },
+    "qwen-B": {
+      "torch": "2.5.1+cu121",
+      "transformers": "5.14.1",
+      "cuda": "12.1",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "eos": [
+        151643,
+        151645
+      ]
+    },
+    "llama-A": {
+      "torch": "2.5.1+cu121",
+      "transformers": "5.14.1",
+      "cuda": "12.1",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "eos": [
+        128001,
+        128008,
+        128009
+      ]
+    },
+    "llama-B": {
+      "torch": "2.5.1+cu121",
+      "transformers": "5.14.1",
+      "cuda": "12.1",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "eos": [
+        128001,
+        128008,
+        128009
+      ]
+    }
+  },
+  "data_source": "/cluster/home/zengy/workspace/EXP-01_gate0/books",
+  "splits": {
+    "A": {
+      "Dev/Cal": [
+        "train/74.txt",
+        "train/9973.txt",
+        "train/36110.txt",
+        "train/25974.txt",
+        "train/31639.txt",
+        "train/46063.txt",
+        "train/10849.txt",
+        "train/32262.txt",
+        "train/44348.txt",
+        "train/56833.txt",
+        "train/36703.txt",
+        "train/44904.txt",
+        "train/42393.txt",
+        "train/52898.txt",
+        "train/58455.txt",
+        "train/42913.txt"
+      ],
+      "Dev/Val": [
+        "train/49479.txt",
+        "train/45585.txt",
+        "train/41109.txt",
+        "train/27967.txt",
+        "train/52813.txt",
+        "train/608.txt",
+        "train/55380.txt",
+        "train/48084.txt",
+        "train/45997.txt",
+        "train/996.txt",
+        "train/4225.txt",
+        "train/9793.txt",
+        "train/56505.txt",
+        "train/40798.txt",
+        "train/42307.txt",
+        "train/41310.txt"
+      ]
+    },
+    "B": {
+      "Dev/Cal": [
+        "train/48583.txt",
+        "train/57921.txt",
+        "train/27162.txt",
+        "train/43880.txt",
+        "train/50785.txt",
+        "train/15384.txt",
+        "train/35615.txt",
+        "train/48197.txt",
+        "train/57858.txt",
+        "train/37889.txt",
+        "train/44165.txt",
+        "train/49618.txt",
+        "train/27221.txt",
+        "train/39064.txt",
+        "train/7234.txt",
+        "train/33466.txt"
+      ],
+      "Dev/Val": [
+        "train/36055.txt",
+        "train/45677.txt",
+        "train/30072.txt",
+        "train/45907.txt",
+        "train/46918.txt",
+        "train/35942.txt",
+        "train/47883.txt",
+        "train/56302.txt",
+        "train/40473.txt",
+        "train/37782.txt",
+        "train/36336.txt",
+        "train/49557.txt",
+        "train/53074.txt",
+        "train/34873.txt",
+        "train/42027.txt",
+        "train/33619.txt"
+      ]
+    }
+  },
+  "source_book_sha256": {
+    "train/74.txt": "620bd1395dd4c2d30f86e5b977bde8e875c60f6f0f366cb3fbc292925ac65d4f",
+    "train/9973.txt": "3e11ecc4daa875e7d166961b655c45abdd77a139dc409559a5c8d9f7fb372bb2",
+    "train/36110.txt": "a114001e002eb4a0f1e1fb84e4c884d54da121f631f60200dd44aa574b20a68d",
+    "train/25974.txt": "0454baff213709cbdc0f7594168c2b05c3b7c4f5e0fdc3c9faa866680b337fda",
+    "train/31639.txt": "39fa272fabb60471be1a0ab00e6675dff7d5cdd7b726f670706afb139c33d1e1",
+    "train/46063.txt": "b5c53fdf16957a8b1200a98d14c9774a21370797029f23d43ecf1e54e7b49ead",
+    "train/10849.txt": "832babf889d9dd68482ff41bdace2b3673dc589c3046b1db3d59f26b158d910a",
+    "train/32262.txt": "19f7062b38a85a5199294d448932b403ae8fe1b64a092500bdff88f198801063",
+    "train/44348.txt": "d6c6c956753d6880e1e17ee5d25cf9356f1889613135668396f10f178cd6bc40",
+    "train/56833.txt": "657985b9bbc6dbe6638a48ff6717add38a3fb6721a7e1f9c58a21d2c697f69e6",
+    "train/36703.txt": "0bc0720468c49788dc3ddecb8396132f31393ab0bca6439a6649c0fb4131668c",
+    "train/44904.txt": "abfed9717252cd5ddc1d15b35fb72481cc3d4167da5d70025ad3405edf420274",
+    "train/42393.txt": "16347b00a81cb7f0ca6b6787caa068615de8f7434e998db13df52e6a9f6a5c7f",
+    "train/52898.txt": "00f32b2eb970e45bf040733c6cddf4d5eb711c9bbfc28ee2ae1a2c03e5818346",
+    "train/58455.txt": "acf6e4e3d88ee4ecd8acfcbfd6254f6b0387f873ac424df396d40a2ddaaec71b",
+    "train/42913.txt": "b7a68ae3dfe175c8e84815d8213a41ab1689f6fea45c11fe3d19edf2676c270b",
+    "train/49479.txt": "ae3f3e0ffe24811cd84e3a6fba749c7a5f14159e18eca03af6a7593d864cab18",
+    "train/45585.txt": "44bca39279dbe8a18dc22a967c19d5f68f4122602914b908661a02a94118d30a",
+    "train/41109.txt": "b15096464d1bf76d1d5484d03683e530b387a9186b0add9ca193afa0b6885342",
+    "train/27967.txt": "0c49564cf392c631cccb071e5afc093bade7c0a9b2900d96f59bc88a092be943",
+    "train/52813.txt": "bfcad643c363b7579914702518ac17fb30cefbdc8b7b331efd97024833de4473",
+    "train/608.txt": "a913a5954b270e92aad1f06d8706c31ff79aa27488d39c083a0c2e58a7a6e29e",
+    "train/55380.txt": "53a026f55663fed68c22cdd514f1d9a7057bd3416788b194c0e5da4bd03b17ee",
+    "train/48084.txt": "2acc9b87b01e1b8f657e44303249932d111848d850663cc7ad4c5137423fb02a",
+    "train/45997.txt": "29b323a2c4d03fdf2f2f4bad9d3826192ad1f8a437cda2206282d3025bbcd4fa",
+    "train/996.txt": "d7d5f3e110db9639683e971a287f9e6f30b6f100a3aa02711fd4423e032d888b",
+    "train/4225.txt": "e1e281a1699b002ba78dc8d72a561399336ed23fe52561a5b3ef1277d370e3be",
+    "train/9793.txt": "fdc57d1a6c4082c60172e6c35985553a69cc210f50ac7e77f7d116f97bf80864",
+    "train/56505.txt": "3005b063bd4d3920f63f7ebd515c1db8d4d0688d6dbf5b9dd18db9d40ec0235f",
+    "train/40798.txt": "92975e46d0911b757ad2929d6d0e7fb9543878d0bcce1e2d492307e415c98a2b",
+    "train/42307.txt": "31ea0b7cab9737afdcb8d9d603ee3254cd249a34bc0e2f513f7e51f3fb0bc972",
+    "train/41310.txt": "de969cfe26d696f2a9e89c1905025815017ef3c391792107cff4748d1230ae17",
+    "train/36055.txt": "270814cc56e00db494ef39c60298facf0103ec27b800e866dc1f6239b8f86f45",
+    "train/45677.txt": "c14f099c51e883c3a73830e572f01b57d356c621cd2147d810db9d233cae1f82",
+    "train/30072.txt": "a6ad6f21706a70f0833d707855995b80b4a68f7df137c994a5001d1a5b13b5df",
+    "train/45907.txt": "62ae25bbbb17196f680455a986f1b78151c1aa7c2648826f1a51684680057022",
+    "train/46918.txt": "3ba3c5f89bea33baf890b46856a225806f3780b8bfe21eea77ef21fd22c18a70",
+    "train/35942.txt": "7947c461bb2d147d02035a32198fef1f8ba0bc260d04044450cac7696a9f8656",
+    "train/47883.txt": "0d9ec1fabd6c64154693f94e8b727a09400c559ac9b5afa758f2e1e1d36257ff",
+    "train/56302.txt": "b8d11d6e72bd11c8dc979072776dca56889f77aabf3a49bcb8245c3ea02b571f",
+    "train/40473.txt": "0307cb6be94b42111817a3f5fbbbf55ca42aa0c5fd0432da4aef9582fa3a4295",
+    "train/37782.txt": "7198175fdb8146d059d48da724f470283626221eadffa7cd80b77688c8edb86c",
+    "train/36336.txt": "8901d3feae7e4626e6c87c565b681278b0552d82c4db015a8ea023914d3f64db",
+    "train/49557.txt": "6ff99bb9f42b55206a6583c84ee3be7a548c425245bc7239c7f6abb7636f98eb",
+    "train/53074.txt": "6bc42e9f395499597405f4abb252531d8f1512ee7d08c07383fed02060b8519b",
+    "train/34873.txt": "550187c205b56e8233d8533a8091eaa5bd58293d4346243425b5e0a4b1bd4432",
+    "train/42027.txt": "10eceae0f814e94ce65dafe4fb5538a865178692351a8503bad6d7628283d810",
+    "train/33619.txt": "0228111cbb02ec3d0f45bdd618ec66a0ba4e513833b80979213bfadc688e41ce"
+  },
+  "llama_source_character_offsets": {
+    "B": {
+      "Dev/Val": {
+        "train/36055.txt": 568655,
+        "train/45677.txt": 30674,
+        "train/30072.txt": 255846,
+        "train/45907.txt": 74985,
+        "train/46918.txt": 9423,
+        "train/35942.txt": 430401,
+        "train/47883.txt": 60460,
+        "train/56302.txt": 481708,
+        "train/40473.txt": 243341,
+        "train/37782.txt": 156688,
+        "train/36336.txt": 892088,
+        "train/49557.txt": 79745,
+        "train/53074.txt": 196328,
+        "train/34873.txt": 82809,
+        "train/42027.txt": 246435,
+        "train/33619.txt": 42105
+      }
+    },
+    "A": {
+      "Dev/Cal": {
+        "train/74.txt": 310291,
+        "train/9973.txt": 29431,
+        "train/36110.txt": 11944,
+        "train/25974.txt": 94785,
+        "train/31639.txt": 164151,
+        "train/46063.txt": 265110,
+        "train/10849.txt": 52836,
+        "train/32262.txt": 442981,
+        "train/44348.txt": 106911,
+        "train/56833.txt": 319860,
+        "train/36703.txt": 112954,
+        "train/44904.txt": 17206,
+        "train/42393.txt": 600370,
+        "train/52898.txt": 46836,
+        "train/58455.txt": 502533,
+        "train/42913.txt": 58931
+      },
+      "Dev/Val": {
+        "train/49479.txt": 26731,
+        "train/45585.txt": 679588,
+        "train/41109.txt": 85731,
+        "train/27967.txt": 48139,
+        "train/52813.txt": 384755,
+        "train/608.txt": 81496,
+        "train/55380.txt": 250789,
+        "train/48084.txt": 336009,
+        "train/45997.txt": 1197717,
+        "train/996.txt": 11346,
+        "train/4225.txt": 158001,
+        "train/9793.txt": 144670,
+        "train/56505.txt": 173879,
+        "train/40798.txt": 1326836,
+        "train/42307.txt": 58937,
+        "train/41310.txt": 445188
+      }
+    }
+  },
+  "needle_assignments": {
+    "train/48583.txt": {
+      "keys": [
+        "UMBER",
+        "DELTA",
+        "AMBER",
+        "XENON",
+        "IVORY",
+        "HAZEL",
+        "WILLOW",
+        "EMBER",
+        "ACORN",
+        "RAVEN",
+        "CEDAR",
+        "NORTH",
+        "BIRCH",
+        "ZEBRA",
+        "PEARL",
+        "TIGER",
+        "MAPLE",
+        "YARROW",
+        "JADE",
+        "OLIVE",
+        "LEMON",
+        "FROST",
+        "GLASS",
+        "BROOK",
+        "VIOLET",
+        "KOALA",
+        "QUARTZ",
+        "SOLAR"
+      ],
+      "values": [
+        "1109031",
+        "3678638",
+        "8090293",
+        "6708456",
+        "5661907",
+        "3608513",
+        "4612365",
+        "6647119",
+        "2714803",
+        "2556017",
+        "7374122",
+        "2622631",
+        "7022674",
+        "6770619",
+        "5437923",
+        "1728977",
+        "8707870",
+        "9996414",
+        "3094235",
+        "7350753",
+        "2322047",
+        "5918715",
+        "7067228",
+        "4226067",
+        "2166941",
+        "1768805",
+        "4823498",
+        "5855124"
+      ],
+      "targets": [
+        "CEDAR",
+        "BROOK",
+        "HAZEL",
+        "DELTA"
+      ],
+      "needle_pages": [
+        11,
+        24,
+        6,
+        2
+      ],
+      "expected": [
+        "7374122",
+        "4226067",
+        "3608513",
+        "3678638"
+      ]
+    },
+    "train/57921.txt": {
+      "keys": [
+        "MAPLE",
+        "IVORY",
+        "OLIVE",
+        "UMBER",
+        "LEMON",
+        "FROST",
+        "XENON",
+        "VIOLET",
+        "GLASS",
+        "ACORN",
+        "CEDAR",
+        "WILLOW",
+        "HAZEL",
+        "RAVEN",
+        "PEARL",
+        "TIGER",
+        "EMBER",
+        "KOALA",
+        "SOLAR",
+        "DELTA",
+        "QUARTZ",
+        "BROOK",
+        "AMBER",
+        "BIRCH",
+        "NORTH",
+        "YARROW",
+        "ZEBRA",
+        "JADE"
+      ],
+      "values": [
+        "2110460",
+        "4539704",
+        "6279418",
+        "4567281",
+        "9375710",
+        "7637601",
+        "8698256",
+        "3396987",
+        "5443951",
+        "3342608",
+        "5137722",
+        "5408072",
+        "8187926",
+        "7700828",
+        "7073292",
+        "4679591",
+        "3320821",
+        "9548432",
+        "9279821",
+        "2525206",
+        "1790481",
+        "2839607",
+        "3564251",
+        "3684052",
+        "8082668",
+        "2065818",
+        "7455324",
+        "7402509"
+      ],
+      "targets": [
+        "TIGER",
+        "OLIVE",
+        "QUARTZ",
+        "IVORY"
+      ],
+      "needle_pages": [
+        16,
+        3,
+        21,
+        2
+      ],
+      "expected": [
+        "4679591",
+        "6279418",
+        "1790481",
+        "4539704"
+      ]
+    },
+    "train/27162.txt": {
+      "keys": [
+        "RAVEN",
+        "AMBER",
+        "VIOLET",
+        "XENON",
+        "DELTA",
+        "ZEBRA",
+        "BROOK",
+        "IVORY",
+        "KOALA",
+        "YARROW",
+        "JADE",
+        "NORTH",
+        "FROST",
+        "HAZEL",
+        "ACORN",
+        "LEMON",
+        "MAPLE",
+        "EMBER",
+        "UMBER",
+        "CEDAR",
+        "BIRCH",
+        "GLASS",
+        "PEARL",
+        "WILLOW",
+        "OLIVE",
+        "QUARTZ",
+        "SOLAR",
+        "TIGER"
+      ],
+      "values": [
+        "9897858",
+        "1009594",
+        "6438436",
+        "9197443",
+        "1326765",
+        "2876828",
+        "7089806",
+        "6159230",
+        "5017343",
+        "1971823",
+        "5041154",
+        "2321324",
+        "2437026",
+        "9153566",
+        "2161193",
+        "9937326",
+        "3109911",
+        "3154051",
+        "8973915",
+        "3770370",
+        "5446912",
+        "9852897",
+        "8099076",
+        "4553384",
+        "4374754",
+        "6229731",
+        "7693979",
+        "7264956"
+      ],
+      "targets": [
+        "OLIVE",
+        "QUARTZ",
+        "DELTA",
+        "HAZEL"
+      ],
+      "needle_pages": [
+        25,
+        26,
+        5,
+        14
+      ],
+      "expected": [
+        "4374754",
+        "6229731",
+        "1326765",
+        "9153566"
+      ]
+    },
+    "train/43880.txt": {
+      "keys": [
+        "HAZEL",
+        "CEDAR",
+        "KOALA",
+        "AMBER",
+        "SOLAR",
+        "RAVEN",
+        "BROOK",
+        "XENON",
+        "VIOLET",
+        "YARROW",
+        "ACORN",
+        "BIRCH",
+        "TIGER",
+        "QUARTZ",
+        "UMBER",
+        "FROST",
+        "OLIVE",
+        "IVORY",
+        "DELTA",
+        "EMBER",
+        "PEARL",
+        "LEMON",
+        "ZEBRA",
+        "GLASS",
+        "JADE",
+        "NORTH",
+        "MAPLE",
+        "WILLOW"
+      ],
+      "values": [
+        "4194548",
+        "2582524",
+        "2626229",
+        "8231838",
+        "6944126",
+        "8106470",
+        "7897151",
+        "8835373",
+        "1908841",
+        "2651177",
+        "2016911",
+        "7754864",
+        "6692553",
+        "2833230",
+        "5171761",
+        "4214348",
+        "4191175",
+        "9997381",
+        "8526486",
+        "3351868",
+        "8077999",
+        "4078418",
+        "5673212",
+        "8761611",
+        "5191056",
+        "2264748",
+        "8434500",
+        "2642635"
+      ],
+      "targets": [
+        "BIRCH",
+        "UMBER",
+        "RAVEN",
+        "ACORN"
+      ],
+      "needle_pages": [
+        12,
+        15,
+        6,
+        11
+      ],
+      "expected": [
+        "7754864",
+        "5171761",
+        "8106470",
+        "2016911"
+      ]
+    },
+    "train/50785.txt": {
+      "keys": [
+        "AMBER",
+        "CEDAR",
+        "YARROW",
+        "HAZEL",
+        "FROST",
+        "NORTH",
+        "PEARL",
+        "VIOLET",
+        "GLASS",
+        "MAPLE",
+        "BIRCH",
+        "XENON",
+        "SOLAR",
+        "BROOK",
+        "TIGER",
+        "EMBER",
+        "ZEBRA",
+        "UMBER",
+        "WILLOW",
+        "IVORY",
+        "LEMON",
+        "RAVEN",
+        "JADE",
+        "ACORN",
+        "QUARTZ",
+        "OLIVE",
+        "KOALA",
+        "DELTA"
+      ],
+      "values": [
+        "1959074",
+        "1841248",
+        "8999183",
+        "9436429",
+        "9910817",
+        "3641282",
+        "1954280",
+        "9519948",
+        "2344047",
+        "4117625",
+        "2149597",
+        "2140194",
+        "4946066",
+        "7774229",
+        "3011363",
+        "5130808",
+        "1666754",
+        "2375453",
+        "8033426",
+        "9770838",
+        "6307805",
+        "5374922",
+        "4426900",
+        "6271130",
+        "5004485",
+        "5456272",
+        "7640184",
+        "3195773"
+      ],
+      "targets": [
+        "VIOLET",
+        "UMBER",
+        "JADE",
+        "OLIVE"
+      ],
+      "needle_pages": [
+        8,
+        18,
+        23,
+        26
+      ],
+      "expected": [
+        "9519948",
+        "2375453",
+        "4426900",
+        "5456272"
+      ]
+    },
+    "train/15384.txt": {
+      "keys": [
+        "KOALA",
+        "YARROW",
+        "CEDAR",
+        "AMBER",
+        "OLIVE",
+        "TIGER",
+        "SOLAR",
+        "DELTA",
+        "ZEBRA",
+        "RAVEN",
+        "GLASS",
+        "QUARTZ",
+        "IVORY",
+        "WILLOW",
+        "FROST",
+        "BIRCH",
+        "UMBER",
+        "NORTH",
+        "EMBER",
+        "XENON",
+        "HAZEL",
+        "VIOLET",
+        "JADE",
+        "PEARL",
+        "ACORN",
+        "BROOK",
+        "MAPLE",
+        "LEMON"
+      ],
+      "values": [
+        "3253031",
+        "5437001",
+        "2936571",
+        "2795765",
+        "3607983",
+        "5569244",
+        "5727085",
+        "4533779",
+        "6752576",
+        "4415796",
+        "5428914",
+        "9479356",
+        "9196204",
+        "5213115",
+        "1852264",
+        "2548511",
+        "8106422",
+        "5641923",
+        "1739653",
+        "1059486",
+        "6596150",
+        "3194789",
+        "5394880",
+        "3710895",
+        "8412769",
+        "8175395",
+        "1162230",
+        "2876932"
+      ],
+      "targets": [
+        "CEDAR",
+        "WILLOW",
+        "EMBER",
+        "RAVEN"
+      ],
+      "needle_pages": [
+        3,
+        14,
+        19,
+        10
+      ],
+      "expected": [
+        "2936571",
+        "5213115",
+        "1739653",
+        "4415796"
+      ]
+    },
+    "train/35615.txt": {
+      "keys": [
+        "BIRCH",
+        "ACORN",
+        "LEMON",
+        "SOLAR",
+        "RAVEN",
+        "EMBER",
+        "NORTH",
+        "WILLOW",
+        "BROOK",
+        "JADE",
+        "ZEBRA",
+        "TIGER",
+        "XENON",
+        "DELTA",
+        "KOALA",
+        "OLIVE",
+        "VIOLET",
+        "QUARTZ",
+        "FROST",
+        "IVORY",
+        "GLASS",
+        "UMBER",
+        "YARROW",
+        "PEARL",
+        "HAZEL",
+        "AMBER",
+        "CEDAR",
+        "MAPLE"
+      ],
+      "values": [
+        "1415846",
+        "4009172",
+        "6573147",
+        "7907400",
+        "5163555",
+        "5476257",
+        "3670896",
+        "2813543",
+        "7417985",
+        "1649691",
+        "8896868",
+        "4731818",
+        "4348276",
+        "8722606",
+        "6866294",
+        "6120253",
+        "4818418",
+        "4740036",
+        "1397023",
+        "4240180",
+        "7685149",
+        "6507321",
+        "5674183",
+        "2164686",
+        "5682940",
+        "6891254",
+        "9546409",
+        "7705490"
+      ],
+      "targets": [
+        "VIOLET",
+        "ACORN",
+        "RAVEN",
+        "KOALA"
+      ],
+      "needle_pages": [
+        17,
+        2,
+        5,
+        15
+      ],
+      "expected": [
+        "4818418",
+        "4009172",
+        "5163555",
+        "6866294"
+      ]
+    },
+    "train/48197.txt": {
+      "keys": [
+        "AMBER",
+        "DELTA",
+        "IVORY",
+        "FROST",
+        "SOLAR",
+        "ZEBRA",
+        "BIRCH",
+        "ACORN",
+        "TIGER",
+        "NORTH",
+        "LEMON",
+        "KOALA",
+        "XENON",
+        "JADE",
+        "WILLOW",
+        "VIOLET",
+        "GLASS",
+        "OLIVE",
+        "UMBER",
+        "EMBER",
+        "BROOK",
+        "YARROW",
+        "QUARTZ",
+        "HAZEL",
+        "MAPLE",
+        "RAVEN",
+        "CEDAR",
+        "PEARL"
+      ],
+      "values": [
+        "6539837",
+        "6266630",
+        "3090865",
+        "6038571",
+        "9508103",
+        "6188935",
+        "7851696",
+        "6472441",
+        "7751158",
+        "5960271",
+        "3135534",
+        "4218542",
+        "8053918",
+        "7361002",
+        "3919694",
+        "6049101",
+        "7812810",
+        "1006810",
+        "6098175",
+        "5813613",
+        "4526280",
+        "8212326",
+        "6406444",
+        "8801207",
+        "8411939",
+        "8418210",
+        "4585314",
+        "9576076"
+      ],
+      "targets": [
+        "PEARL",
+        "ZEBRA",
+        "XENON",
+        "FROST"
+      ],
+      "needle_pages": [
+        28,
+        6,
+        13,
+        4
+      ],
+      "expected": [
+        "9576076",
+        "6188935",
+        "8053918",
+        "6038571"
+      ]
+    },
+    "train/57858.txt": {
+      "keys": [
+        "VIOLET",
+        "CEDAR",
+        "JADE",
+        "QUARTZ",
+        "BROOK",
+        "UMBER",
+        "TIGER",
+        "KOALA",
+        "ACORN",
+        "HAZEL",
+        "ZEBRA",
+        "SOLAR",
+        "GLASS",
+        "XENON",
+        "AMBER",
+        "NORTH",
+        "DELTA",
+        "YARROW",
+        "RAVEN",
+        "BIRCH",
+        "WILLOW",
+        "LEMON",
+        "FROST",
+        "EMBER",
+        "IVORY",
+        "OLIVE",
+        "PEARL",
+        "MAPLE"
+      ],
+      "values": [
+        "7705062",
+        "5093379",
+        "3475836",
+        "1093026",
+        "2788238",
+        "8132769",
+        "4671545",
+        "3950888",
+        "9689889",
+        "8793853",
+        "1842524",
+        "5180853",
+        "3036059",
+        "8658158",
+        "3237058",
+        "8795419",
+        "9910914",
+        "6323376",
+        "8425149",
+        "9468772",
+        "8159521",
+        "8481188",
+        "3670226",
+        "8963715",
+        "8550917",
+        "5348512",
+        "5147994",
+        "5652512"
+      ],
+      "targets": [
+        "YARROW",
+        "QUARTZ",
+        "PEARL",
+        "UMBER"
+      ],
+      "needle_pages": [
+        18,
+        4,
+        27,
+        6
+      ],
+      "expected": [
+        "6323376",
+        "1093026",
+        "5147994",
+        "8132769"
+      ]
+    },
+    "train/37889.txt": {
+      "keys": [
+        "HAZEL",
+        "IVORY",
+        "OLIVE",
+        "CEDAR",
+        "WILLOW",
+        "JADE",
+        "BROOK",
+        "ACORN",
+        "KOALA",
+        "TIGER",
+        "RAVEN",
+        "YARROW",
+        "EMBER",
+        "QUARTZ",
+        "DELTA",
+        "GLASS",
+        "LEMON",
+        "ZEBRA",
+        "NORTH",
+        "BIRCH",
+        "MAPLE",
+        "XENON",
+        "SOLAR",
+        "PEARL",
+        "VIOLET",
+        "UMBER",
+        "AMBER",
+        "FROST"
+      ],
+      "values": [
+        "8048838",
+        "7534336",
+        "1327691",
+        "7381734",
+        "9002392",
+        "1098919",
+        "6901533",
+        "6009888",
+        "7542890",
+        "8030010",
+        "4700025",
+        "9191131",
+        "4681284",
+        "5579094",
+        "8312114",
+        "9147720",
+        "1486955",
+        "7523941",
+        "6639317",
+        "7783308",
+        "3768991",
+        "8841505",
+        "3141239",
+        "9961107",
+        "1452421",
+        "7610562",
+        "1454696",
+        "2408404"
+      ],
+      "targets": [
+        "UMBER",
+        "NORTH",
+        "EMBER",
+        "BROOK"
+      ],
+      "needle_pages": [
+        26,
+        19,
+        13,
+        7
+      ],
+      "expected": [
+        "7610562",
+        "6639317",
+        "4681284",
+        "6901533"
+      ]
+    },
+    "train/44165.txt": {
+      "keys": [
+        "OLIVE",
+        "FROST",
+        "BIRCH",
+        "IVORY",
+        "MAPLE",
+        "KOALA",
+        "GLASS",
+        "BROOK",
+        "WILLOW",
+        "TIGER",
+        "XENON",
+        "YARROW",
+        "NORTH",
+        "EMBER",
+        "PEARL",
+        "ZEBRA",
+        "HAZEL",
+        "AMBER",
+        "QUARTZ",
+        "SOLAR",
+        "ACORN",
+        "RAVEN",
+        "LEMON",
+        "JADE",
+        "UMBER",
+        "DELTA",
+        "CEDAR",
+        "VIOLET"
+      ],
+      "values": [
+        "1341919",
+        "3556551",
+        "5002120",
+        "3117636",
+        "8945036",
+        "2919136",
+        "4656838",
+        "8801975",
+        "5299055",
+        "7189034",
+        "3815034",
+        "2921542",
+        "3747534",
+        "6218367",
+        "2813596",
+        "1430812",
+        "6233774",
+        "7296605",
+        "7654757",
+        "4327421",
+        "2275009",
+        "5074336",
+        "2709620",
+        "6059717",
+        "3030966",
+        "1689025",
+        "6825112",
+        "9937982"
+      ],
+      "targets": [
+        "NORTH",
+        "VIOLET",
+        "LEMON",
+        "CEDAR"
+      ],
+      "needle_pages": [
+        13,
+        28,
+        23,
+        27
+      ],
+      "expected": [
+        "3747534",
+        "9937982",
+        "2709620",
+        "6825112"
+      ]
+    },
+    "train/49618.txt": {
+      "keys": [
+        "QUARTZ",
+        "UMBER",
+        "KOALA",
+        "AMBER",
+        "NORTH",
+        "PEARL",
+        "DELTA",
+        "XENON",
+        "LEMON",
+        "OLIVE",
+        "EMBER",
+        "ACORN",
+        "FROST",
+        "TIGER",
+        "IVORY",
+        "ZEBRA",
+        "RAVEN",
+        "JADE",
+        "BROOK",
+        "HAZEL",
+        "MAPLE",
+        "VIOLET",
+        "WILLOW",
+        "SOLAR",
+        "CEDAR",
+        "BIRCH",
+        "YARROW",
+        "GLASS"
+      ],
+      "values": [
+        "5679639",
+        "8563202",
+        "5091349",
+        "8796514",
+        "7358385",
+        "6643798",
+        "1481506",
+        "9293086",
+        "6452832",
+        "4050766",
+        "9179730",
+        "4558780",
+        "6952975",
+        "5334434",
+        "6709938",
+        "5691890",
+        "5635017",
+        "1170307",
+        "9667566",
+        "4205394",
+        "2436347",
+        "5049282",
+        "7818732",
+        "9196976",
+        "5031966",
+        "8987516",
+        "9234615",
+        "8519121"
+      ],
+      "targets": [
+        "ZEBRA",
+        "AMBER",
+        "CEDAR",
+        "JADE"
+      ],
+      "needle_pages": [
+        16,
+        4,
+        25,
+        18
+      ],
+      "expected": [
+        "5691890",
+        "8796514",
+        "5031966",
+        "1170307"
+      ]
+    },
+    "train/27221.txt": {
+      "keys": [
+        "HAZEL",
+        "MAPLE",
+        "WILLOW",
+        "BROOK",
+        "JADE",
+        "VIOLET",
+        "SOLAR",
+        "LEMON",
+        "PEARL",
+        "RAVEN",
+        "QUARTZ",
+        "UMBER",
+        "NORTH",
+        "ZEBRA",
+        "IVORY",
+        "FROST",
+        "ACORN",
+        "YARROW",
+        "EMBER",
+        "XENON",
+        "TIGER",
+        "BIRCH",
+        "AMBER",
+        "GLASS",
+        "CEDAR",
+        "OLIVE",
+        "DELTA",
+        "KOALA"
+      ],
+      "values": [
+        "4630331",
+        "9123504",
+        "5638893",
+        "9801946",
+        "5747930",
+        "2686548",
+        "4256752",
+        "5970190",
+        "4816534",
+        "7054579",
+        "4010529",
+        "6071208",
+        "1237370",
+        "9961299",
+        "3123709",
+        "5602180",
+        "1763626",
+        "1914794",
+        "5901239",
+        "3118618",
+        "9235577",
+        "2721135",
+        "1205779",
+        "5770422",
+        "8875173",
+        "9031491",
+        "8389840",
+        "6716097"
+      ],
+      "targets": [
+        "FROST",
+        "BIRCH",
+        "IVORY",
+        "BROOK"
+      ],
+      "needle_pages": [
+        16,
+        22,
+        15,
+        4
+      ],
+      "expected": [
+        "5602180",
+        "2721135",
+        "3123709",
+        "9801946"
+      ]
+    },
+    "train/39064.txt": {
+      "keys": [
+        "PEARL",
+        "DELTA",
+        "CEDAR",
+        "MAPLE",
+        "BROOK",
+        "ZEBRA",
+        "SOLAR",
+        "UMBER",
+        "BIRCH",
+        "EMBER",
+        "VIOLET",
+        "JADE",
+        "WILLOW",
+        "ACORN",
+        "TIGER",
+        "IVORY",
+        "GLASS",
+        "QUARTZ",
+        "KOALA",
+        "OLIVE",
+        "LEMON",
+        "YARROW",
+        "HAZEL",
+        "XENON",
+        "FROST",
+        "NORTH",
+        "AMBER",
+        "RAVEN"
+      ],
+      "values": [
+        "4486102",
+        "4540415",
+        "5440025",
+        "2362099",
+        "3634980",
+        "5024269",
+        "3916107",
+        "2259379",
+        "3626181",
+        "1044891",
+        "7853787",
+        "8558197",
+        "8883823",
+        "5886520",
+        "1547605",
+        "4883526",
+        "5833597",
+        "5743227",
+        "8617381",
+        "2194198",
+        "4916201",
+        "5438490",
+        "4318855",
+        "8132648",
+        "2925626",
+        "4771676",
+        "3499627",
+        "5456573"
+      ],
+      "targets": [
+        "ACORN",
+        "EMBER",
+        "CEDAR",
+        "BIRCH"
+      ],
+      "needle_pages": [
+        14,
+        10,
+        3,
+        9
+      ],
+      "expected": [
+        "5886520",
+        "1044891",
+        "5440025",
+        "3626181"
+      ]
+    },
+    "train/7234.txt": {
+      "keys": [
+        "FROST",
+        "ZEBRA",
+        "JADE",
+        "TIGER",
+        "XENON",
+        "SOLAR",
+        "ACORN",
+        "OLIVE",
+        "DELTA",
+        "UMBER",
+        "VIOLET",
+        "MAPLE",
+        "IVORY",
+        "PEARL",
+        "WILLOW",
+        "HAZEL",
+        "QUARTZ",
+        "BIRCH",
+        "RAVEN",
+        "AMBER",
+        "GLASS",
+        "BROOK",
+        "CEDAR",
+        "EMBER",
+        "LEMON",
+        "NORTH",
+        "YARROW",
+        "KOALA"
+      ],
+      "values": [
+        "1348050",
+        "5521644",
+        "1674975",
+        "3939212",
+        "8893693",
+        "9706768",
+        "8419378",
+        "5666692",
+        "4044882",
+        "8312936",
+        "9249789",
+        "2530793",
+        "8885465",
+        "6837817",
+        "7850944",
+        "6591986",
+        "6386463",
+        "2754894",
+        "3698193",
+        "6533187",
+        "7906258",
+        "9312590",
+        "5835492",
+        "7718473",
+        "1615675",
+        "8630712",
+        "2477398",
+        "6276722"
+      ],
+      "targets": [
+        "IVORY",
+        "KOALA",
+        "DELTA",
+        "YARROW"
+      ],
+      "needle_pages": [
+        13,
+        28,
+        9,
+        27
+      ],
+      "expected": [
+        "8885465",
+        "6276722",
+        "4044882",
+        "2477398"
+      ]
+    },
+    "train/33466.txt": {
+      "keys": [
+        "MAPLE",
+        "QUARTZ",
+        "AMBER",
+        "VIOLET",
+        "RAVEN",
+        "OLIVE",
+        "NORTH",
+        "BIRCH",
+        "GLASS",
+        "ACORN",
+        "LEMON",
+        "PEARL",
+        "WILLOW",
+        "BROOK",
+        "ZEBRA",
+        "DELTA",
+        "EMBER",
+        "IVORY",
+        "CEDAR",
+        "XENON",
+        "HAZEL",
+        "FROST",
+        "SOLAR",
+        "YARROW",
+        "KOALA",
+        "JADE",
+        "TIGER",
+        "UMBER"
+      ],
+      "values": [
+        "6213522",
+        "1229419",
+        "7844947",
+        "2563790",
+        "4769851",
+        "2903561",
+        "8741810",
+        "2970754",
+        "3583206",
+        "9361353",
+        "5896624",
+        "9537455",
+        "5587308",
+        "7970771",
+        "9094999",
+        "8922533",
+        "5089126",
+        "8663605",
+        "3426689",
+        "7435505",
+        "4197911",
+        "9526867",
+        "3290229",
+        "2171218",
+        "5634662",
+        "7961578",
+        "6702160",
+        "9518424"
+      ],
+      "targets": [
+        "IVORY",
+        "ACORN",
+        "AMBER",
+        "JADE"
+      ],
+      "needle_pages": [
+        18,
+        10,
+        3,
+        26
+      ],
+      "expected": [
+        "8663605",
+        "9361353",
+        "7844947",
+        "7961578"
+      ]
+    },
+    "train/36055.txt": {
+      "keys": [
+        "XENON",
+        "JADE",
+        "SOLAR",
+        "ZEBRA",
+        "VIOLET",
+        "PEARL",
+        "EMBER",
+        "OLIVE",
+        "RAVEN",
+        "WILLOW",
+        "LEMON",
+        "KOALA",
+        "MAPLE",
+        "HAZEL",
+        "FROST",
+        "DELTA",
+        "TIGER",
+        "YARROW",
+        "ACORN",
+        "GLASS",
+        "QUARTZ",
+        "IVORY",
+        "UMBER",
+        "AMBER",
+        "CEDAR",
+        "NORTH",
+        "BIRCH",
+        "BROOK"
+      ],
+      "values": [
+        "7477326",
+        "3551903",
+        "9310235",
+        "1621086",
+        "3118060",
+        "9427047",
+        "6569946",
+        "2683838",
+        "8387112",
+        "2672884",
+        "9823994",
+        "8665981",
+        "1257489",
+        "3418526",
+        "7878299",
+        "3589751",
+        "2255409",
+        "8876745",
+        "5446344",
+        "6680114",
+        "7668663",
+        "2347467",
+        "6512415",
+        "9952696",
+        "7375499",
+        "6312692",
+        "9186400",
+        "1602286"
+      ],
+      "targets": [
+        "TIGER",
+        "CEDAR",
+        "HAZEL",
+        "UMBER"
+      ],
+      "needle_pages": [
+        17,
+        25,
+        14,
+        23
+      ],
+      "expected": [
+        "2255409",
+        "7375499",
+        "3418526",
+        "6512415"
+      ]
+    },
+    "train/45677.txt": {
+      "keys": [
+        "VIOLET",
+        "JADE",
+        "HAZEL",
+        "XENON",
+        "CEDAR",
+        "NORTH",
+        "DELTA",
+        "UMBER",
+        "BROOK",
+        "OLIVE",
+        "FROST",
+        "ACORN",
+        "AMBER",
+        "PEARL",
+        "RAVEN",
+        "MAPLE",
+        "SOLAR",
+        "EMBER",
+        "WILLOW",
+        "QUARTZ",
+        "GLASS",
+        "BIRCH",
+        "ZEBRA",
+        "KOALA",
+        "TIGER",
+        "YARROW",
+        "LEMON",
+        "IVORY"
+      ],
+      "values": [
+        "3937176",
+        "2324869",
+        "7418028",
+        "5040453",
+        "9349470",
+        "3401116",
+        "4895475",
+        "8736811",
+        "5261032",
+        "8710313",
+        "5283671",
+        "1157662",
+        "8805654",
+        "5825658",
+        "3650391",
+        "2239197",
+        "8410995",
+        "6797629",
+        "6018975",
+        "8118722",
+        "5195951",
+        "8664433",
+        "6068760",
+        "4342306",
+        "7454081",
+        "9106886",
+        "2789344",
+        "4979651"
+      ],
+      "targets": [
+        "MAPLE",
+        "SOLAR",
+        "LEMON",
+        "JADE"
+      ],
+      "needle_pages": [
+        16,
+        17,
+        27,
+        2
+      ],
+      "expected": [
+        "2239197",
+        "8410995",
+        "2789344",
+        "2324869"
+      ]
+    },
+    "train/30072.txt": {
+      "keys": [
+        "WILLOW",
+        "JADE",
+        "AMBER",
+        "VIOLET",
+        "MAPLE",
+        "IVORY",
+        "ZEBRA",
+        "SOLAR",
+        "BIRCH",
+        "PEARL",
+        "ACORN",
+        "HAZEL",
+        "LEMON",
+        "DELTA",
+        "KOALA",
+        "OLIVE",
+        "RAVEN",
+        "EMBER",
+        "CEDAR",
+        "TIGER",
+        "YARROW",
+        "UMBER",
+        "XENON",
+        "QUARTZ",
+        "GLASS",
+        "FROST",
+        "NORTH",
+        "BROOK"
+      ],
+      "values": [
+        "5951131",
+        "6481437",
+        "7970985",
+        "3946751",
+        "4368777",
+        "3217273",
+        "7138070",
+        "9906224",
+        "9418719",
+        "5572250",
+        "3760597",
+        "5311242",
+        "9084065",
+        "5951651",
+        "6682698",
+        "2932227",
+        "8857296",
+        "2263313",
+        "3361510",
+        "4785186",
+        "7667458",
+        "7136687",
+        "2515030",
+        "7619862",
+        "1233516",
+        "5436878",
+        "3073474",
+        "8630043"
+      ],
+      "targets": [
+        "LEMON",
+        "VIOLET",
+        "XENON",
+        "IVORY"
+      ],
+      "needle_pages": [
+        13,
+        4,
+        23,
+        6
+      ],
+      "expected": [
+        "9084065",
+        "3946751",
+        "2515030",
+        "3217273"
+      ]
+    },
+    "train/45907.txt": {
+      "keys": [
+        "SOLAR",
+        "MAPLE",
+        "UMBER",
+        "LEMON",
+        "DELTA",
+        "VIOLET",
+        "HAZEL",
+        "PEARL",
+        "AMBER",
+        "RAVEN",
+        "KOALA",
+        "WILLOW",
+        "CEDAR",
+        "BROOK",
+        "NORTH",
+        "QUARTZ",
+        "YARROW",
+        "EMBER",
+        "GLASS",
+        "BIRCH",
+        "ZEBRA",
+        "TIGER",
+        "JADE",
+        "ACORN",
+        "XENON",
+        "FROST",
+        "OLIVE",
+        "IVORY"
+      ],
+      "values": [
+        "3276065",
+        "7520395",
+        "8610879",
+        "7224540",
+        "8031780",
+        "3592464",
+        "7960607",
+        "2661307",
+        "9209880",
+        "7847048",
+        "5693260",
+        "1548888",
+        "7216461",
+        "4645180",
+        "8438733",
+        "8460758",
+        "4961312",
+        "7084862",
+        "2666893",
+        "7162857",
+        "7017548",
+        "2015861",
+        "7679674",
+        "5628522",
+        "4184459",
+        "3049499",
+        "8628891",
+        "2538024"
+      ],
+      "targets": [
+        "VIOLET",
+        "GLASS",
+        "UMBER",
+        "TIGER"
+      ],
+      "needle_pages": [
+        6,
+        19,
+        3,
+        22
+      ],
+      "expected": [
+        "3592464",
+        "2666893",
+        "8610879",
+        "2015861"
+      ]
+    },
+    "train/46918.txt": {
+      "keys": [
+        "AMBER",
+        "BIRCH",
+        "ZEBRA",
+        "KOALA",
+        "HAZEL",
+        "EMBER",
+        "SOLAR",
+        "GLASS",
+        "CEDAR",
+        "RAVEN",
+        "UMBER",
+        "VIOLET",
+        "XENON",
+        "FROST",
+        "MAPLE",
+        "TIGER",
+        "JADE",
+        "BROOK",
+        "WILLOW",
+        "NORTH",
+        "IVORY",
+        "LEMON",
+        "PEARL",
+        "ACORN",
+        "YARROW",
+        "OLIVE",
+        "DELTA",
+        "QUARTZ"
+      ],
+      "values": [
+        "1249314",
+        "7010308",
+        "4991829",
+        "6431983",
+        "1264762",
+        "3923366",
+        "5452128",
+        "1879109",
+        "3126655",
+        "8062546",
+        "9826250",
+        "2906718",
+        "2066326",
+        "8990081",
+        "8520810",
+        "7074006",
+        "9610704",
+        "2829622",
+        "8583392",
+        "9453010",
+        "4716988",
+        "1727544",
+        "9748499",
+        "6060517",
+        "8684678",
+        "1522621",
+        "2020480",
+        "9035982"
+      ],
+      "targets": [
+        "BROOK",
+        "MAPLE",
+        "NORTH",
+        "VIOLET"
+      ],
+      "needle_pages": [
+        18,
+        15,
+        20,
+        12
+      ],
+      "expected": [
+        "2829622",
+        "8520810",
+        "9453010",
+        "2906718"
+      ]
+    },
+    "train/35942.txt": {
+      "keys": [
+        "DELTA",
+        "PEARL",
+        "WILLOW",
+        "OLIVE",
+        "CEDAR",
+        "XENON",
+        "KOALA",
+        "TIGER",
+        "EMBER",
+        "ZEBRA",
+        "UMBER",
+        "IVORY",
+        "VIOLET",
+        "GLASS",
+        "JADE",
+        "QUARTZ",
+        "RAVEN",
+        "HAZEL",
+        "MAPLE",
+        "YARROW",
+        "BIRCH",
+        "NORTH",
+        "FROST",
+        "AMBER",
+        "ACORN",
+        "BROOK",
+        "SOLAR",
+        "LEMON"
+      ],
+      "values": [
+        "7942639",
+        "6686328",
+        "8608449",
+        "7689582",
+        "7979148",
+        "2595275",
+        "6243691",
+        "8159911",
+        "6243275",
+        "5276341",
+        "7279729",
+        "3560856",
+        "8956894",
+        "2126310",
+        "2530497",
+        "2432176",
+        "2564141",
+        "8245685",
+        "2620082",
+        "7251976",
+        "3182975",
+        "2006313",
+        "6530541",
+        "3050700",
+        "7892225",
+        "6932391",
+        "8095702",
+        "1863121"
+      ],
+      "targets": [
+        "JADE",
+        "TIGER",
+        "LEMON",
+        "DELTA"
+      ],
+      "needle_pages": [
+        15,
+        8,
+        28,
+        1
+      ],
+      "expected": [
+        "2530497",
+        "8159911",
+        "1863121",
+        "7942639"
+      ]
+    },
+    "train/47883.txt": {
+      "keys": [
+        "SOLAR",
+        "QUARTZ",
+        "GLASS",
+        "EMBER",
+        "VIOLET",
+        "PEARL",
+        "HAZEL",
+        "DELTA",
+        "LEMON",
+        "RAVEN",
+        "TIGER",
+        "UMBER",
+        "IVORY",
+        "JADE",
+        "ACORN",
+        "MAPLE",
+        "ZEBRA",
+        "WILLOW",
+        "OLIVE",
+        "KOALA",
+        "AMBER",
+        "YARROW",
+        "FROST",
+        "CEDAR",
+        "XENON",
+        "NORTH",
+        "BIRCH",
+        "BROOK"
+      ],
+      "values": [
+        "6701311",
+        "6889195",
+        "1102438",
+        "4043480",
+        "3403361",
+        "7724045",
+        "2167449",
+        "3380261",
+        "1514340",
+        "2539438",
+        "9900022",
+        "4609330",
+        "7311494",
+        "8043620",
+        "8610913",
+        "6719285",
+        "3640889",
+        "7208460",
+        "6228407",
+        "6442241",
+        "2425342",
+        "1882629",
+        "3610197",
+        "3640899",
+        "1834876",
+        "2368710",
+        "5565128",
+        "8434202"
+      ],
+      "targets": [
+        "VIOLET",
+        "NORTH",
+        "PEARL",
+        "TIGER"
+      ],
+      "needle_pages": [
+        5,
+        26,
+        6,
+        11
+      ],
+      "expected": [
+        "3403361",
+        "2368710",
+        "7724045",
+        "9900022"
+      ]
+    },
+    "train/56302.txt": {
+      "keys": [
+        "OLIVE",
+        "NORTH",
+        "IVORY",
+        "GLASS",
+        "QUARTZ",
+        "DELTA",
+        "LEMON",
+        "ACORN",
+        "WILLOW",
+        "JADE",
+        "PEARL",
+        "XENON",
+        "SOLAR",
+        "AMBER",
+        "TIGER",
+        "YARROW",
+        "RAVEN",
+        "BROOK",
+        "KOALA",
+        "UMBER",
+        "EMBER",
+        "BIRCH",
+        "MAPLE",
+        "CEDAR",
+        "HAZEL",
+        "FROST",
+        "VIOLET",
+        "ZEBRA"
+      ],
+      "values": [
+        "9344741",
+        "8225192",
+        "3947669",
+        "3167376",
+        "7378822",
+        "9935249",
+        "4860617",
+        "9393009",
+        "6941939",
+        "2209226",
+        "7661748",
+        "1709714",
+        "8318550",
+        "1314430",
+        "8713396",
+        "2306317",
+        "6252285",
+        "8202195",
+        "7785090",
+        "8007741",
+        "5857259",
+        "2932288",
+        "7795314",
+        "1349914",
+        "6448705",
+        "3883553",
+        "8719145",
+        "7070880"
+      ],
+      "targets": [
+        "CEDAR",
+        "NORTH",
+        "BROOK",
+        "DELTA"
+      ],
+      "needle_pages": [
+        24,
+        2,
+        18,
+        6
+      ],
+      "expected": [
+        "1349914",
+        "8225192",
+        "8202195",
+        "9935249"
+      ]
+    },
+    "train/40473.txt": {
+      "keys": [
+        "HAZEL",
+        "NORTH",
+        "SOLAR",
+        "MAPLE",
+        "QUARTZ",
+        "CEDAR",
+        "YARROW",
+        "JADE",
+        "KOALA",
+        "BROOK",
+        "TIGER",
+        "FROST",
+        "WILLOW",
+        "IVORY",
+        "RAVEN",
+        "BIRCH",
+        "OLIVE",
+        "LEMON",
+        "DELTA",
+        "XENON",
+        "ACORN",
+        "ZEBRA",
+        "GLASS",
+        "VIOLET",
+        "EMBER",
+        "AMBER",
+        "PEARL",
+        "UMBER"
+      ],
+      "values": [
+        "4309671",
+        "3910830",
+        "3564729",
+        "2264218",
+        "3972018",
+        "9289908",
+        "8783840",
+        "8531380",
+        "6422534",
+        "6303930",
+        "3532644",
+        "8377995",
+        "2145653",
+        "8867190",
+        "8419020",
+        "6080483",
+        "5608259",
+        "1942411",
+        "6904610",
+        "9511700",
+        "2244712",
+        "6207779",
+        "8746753",
+        "8581856",
+        "1630944",
+        "1954456",
+        "7186390",
+        "5816353"
+      ],
+      "targets": [
+        "CEDAR",
+        "UMBER",
+        "BROOK",
+        "TIGER"
+      ],
+      "needle_pages": [
+        6,
+        28,
+        10,
+        11
+      ],
+      "expected": [
+        "9289908",
+        "5816353",
+        "6303930",
+        "3532644"
+      ]
+    },
+    "train/37782.txt": {
+      "keys": [
+        "TIGER",
+        "QUARTZ",
+        "MAPLE",
+        "OLIVE",
+        "SOLAR",
+        "RAVEN",
+        "BIRCH",
+        "YARROW",
+        "XENON",
+        "GLASS",
+        "KOALA",
+        "PEARL",
+        "EMBER",
+        "AMBER",
+        "HAZEL",
+        "VIOLET",
+        "FROST",
+        "ZEBRA",
+        "IVORY",
+        "CEDAR",
+        "UMBER",
+        "WILLOW",
+        "LEMON",
+        "DELTA",
+        "ACORN",
+        "JADE",
+        "NORTH",
+        "BROOK"
+      ],
+      "values": [
+        "7255418",
+        "5746166",
+        "7499771",
+        "7858012",
+        "6676858",
+        "1878547",
+        "6614484",
+        "2105817",
+        "6531293",
+        "2585546",
+        "7485471",
+        "5767195",
+        "5227787",
+        "3522845",
+        "6592886",
+        "2367376",
+        "3372774",
+        "6869018",
+        "6204824",
+        "7575963",
+        "3163449",
+        "2421349",
+        "6193922",
+        "7319630",
+        "6510922",
+        "3144023",
+        "9831414",
+        "2567880"
+      ],
+      "targets": [
+        "UMBER",
+        "VIOLET",
+        "NORTH",
+        "QUARTZ"
+      ],
+      "needle_pages": [
+        21,
+        16,
+        27,
+        2
+      ],
+      "expected": [
+        "3163449",
+        "2367376",
+        "9831414",
+        "5746166"
+      ]
+    },
+    "train/36336.txt": {
+      "keys": [
+        "LEMON",
+        "AMBER",
+        "BROOK",
+        "JADE",
+        "FROST",
+        "GLASS",
+        "KOALA",
+        "PEARL",
+        "WILLOW",
+        "HAZEL",
+        "EMBER",
+        "RAVEN",
+        "CEDAR",
+        "QUARTZ",
+        "NORTH",
+        "MAPLE",
+        "BIRCH",
+        "IVORY",
+        "VIOLET",
+        "YARROW",
+        "ACORN",
+        "XENON",
+        "UMBER",
+        "OLIVE",
+        "ZEBRA",
+        "TIGER",
+        "DELTA",
+        "SOLAR"
+      ],
+      "values": [
+        "3722056",
+        "4034091",
+        "3777286",
+        "8342941",
+        "1733037",
+        "7893063",
+        "7111929",
+        "4985095",
+        "8452417",
+        "5780297",
+        "8531761",
+        "4925917",
+        "9959220",
+        "5012581",
+        "6192009",
+        "8868776",
+        "4255051",
+        "7171347",
+        "8391997",
+        "8745704",
+        "5727345",
+        "7406756",
+        "9437374",
+        "9849306",
+        "8023963",
+        "3718884",
+        "4350371",
+        "3321942"
+      ],
+      "targets": [
+        "BROOK",
+        "IVORY",
+        "BIRCH",
+        "UMBER"
+      ],
+      "needle_pages": [
+        3,
+        18,
+        17,
+        23
+      ],
+      "expected": [
+        "3777286",
+        "7171347",
+        "4255051",
+        "9437374"
+      ]
+    },
+    "train/49557.txt": {
+      "keys": [
+        "PEARL",
+        "LEMON",
+        "RAVEN",
+        "DELTA",
+        "WILLOW",
+        "QUARTZ",
+        "YARROW",
+        "JADE",
+        "CEDAR",
+        "FROST",
+        "IVORY",
+        "OLIVE",
+        "EMBER",
+        "NORTH",
+        "GLASS",
+        "BIRCH",
+        "VIOLET",
+        "HAZEL",
+        "SOLAR",
+        "AMBER",
+        "XENON",
+        "ZEBRA",
+        "ACORN",
+        "BROOK",
+        "TIGER",
+        "KOALA",
+        "MAPLE",
+        "UMBER"
+      ],
+      "values": [
+        "7289990",
+        "4767135",
+        "1472908",
+        "6346644",
+        "2662338",
+        "6625238",
+        "3450300",
+        "3308538",
+        "1642620",
+        "5813037",
+        "8926478",
+        "3328554",
+        "8870361",
+        "8526283",
+        "1088100",
+        "2329187",
+        "1318832",
+        "5293691",
+        "4618086",
+        "3508522",
+        "9854536",
+        "8101036",
+        "2865405",
+        "5833542",
+        "4986941",
+        "6052478",
+        "3044276",
+        "1801102"
+      ],
+      "targets": [
+        "HAZEL",
+        "NORTH",
+        "UMBER",
+        "ZEBRA"
+      ],
+      "needle_pages": [
+        18,
+        14,
+        28,
+        22
+      ],
+      "expected": [
+        "5293691",
+        "8526283",
+        "1801102",
+        "8101036"
+      ]
+    },
+    "train/53074.txt": {
+      "keys": [
+        "TIGER",
+        "OLIVE",
+        "CEDAR",
+        "DELTA",
+        "PEARL",
+        "BROOK",
+        "RAVEN",
+        "AMBER",
+        "QUARTZ",
+        "SOLAR",
+        "HAZEL",
+        "EMBER",
+        "JADE",
+        "GLASS",
+        "UMBER",
+        "XENON",
+        "FROST",
+        "YARROW",
+        "MAPLE",
+        "ACORN",
+        "ZEBRA",
+        "LEMON",
+        "IVORY",
+        "NORTH",
+        "VIOLET",
+        "WILLOW",
+        "KOALA",
+        "BIRCH"
+      ],
+      "values": [
+        "8887557",
+        "1730386",
+        "7490791",
+        "7262974",
+        "5255545",
+        "1272499",
+        "6991041",
+        "2133461",
+        "6784825",
+        "5045421",
+        "2739191",
+        "6578736",
+        "3238241",
+        "1743829",
+        "6910597",
+        "6679880",
+        "3937508",
+        "8795078",
+        "9028420",
+        "4058117",
+        "3262450",
+        "2058651",
+        "8678589",
+        "1620485",
+        "5923149",
+        "4382135",
+        "1734947",
+        "4346548"
+      ],
+      "targets": [
+        "BIRCH",
+        "KOALA",
+        "JADE",
+        "QUARTZ"
+      ],
+      "needle_pages": [
+        28,
+        27,
+        13,
+        9
+      ],
+      "expected": [
+        "4346548",
+        "1734947",
+        "3238241",
+        "6784825"
+      ]
+    },
+    "train/34873.txt": {
+      "keys": [
+        "MAPLE",
+        "ACORN",
+        "RAVEN",
+        "PEARL",
+        "IVORY",
+        "BIRCH",
+        "UMBER",
+        "GLASS",
+        "JADE",
+        "LEMON",
+        "WILLOW",
+        "KOALA",
+        "XENON",
+        "ZEBRA",
+        "BROOK",
+        "FROST",
+        "VIOLET",
+        "SOLAR",
+        "HAZEL",
+        "QUARTZ",
+        "NORTH",
+        "OLIVE",
+        "DELTA",
+        "TIGER",
+        "CEDAR",
+        "EMBER",
+        "YARROW",
+        "AMBER"
+      ],
+      "values": [
+        "8121922",
+        "2324175",
+        "8224389",
+        "4027557",
+        "5928582",
+        "6389033",
+        "2721307",
+        "2343333",
+        "6501583",
+        "5960015",
+        "6142147",
+        "8481225",
+        "8149041",
+        "3795835",
+        "8447546",
+        "6897979",
+        "8501590",
+        "1710601",
+        "6914963",
+        "8297090",
+        "5606274",
+        "1962308",
+        "2258981",
+        "7815076",
+        "7095349",
+        "9608154",
+        "3684131",
+        "1522452"
+      ],
+      "targets": [
+        "EMBER",
+        "BROOK",
+        "TIGER",
+        "VIOLET"
+      ],
+      "needle_pages": [
+        26,
+        15,
+        24,
+        17
+      ],
+      "expected": [
+        "9608154",
+        "8447546",
+        "7815076",
+        "8501590"
+      ]
+    },
+    "train/42027.txt": {
+      "keys": [
+        "ZEBRA",
+        "OLIVE",
+        "BIRCH",
+        "EMBER",
+        "CEDAR",
+        "HAZEL",
+        "UMBER",
+        "LEMON",
+        "VIOLET",
+        "MAPLE",
+        "BROOK",
+        "YARROW",
+        "ACORN",
+        "FROST",
+        "PEARL",
+        "WILLOW",
+        "RAVEN",
+        "JADE",
+        "XENON",
+        "IVORY",
+        "NORTH",
+        "DELTA",
+        "KOALA",
+        "SOLAR",
+        "TIGER",
+        "AMBER",
+        "QUARTZ",
+        "GLASS"
+      ],
+      "values": [
+        "9372568",
+        "9686324",
+        "7492570",
+        "2975701",
+        "5391883",
+        "5366937",
+        "8487220",
+        "4599894",
+        "5791184",
+        "9240971",
+        "4358435",
+        "3057514",
+        "3277144",
+        "2242387",
+        "8584017",
+        "3896693",
+        "8467726",
+        "2472884",
+        "6361793",
+        "6828829",
+        "2089496",
+        "5871470",
+        "6032437",
+        "3642499",
+        "3920762",
+        "7064832",
+        "9535505",
+        "4762150"
+      ],
+      "targets": [
+        "DELTA",
+        "GLASS",
+        "ZEBRA",
+        "EMBER"
+      ],
+      "needle_pages": [
+        22,
+        28,
+        1,
+        4
+      ],
+      "expected": [
+        "5871470",
+        "4762150",
+        "9372568",
+        "2975701"
+      ]
+    },
+    "train/33619.txt": {
+      "keys": [
+        "HAZEL",
+        "ZEBRA",
+        "PEARL",
+        "AMBER",
+        "LEMON",
+        "RAVEN",
+        "SOLAR",
+        "XENON",
+        "OLIVE",
+        "WILLOW",
+        "EMBER",
+        "CEDAR",
+        "QUARTZ",
+        "VIOLET",
+        "GLASS",
+        "UMBER",
+        "MAPLE",
+        "BROOK",
+        "IVORY",
+        "NORTH",
+        "JADE",
+        "KOALA",
+        "TIGER",
+        "YARROW",
+        "BIRCH",
+        "DELTA",
+        "FROST",
+        "ACORN"
+      ],
+      "values": [
+        "8815384",
+        "9679860",
+        "6779998",
+        "3153097",
+        "4052834",
+        "3164813",
+        "8258130",
+        "9436654",
+        "1929673",
+        "3083077",
+        "9692311",
+        "3567173",
+        "6102363",
+        "3762487",
+        "3717354",
+        "6413349",
+        "4782763",
+        "6805303",
+        "9705660",
+        "5765539",
+        "2323049",
+        "5204459",
+        "4293399",
+        "5604524",
+        "3100009",
+        "6080553",
+        "9950276",
+        "2567468"
+      ],
+      "targets": [
+        "QUARTZ",
+        "UMBER",
+        "FROST",
+        "SOLAR"
+      ],
+      "needle_pages": [
+        13,
+        16,
+        27,
+        7
+      ],
+      "expected": [
+        "6102363",
+        "6413349",
+        "9950276",
+        "8258130"
+      ]
+    }
+  },
+  "needle_array_order": "keys and values use pages 1..28 in order",
+  "inputs": {
+    "exp02_config_sha256": "a50a784e6c586f33164efea26f661aea76cce79a5d6e1c44e4e6bb0691fbdb85",
+    "exp04_config_sha256": "28df1cc76e7bf1633bf517e3b5bd87d16f9d447293ac63b95a93c098e16dfbec",
+    "exp05": {
+      "metrics.json": {
+        "path": "/cluster/home/zengy/workspace/EXP-05_forward_head_bg_frontier/out/metrics.json",
+        "sha256": "4fa7382ca020f2e5967d2eba6c95974d7808be101b742f87d808bf5a44bdbde0"
+      },
+      "luts.json": {
+        "path": "/cluster/home/zengy/workspace/EXP-05_forward_head_bg_frontier/out/luts.json",
+        "sha256": "878ec68b630899ca5c2caec30d389051e9d669b9487b1e94963d49af42c45e68"
+      }
+    },
+    "plugin_sha256": "8acda478ba18b0b5b98b5f0767d652bb9fbed1eb7c248d9ce4e527924d3e57e5"
+  },
+  "artifacts": [
+    "config.yaml",
+    "metrics.json",
+    "luts.json",
+    "diag.log"
+  ],
+  "slot_order": [
+    "layer",
+    "K/V",
+    "KV head"
+  ],
+  "state_encoding": [
+    "2g128",
+    "2g64",
+    "2g32",
+    "4g128"
+  ],
+  "formats": [
+    {
+      "code": 0,
+      "bits": 2,
+      "group": 128,
+      "payload_bytes": 4096,
+      "metadata_bytes": 512,
+      "page_slot_bytes": 4608,
+      "padding_bytes": 0,
+      "cost_units": 0
+    },
+    {
+      "code": 1,
+      "bits": 2,
+      "group": 64,
+      "payload_bytes": 4096,
+      "metadata_bytes": 1024,
+      "page_slot_bytes": 5120,
+      "padding_bytes": 0,
+      "cost_units": 1
+    },
+    {
+      "code": 2,
+      "bits": 2,
+      "group": 32,
+      "payload_bytes": 4096,
+      "metadata_bytes": 2048,
+      "page_slot_bytes": 6144,
+      "padding_bytes": 0,
+      "cost_units": 3
+    },
+    {
+      "code": 3,
+      "bits": 4,
+      "group": 128,
+      "payload_bytes": 8192,
+      "metadata_bytes": 512,
+      "page_slot_bytes": 8704,
+      "padding_bytes": 0,
+      "cost_units": 8
+    }
+  ],
+  "quantizer": {
+    "K": "channel-wise on 128 page tokens",
+    "V": "token-wise on 128 head channels",
+    "arithmetic": "FP32 affine min/max, BF16 reconstruction",
+    "minimum_scale": 1e-08,
+    "rounding": "ties_to_even",
+    "metadata_bits_per_group": 32,
+    "page_slot_alignment_bytes": 512,
+    "padding": "zero",
+    "bpe_denominator": "quantizable pool elements only"
+  },
+  "task_A": {
+    "data": "PG-19",
+    "window": "all 256 gold suffix targets",
+    "first_target": "EXP-02 shared final clean prefill logit",
+    "reference": "teacher-forced KL(BF16 || candidate), full vocabulary",
+    "PPL": "exp(sample mean gold-token NLL)",
+    "summary": "equal sample weight, population std",
+    "suffix_tokens": 256,
+    "calibration": "Dev/Cal",
+    "evaluation": "Dev/Val"
+  },
+  "task_B": {
+    "data": "28-key MK-NIAH",
+    "sample_assignments": "EXP-02 Python random.Random(42), Dev/Cal then Dev/Val",
+    "keys": [
+      "AMBER",
+      "BIRCH",
+      "CEDAR",
+      "DELTA",
+      "EMBER",
+      "FROST",
+      "GLASS",
+      "HAZEL",
+      "IVORY",
+      "JADE",
+      "KOALA",
+      "LEMON",
+      "MAPLE",
+      "NORTH",
+      "OLIVE",
+      "PEARL",
+      "QUARTZ",
+      "RAVEN",
+      "SOLAR",
+      "TIGER",
+      "UMBER",
+      "VIOLET",
+      "WILLOW",
+      "XENON",
+      "YARROW",
+      "ZEBRA",
+      "ACORN",
+      "BROOK"
+    ],
+    "needle": "\nThe secret code for {key} is {value}.\n",
+    "query": "\nRetrieve the 7-digit secret codes for {k1}, {k2}, {k3}, and {k4} in that exact order. Output ONLY the four 7-digit numbers separated by single spaces on one line.",
+    "query_keys": 4,
+    "expected": "four 7-digit numbers in query order, separated by one space",
+    "placement": "center of each page 1..28",
+    "generation": "greedy, max 48 new tokens; stop at first newline or model EOS",
+    "Ordered_EM": "EXP-02 ordered digit-run list equality on first physical line",
+    "Needle_Recall": "fraction of four expected values in extracted first-line numbers",
+    "KLD": "teacher-forced gold answer only; query/EOS excluded",
+    "calibration": null,
+    "evaluation": "Dev/Val",
+    "Qwen_transfer": {
+      "budgets_bpe": [
+        2.375,
+        2.625,
+        3.0,
+        3.25
+      ],
+      "task_A_tables": [
+        "Best_b",
+        "Head_b+g",
+        "TD_joint"
+      ]
+    },
+    "Llama_probe": {
+      "query": "\nRetrieve the 7-digit secret codes for {k1} and {k2} in that exact order. Output ONLY the two 7-digit numbers separated by a single space on one line.",
+      "target_positions": [
+        1,
+        2
+      ],
+      "max_new_tokens": 32,
+      "decoding": "greedy, stop at first newline or model EOS",
+      "states": [
+        "BF16",
+        "2g128"
+      ],
+      "Needle_Recall": "fraction of the two expected values among extracted digit runs",
+      "min_BF16_Ordered_EM": 0.9375,
+      "max_2g128_Ordered_EM": 0.625
+    }
+  },
+  "allocation": {
+    "budgets_bpe": [
+      2.375,
+      2.625,
+      3.0,
+      3.25,
+      3.625
+    ],
+    "anchors_bpe": [
+      4.25,
+      3.625,
+      3.25,
+      3.0,
+      2.625,
+      2.375
+    ],
+    "tracks": {
+      "TD_b": [
+        0,
+        3
+      ],
+      "TD_joint": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "slot_state_cost_units": [
+      0,
+      1,
+      3,
+      8
+    ],
+    "cap": "int((target_bpe - 2.25) * 4 * N_slots)",
+    "max_unspent_bpe": 0.005,
+    "actual_bpe": "2.25 + sum(cost_units) / (4 * N_slots)",
+    "clean_round0": "one shared scan of 3 lower states per slot and model on Dev/Cal",
+    "solver": "signed single-slot losses, lower convex hull, ascending marginal loss per unit saved",
+    "fit": "prefer predecessor-matched non-overshooting moves; allow in-tolerance overshoot, then direct fallback",
+    "best_b": "lower true Dev/Cal mean KLD of eligible BU_b and TD_b; TD_b on ties",
+    "llama_BU_b_ineligible": [
+      "3.000",
+      "3.250",
+      "3.625"
+    ],
+    "early_saturated_BU_ineligible": true
+  },
+  "local_search": {
+    "donors": "4g128 to codes 0,1,2 in ascending signed loss per released unit",
+    "recipients": "unlocked non-4-bit slots, only strictly positive gains to codes 1,2",
+    "packing": "decreasing concave-envelope gain/unit, allow chained transitions, spend released units and remaining slack",
+    "predicted_gate": "recipient gains strictly exceed donor loss and LUT is within budget tolerance",
+    "acceptance": "strict decrease in joint full forward mean KLD on all 16 Dev/Cal samples",
+    "accepted_slots_locked": "until end of round",
+    "max_accepted_per_round": 16,
+    "max_joint_verifications_per_round": 32,
+    "second_round_if_cal_relative_reduction_exceeds": 0.05,
+    "max_rounds": 2
+  },
+  "geometry": {
+    "cal_samples": 16,
+    "pool_pages": [
+      1,
+      28
+    ],
+    "groups": [
+      64,
+      32
+    ],
+    "min_parent_range": 1e-08,
+    "residual_ratio_minimum_base_loss_exclusive": 1e-07,
+    "role_budgets": [
+      2.375,
+      2.625,
+      3.25
+    ],
+    "depth_band": "floor(3 * zero_based_layer / layers)",
+    "rank_correlation": "Spearman average ranks"
+  },
+  "verdict": {
+    "task": "A",
+    "split": "Dev/Val",
+    "reference": "Best_b",
+    "candidate": "Head_b+g",
+    "exact_actual_bytes": true,
+    "reduction": "(baseline - candidate) / baseline",
+    "min_mean_reduction": 0.1,
+    "median_reduction_strictly_positive": true,
+    "min_leave_one_out_mean_reduction_exclusive": 0.0,
+    "majority_rule": "at least 3 of 5 budgets have equal-byte mean reduction < 0.05 in both models",
+    "narrow_rule": "exactly 1 of all 10 comparable model-budget points meets the model-specific benefit criteria",
+    "intervals": "at least two consecutive sampled dual-model effective budgets; no interpolation",
+    "status": "grid-wide collapse rules coexist with any explicitly reported local effective points"
+  },
+  "cache_check": {
+    "random_seed": 42,
+    "pairs_per_model": 3,
+    "samples_per_pair": 16,
+    "max_abs_error_exclusive": 1e-06
+  },
+  "defaults": [
+    "Stable ties use flat slot, then state; select TD_b on equal calibration KLD.",
+    "Split depth by floor(3 * zero-based layer / layers); Spearman uses averaged ranks; undefined ratios or correlations are null.",
+    "A positive leave-one-out mean gain for all 16 omissions supports the non-single-sample check.",
+    "Majority and narrow-point decisions use the five locked budgets and exact realized pool bytes."
+  ]
+}

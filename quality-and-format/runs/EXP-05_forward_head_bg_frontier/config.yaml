@@ -1,0 +1,936 @@
+{
+  "seed": 42,
+  "test_split_touched": false,
+  "models": {
+    "Llama-3.1-8B-Instruct": {
+      "path": "/cluster/home/zengy/hf-cache/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659",
+      "shape": [
+        32,
+        2,
+        8
+      ],
+      "slots": 512,
+      "head_dim": 128,
+      "weight_index_sha256": "146776fce3f6db1103aa6f249e65ee5544c5923ce6f971b092eee79aa6e5d37b",
+      "tokenizer_config_sha256": "177c7b61e616fecb84c17ce0591acb92c6c4d60e9ac5ababfb940ff23bbcd424"
+    },
+    "Qwen2.5-7B-Instruct": {
+      "path": "/cluster/home/zengy/workspace/EXP-01_gate0/model",
+      "shape": [
+        28,
+        2,
+        4
+      ],
+      "slots": 224,
+      "head_dim": 128,
+      "weight_index_sha256": "624bf7c47cd12468fdc16e38a47cf4f19e0415b859a223ba3c027eed2f0e1028",
+      "tokenizer_config_sha256": "5b5d4f65d0acd3b2d56a35b56d374a36cbc1c8fa5cf3b3febbbfabf22f359583"
+    }
+  },
+  "qwen_source_manifest_sha256": "605f1a206af60816d3481301d96bb8a12e16d533368c1ad0ef027cb33001a59d",
+  "llama_revision": "0e9e39f249a16976918f6564b8830bc894c89659",
+  "weights_frozen": true,
+  "attention": "sdpa",
+  "context_max": 4096,
+  "prefix": 3840,
+  "page_tokens": 128,
+  "protected": [
+    "Page 0",
+    "Page 29",
+    "entire suffix"
+  ],
+  "controllable_pages": [
+    1,
+    28
+  ],
+  "controllable_tokens": 3584,
+  "splits": {
+    "A": {
+      "Dev/Cal": [
+        "train/74.txt",
+        "train/9973.txt",
+        "train/36110.txt",
+        "train/25974.txt",
+        "train/31639.txt",
+        "train/46063.txt",
+        "train/10849.txt",
+        "train/32262.txt",
+        "train/44348.txt",
+        "train/56833.txt",
+        "train/36703.txt",
+        "train/44904.txt",
+        "train/42393.txt",
+        "train/52898.txt",
+        "train/58455.txt",
+        "train/42913.txt"
+      ],
+      "Dev/Val": [
+        "train/49479.txt",
+        "train/45585.txt",
+        "train/41109.txt",
+        "train/27967.txt",
+        "train/52813.txt",
+        "train/608.txt",
+        "train/55380.txt",
+        "train/48084.txt",
+        "train/45997.txt",
+        "train/996.txt",
+        "train/4225.txt",
+        "train/9793.txt",
+        "train/56505.txt",
+        "train/40798.txt",
+        "train/42307.txt",
+        "train/41310.txt"
+      ]
+    },
+    "B": {
+      "Dev/Cal": [
+        "train/48583.txt",
+        "train/57921.txt",
+        "train/27162.txt",
+        "train/43880.txt",
+        "train/50785.txt",
+        "train/15384.txt",
+        "train/35615.txt",
+        "train/48197.txt",
+        "train/57858.txt",
+        "train/37889.txt",
+        "train/44165.txt",
+        "train/49618.txt",
+        "train/27221.txt",
+        "train/39064.txt",
+        "train/7234.txt",
+        "train/33466.txt"
+      ],
+      "Dev/Val": [
+        "train/36055.txt",
+        "train/45677.txt",
+        "train/30072.txt",
+        "train/45907.txt",
+        "train/46918.txt",
+        "train/35942.txt",
+        "train/47883.txt",
+        "train/56302.txt",
+        "train/40473.txt",
+        "train/37782.txt",
+        "train/36336.txt",
+        "train/49557.txt",
+        "train/53074.txt",
+        "train/34873.txt",
+        "train/42027.txt",
+        "train/33619.txt"
+      ]
+    }
+  },
+  "samples": {
+    "B": {
+      "Dev/Cal": [
+        {
+          "id": "train/48583.txt",
+          "start_token": 14461,
+          "needle_pages": [
+            11,
+            24,
+            6,
+            2
+          ]
+        },
+        {
+          "id": "train/57921.txt",
+          "start_token": 21273,
+          "needle_pages": [
+            16,
+            3,
+            21,
+            2
+          ]
+        },
+        {
+          "id": "train/27162.txt",
+          "start_token": 46454,
+          "needle_pages": [
+            25,
+            26,
+            5,
+            14
+          ]
+        },
+        {
+          "id": "train/43880.txt",
+          "start_token": 2520,
+          "needle_pages": [
+            12,
+            15,
+            6,
+            11
+          ]
+        },
+        {
+          "id": "train/50785.txt",
+          "start_token": 58578,
+          "needle_pages": [
+            8,
+            18,
+            23,
+            26
+          ]
+        },
+        {
+          "id": "train/15384.txt",
+          "start_token": 55586,
+          "needle_pages": [
+            3,
+            14,
+            19,
+            10
+          ]
+        },
+        {
+          "id": "train/35615.txt",
+          "start_token": 75155,
+          "needle_pages": [
+            17,
+            2,
+            5,
+            15
+          ]
+        },
+        {
+          "id": "train/48197.txt",
+          "start_token": 83090,
+          "needle_pages": [
+            28,
+            6,
+            13,
+            4
+          ]
+        },
+        {
+          "id": "train/57858.txt",
+          "start_token": 40949,
+          "needle_pages": [
+            18,
+            4,
+            27,
+            6
+          ]
+        },
+        {
+          "id": "train/37889.txt",
+          "start_token": 50252,
+          "needle_pages": [
+            26,
+            19,
+            13,
+            7
+          ]
+        },
+        {
+          "id": "train/44165.txt",
+          "start_token": 42981,
+          "needle_pages": [
+            13,
+            28,
+            23,
+            27
+          ]
+        },
+        {
+          "id": "train/49618.txt",
+          "start_token": 36862,
+          "needle_pages": [
+            16,
+            4,
+            25,
+            18
+          ]
+        },
+        {
+          "id": "train/27221.txt",
+          "start_token": 9130,
+          "needle_pages": [
+            16,
+            22,
+            15,
+            4
+          ]
+        },
+        {
+          "id": "train/39064.txt",
+          "start_token": 82455,
+          "needle_pages": [
+            14,
+            10,
+            3,
+            9
+          ]
+        },
+        {
+          "id": "train/7234.txt",
+          "start_token": 56797,
+          "needle_pages": [
+            13,
+            28,
+            9,
+            27
+          ]
+        },
+        {
+          "id": "train/33466.txt",
+          "start_token": 12592,
+          "needle_pages": [
+            18,
+            10,
+            3,
+            26
+          ]
+        }
+      ],
+      "Dev/Val": [
+        {
+          "id": "train/36055.txt",
+          "start_token": 148816,
+          "needle_pages": [
+            17,
+            25,
+            14,
+            23
+          ]
+        },
+        {
+          "id": "train/45677.txt",
+          "start_token": 7249,
+          "needle_pages": [
+            16,
+            17,
+            27,
+            2
+          ]
+        },
+        {
+          "id": "train/30072.txt",
+          "start_token": 62469,
+          "needle_pages": [
+            13,
+            4,
+            23,
+            6
+          ]
+        },
+        {
+          "id": "train/45907.txt",
+          "start_token": 18660,
+          "needle_pages": [
+            6,
+            19,
+            3,
+            22
+          ]
+        },
+        {
+          "id": "train/46918.txt",
+          "start_token": 2477,
+          "needle_pages": [
+            18,
+            15,
+            20,
+            12
+          ]
+        },
+        {
+          "id": "train/35942.txt",
+          "start_token": 104822,
+          "needle_pages": [
+            15,
+            8,
+            28,
+            1
+          ]
+        },
+        {
+          "id": "train/47883.txt",
+          "start_token": 13708,
+          "needle_pages": [
+            5,
+            26,
+            6,
+            11
+          ]
+        },
+        {
+          "id": "train/56302.txt",
+          "start_token": 104860,
+          "needle_pages": [
+            24,
+            2,
+            18,
+            6
+          ]
+        },
+        {
+          "id": "train/40473.txt",
+          "start_token": 56857,
+          "needle_pages": [
+            6,
+            28,
+            10,
+            11
+          ]
+        },
+        {
+          "id": "train/37782.txt",
+          "start_token": 36839,
+          "needle_pages": [
+            21,
+            16,
+            27,
+            2
+          ]
+        },
+        {
+          "id": "train/36336.txt",
+          "start_token": 218685,
+          "needle_pages": [
+            3,
+            18,
+            17,
+            23
+          ]
+        },
+        {
+          "id": "train/49557.txt",
+          "start_token": 17960,
+          "needle_pages": [
+            18,
+            14,
+            28,
+            22
+          ]
+        },
+        {
+          "id": "train/53074.txt",
+          "start_token": 48233,
+          "needle_pages": [
+            28,
+            27,
+            13,
+            9
+          ]
+        },
+        {
+          "id": "train/34873.txt",
+          "start_token": 18757,
+          "needle_pages": [
+            26,
+            15,
+            24,
+            17
+          ]
+        },
+        {
+          "id": "train/42027.txt",
+          "start_token": 63704,
+          "needle_pages": [
+            22,
+            28,
+            1,
+            4
+          ]
+        },
+        {
+          "id": "train/33619.txt",
+          "start_token": 9925,
+          "needle_pages": [
+            13,
+            16,
+            27,
+            7
+          ]
+        }
+      ]
+    },
+    "A": {
+      "Dev/Cal": [
+        {
+          "id": "train/74.txt",
+          "start_token": 77013
+        },
+        {
+          "id": "train/9973.txt",
+          "start_token": 7037
+        },
+        {
+          "id": "train/36110.txt",
+          "start_token": 3143
+        },
+        {
+          "id": "train/25974.txt",
+          "start_token": 23885
+        },
+        {
+          "id": "train/31639.txt",
+          "start_token": 32405
+        },
+        {
+          "id": "train/46063.txt",
+          "start_token": 67033
+        },
+        {
+          "id": "train/10849.txt",
+          "start_token": 13440
+        },
+        {
+          "id": "train/32262.txt",
+          "start_token": 115446
+        },
+        {
+          "id": "train/44348.txt",
+          "start_token": 25614
+        },
+        {
+          "id": "train/56833.txt",
+          "start_token": 73671
+        },
+        {
+          "id": "train/36703.txt",
+          "start_token": 27246
+        },
+        {
+          "id": "train/44904.txt",
+          "start_token": 4610
+        },
+        {
+          "id": "train/42393.txt",
+          "start_token": 144645
+        },
+        {
+          "id": "train/52898.txt",
+          "start_token": 10802
+        },
+        {
+          "id": "train/58455.txt",
+          "start_token": 123356
+        },
+        {
+          "id": "train/42913.txt",
+          "start_token": 13095
+        }
+      ],
+      "Dev/Val": [
+        {
+          "id": "train/49479.txt",
+          "start_token": 6421
+        },
+        {
+          "id": "train/45585.txt",
+          "start_token": 164175
+        },
+        {
+          "id": "train/41109.txt",
+          "start_token": 20106
+        },
+        {
+          "id": "train/27967.txt",
+          "start_token": 12076
+        },
+        {
+          "id": "train/52813.txt",
+          "start_token": 91116
+        },
+        {
+          "id": "train/608.txt",
+          "start_token": 19068
+        },
+        {
+          "id": "train/55380.txt",
+          "start_token": 59833
+        },
+        {
+          "id": "train/48084.txt",
+          "start_token": 85792
+        },
+        {
+          "id": "train/45997.txt",
+          "start_token": 279661
+        },
+        {
+          "id": "train/996.txt",
+          "start_token": 3140
+        },
+        {
+          "id": "train/4225.txt",
+          "start_token": 35240
+        },
+        {
+          "id": "train/9793.txt",
+          "start_token": 34058
+        },
+        {
+          "id": "train/56505.txt",
+          "start_token": 40513
+        },
+        {
+          "id": "train/40798.txt",
+          "start_token": 331494
+        },
+        {
+          "id": "train/42307.txt",
+          "start_token": 14845
+        },
+        {
+          "id": "train/41310.txt",
+          "start_token": 107687
+        }
+      ]
+    }
+  },
+  "data_source": "/cluster/home/zengy/workspace/EXP-01_gate0/books",
+  "native_template_parts": {
+    "Qwen2.5-7B-Instruct": [
+      "<|im_start|>system\nYou are Qwen, created by Alibaba Cloud. You are a helpful assistant.<|im_end|>\n<|im_start|>user\n",
+      "<|im_end|>\n<|im_start|>assistant\n"
+    ],
+    "Llama-3.1-8B-Instruct": [
+      "<|begin_of_text|><|start_header_id|>system<|end_header_id|>\n\nCutting Knowledge Date: December 2023\nToday Date: 26 Jul 2024\n\n<|eot_id|><|start_header_id|>user<|end_header_id|>\n\n",
+      "<|eot_id|><|start_header_id|>assistant<|end_header_id|>\n\n"
+    ]
+  },
+  "task_A": {
+    "data": "PG-19",
+    "window": "all 256 gold suffix targets",
+    "first_target": "EXP-02 shared final clean prefill logit",
+    "reference": "Teacher-forced KL(BF16 || candidate), full vocabulary at each of 256 targets",
+    "PPL": "exp(sample mean gold-token NLL)",
+    "summary": "equal sample weight, population std"
+  },
+  "task_B": {
+    "data": "28-key MK-NIAH",
+    "sample_assignments": "EXP-02 Python random.Random(42), Dev/Cal then Dev/Val",
+    "keys": [
+      "AMBER",
+      "BIRCH",
+      "CEDAR",
+      "DELTA",
+      "EMBER",
+      "FROST",
+      "GLASS",
+      "HAZEL",
+      "IVORY",
+      "JADE",
+      "KOALA",
+      "LEMON",
+      "MAPLE",
+      "NORTH",
+      "OLIVE",
+      "PEARL",
+      "QUARTZ",
+      "RAVEN",
+      "SOLAR",
+      "TIGER",
+      "UMBER",
+      "VIOLET",
+      "WILLOW",
+      "XENON",
+      "YARROW",
+      "ZEBRA",
+      "ACORN",
+      "BROOK"
+    ],
+    "needle": "\nThe secret code for {key} is {value}.\n",
+    "query": "\nRetrieve the 7-digit secret codes for {k1}, {k2}, {k3}, and {k4} in that exact order. Output ONLY the four 7-digit numbers separated by single spaces on one line.",
+    "query_keys": 4,
+    "expected": "four 7-digit numbers in query order, separated by one space",
+    "placement": "center of each page 1..28",
+    "generation": "greedy, max 48 new tokens; stop at first newline or model EOS",
+    "Ordered_EM": "EXP-02 ordered digit-run list equality on first physical line",
+    "Needle_Recall": "fraction of four expected values in extracted first-line numbers",
+    "KLD": "teacher-forced gold answer only; query/EOS excluded"
+  },
+  "experiment": "EXP-05_forward_head_bg_frontier",
+  "dtype": "bfloat16",
+  "reference_dtype": "bfloat16",
+  "protected_dtype": "bfloat16",
+  "reconstruction_dtype": "bfloat16",
+  "state_encoding": [
+    "2g128",
+    "2g64",
+    "2g32",
+    "4g128"
+  ],
+  "slot_order": [
+    "layer",
+    "K/V",
+    "KV head"
+  ],
+  "llama_source_character_offsets": {
+    "B": {
+      "Dev/Val": {
+        "train/36055.txt": 568655,
+        "train/45677.txt": 30674,
+        "train/30072.txt": 255846,
+        "train/45907.txt": 74985,
+        "train/46918.txt": 9423,
+        "train/35942.txt": 430401,
+        "train/47883.txt": 60460,
+        "train/56302.txt": 481708,
+        "train/40473.txt": 243341,
+        "train/37782.txt": 156688,
+        "train/36336.txt": 892088,
+        "train/49557.txt": 79745,
+        "train/53074.txt": 196328,
+        "train/34873.txt": 82809,
+        "train/42027.txt": 246435,
+        "train/33619.txt": 42105
+      }
+    },
+    "A": {
+      "Dev/Val": {
+        "train/49479.txt": 26731,
+        "train/45585.txt": 679588,
+        "train/41109.txt": 85731,
+        "train/27967.txt": 48139,
+        "train/52813.txt": 384755,
+        "train/608.txt": 81496,
+        "train/55380.txt": 250789,
+        "train/48084.txt": 336009,
+        "train/45997.txt": 1197717,
+        "train/996.txt": 11346,
+        "train/4225.txt": 158001,
+        "train/9793.txt": 144670,
+        "train/56505.txt": 173879,
+        "train/40798.txt": 1326836,
+        "train/42307.txt": 58937,
+        "train/41310.txt": 445188
+      },
+      "Dev/Cal": {
+        "train/74.txt": 310291,
+        "train/9973.txt": 29431,
+        "train/36110.txt": 11944,
+        "train/25974.txt": 94785,
+        "train/31639.txt": 164151,
+        "train/46063.txt": 265110,
+        "train/10849.txt": 52836,
+        "train/32262.txt": 442981,
+        "train/44348.txt": 106911,
+        "train/56833.txt": 319860,
+        "train/36703.txt": 112954,
+        "train/44904.txt": 17206,
+        "train/42393.txt": 600370,
+        "train/52898.txt": 46836,
+        "train/58455.txt": 502533,
+        "train/42913.txt": 58931
+      }
+    }
+  },
+  "formats": {
+    "BF16": {
+      "K": "BF16",
+      "V": "BF16",
+      "bpe": 16.0
+    },
+    "2g128": {
+      "K": "2g128",
+      "V": "2g128",
+      "bpe": 2.25
+    },
+    "K2g64_V2g128": {
+      "K": "2g64",
+      "V": "2g128",
+      "bpe": 2.375
+    },
+    "2g64": {
+      "K": "2g64",
+      "V": "2g64",
+      "bpe": 2.5
+    },
+    "K2g32_V2g128": {
+      "K": "2g32",
+      "V": "2g128",
+      "bpe": 2.625
+    },
+    "K2g32_V2g64": {
+      "K": "2g32",
+      "V": "2g64",
+      "bpe": 2.75
+    },
+    "2g32": {
+      "K": "2g32",
+      "V": "2g32",
+      "bpe": 3.0
+    },
+    "K4g128_V2g128": {
+      "K": "4g128",
+      "V": "2g128",
+      "bpe": 3.25
+    },
+    "K4g128_V2g64": {
+      "K": "4g128",
+      "V": "2g64",
+      "bpe": 3.375
+    },
+    "K4g128_V2g32": {
+      "K": "4g128",
+      "V": "2g32",
+      "bpe": 3.625
+    },
+    "4g128": {
+      "K": "4g128",
+      "V": "4g128",
+      "bpe": 4.25
+    }
+  },
+  "quantizer": {
+    "K": "per-channel, page token axis",
+    "V": "per-token, head_dim axis",
+    "arithmetic": "FP32 asymmetric min/max, scale floor 1e-8, round ties-to-even",
+    "metadata_bits": 32,
+    "bpe_denominator": "controllable pool only"
+  },
+  "allocation": {
+    "objective": "equal-sample mean cal forward KLD",
+    "allowed_states": {
+      "Head_b": [
+        0,
+        3
+      ],
+      "Head_g": [
+        0,
+        1,
+        2
+      ],
+      "Head_joint": [
+        0,
+        1,
+        2,
+        3
+      ]
+    },
+    "state_delta_quarter_bits": [
+      0,
+      1,
+      3,
+      8
+    ],
+    "anchors": [
+      2.25,
+      2.375,
+      2.625,
+      3.0,
+      3.25,
+      3.625
+    ],
+    "round0_shared": true,
+    "budgets_Qwen": [
+      2.375,
+      2.5,
+      2.625,
+      2.75,
+      3.0,
+      3.25,
+      3.375,
+      3.625
+    ],
+    "budgets_Llama": [
+      2.375,
+      2.625,
+      3.0,
+      3.25,
+      3.625
+    ],
+    "Head_g_end": 3.0,
+    "intermediate": "independent budget truncation from same scanned anchor",
+    "solver": "positive-gain upper concave envelope, decreasing slope, predecessor must fit",
+    "early_stop": "no further positive envelope segment across slots",
+    "cal_max_sample_share": "largest anchor sample KLD divided by sum of all 16",
+    "calibration_decode": false,
+    "max_non_saturated_bpe_gap": 0.005
+  },
+  "swap": {
+    "budgets": [
+      2.625,
+      3.25
+    ],
+    "rounds": 1,
+    "maximum_changed_slots": 16,
+    "rule": "lowest loss/bit with highest feasible gain/bit, strictly positive predicted pair gain, disjoint adjacent moves"
+  },
+  "transfer": {
+    "budgets": [
+      2.375,
+      2.625,
+      3.0,
+      3.25
+    ],
+    "tracks": [
+      "Head_b",
+      "Head_joint"
+    ],
+    "merge": "lower realized bits charged first, take maximum per slot, skip over-budget events"
+  },
+  "gate": {
+    "split": "Dev/Val",
+    "model": "Llama-3.1-8B-Instruct",
+    "diagnostic_only": true,
+    "min_BF16_Ordered_EM": 0.9375,
+    "max_2g128_Ordered_EM": 0.625
+  },
+  "cache_check": {
+    "seed": 42,
+    "pairs_per_model_task": 3,
+    "samples_per_pair": 16,
+    "absolute_KLD_limit": 1e-06
+  },
+  "environment": {
+    "llama-B": {
+      "torch": "2.5.1+cu121",
+      "transformers": "5.14.1",
+      "cuda": "12.1",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "eos": [
+        128001,
+        128008,
+        128009
+      ]
+    },
+    "qwen-A": {
+      "torch": "2.5.1+cu121",
+      "transformers": "5.14.1",
+      "cuda": "12.1",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "eos": [
+        151643,
+        151645
+      ]
+    },
+    "qwen-B": {
+      "torch": "2.5.1+cu121",
+      "transformers": "5.14.1",
+      "cuda": "12.1",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "eos": [
+        151643,
+        151645
+      ]
+    },
+    "llama-A": {
+      "torch": "2.5.1+cu121",
+      "transformers": "5.14.1",
+      "cuda": "12.1",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "eos": [
+        128001,
+        128008,
+        128009
+      ]
+    }
+  },
+  "batch_size": 1,
+  "frozen_exp02_config_sha256": "a50a784e6c586f33164efea26f661aea76cce79a5d6e1c44e4e6bb0691fbdb85",
+  "frozen_exp04_config_sha256": "28df1cc76e7bf1633bf517e3b5bd87d16f9d447293ac63b95a93c098e16dfbec",
+  "plugin_sha256": "3d2d4cfff822302b355b12cbc868e336cbf9c0b606d3c9c588591703709b428b",
+  "defaults": [
+    "Stable ties by flat slot and target state. A wins ties in charged transfer bits.",
+    "Count each changed swap slot once. Preserve the specified budget tolerance for each accepted pair.",
+    "Use the locked source character across tokenizers and EXP-02 shared prefill logit for the first suffix target."
+  ]
+}

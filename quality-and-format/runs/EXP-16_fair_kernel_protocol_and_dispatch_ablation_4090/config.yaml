@@ -1,0 +1,185 @@
+experiment: EXP-16_fair_kernel_protocol_and_dispatch_ablation_4090
+hardware: {uuid: GPU-a8874449-9b48-cff8-b5fb-0c32c5a81afb, name: NVIDIA GeForce RTX 4090, sm: 89, memory_bytes: 25386352640,
+  cap_bytes: 25232932864, torch: 2.5.1+cu121, triton: 3.1.0, transformers: 5.14.1, cuda: '12.1', memory_clock_kHz: 10501000,
+  memory_bus_bits: 384, peak_GB_s: 1008.096}
+seed: 42
+weights_frozen: true
+dtype: torch.bfloat16
+allow_bf16_reduced_precision_reduction: true
+L_page: 128
+W: 1
+g: 128
+format: BF16_32b SoA
+K: channel
+V: token
+enable_thinking: false
+test_split_touched: false
+split: EXP-11 Dev_Val PG-19
+budget: '3.000'
+lut_source: EXP-12 B3 NLGN_Unverified, four books x R=8, W=1. Frozen main-model layouts from EXP-14, 14B from
+  EXP-12 LUTs.
+models:
+  qwen3:
+    name: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    shape: [36, 2, 8]
+    GQA: 4
+    head_dim: 128
+    enable_thinking: false
+    repo_id: Qwen/Qwen3-8B
+  qwen:
+    name: Qwen2.5-7B-Instruct
+    shape: [28, 2, 4]
+    head_dim: 128
+    GQA: 7
+    revision: a09a35458c702b33eeacc393d103063234e8bc28
+    repo_id: Qwen/Qwen2.5-7B-Instruct
+  llama:
+    name: Llama-3.1-8B-Instruct
+    shape: [32, 2, 8]
+    head_dim: 128
+    GQA: 4
+    revision: 0e9e39f249a16976918f6564b8830bc894c89659
+    repo_id: meta-llama/Llama-3.1-8B-Instruct
+  mistral:
+    name: mistralai/Mistral-7B-Instruct-v0.3
+    shape: [32, 2, 8]
+    head_dim: 128
+    GQA: 4
+    revision: c170c708c41dac9275d15a8fff4eca08d52bab71
+    repo_id: mistralai/Mistral-7B-Instruct-v0.3
+safety_limit_s: 5400
+stage_b_soft_target_s: 3300
+stages:
+  A:
+    seconds: 531.5816877838224
+    device_peak_bytes: 20872232960
+    completed: true
+    start_utc: '2026-12-04T08:51:26.718201+00:00'
+    jobs: ['32115']
+    end_utc: '2026-12-04T09:00:18.277103+00:00'
+  B:
+    seconds: 4551.278761672787
+    device_peak_bytes: 23260889088
+    completed: true
+    start_utc: '2026-12-04T09:00:18.307662+00:00'
+    jobs: ['32115', '32120', '32124']
+    end_utc: '2026-12-04T10:18:08.001119+00:00'
+    matrix_end_utc: '2026-12-04T10:12:19.947656+00:00'
+    elapsed_including_reschedule_s: 4669.693457
+residency_plan:
+  qwen3: {16384/1: USD, 16384/4: US, 4096/1: USD, 4096/4: USD, 4096/16: US}
+  qwen: {16384/1: USD, 16384/4: USD, 16384/16: US, 4096/1: USD, 4096/4: USD, 4096/16: USD}
+  llama: {16384/1: USD, 16384/4: US, 4096/1: USD, 4096/4: USD, 4096/16: US}
+  mistral: {16384/1: USD, 16384/4: US, 4096/1: USD, 4096/4: USD, 4096/16: US}
+protocol:
+  passed: true
+  triple: [USD, SDU, DUS, SUD, UDS, DSU]
+  dual: [US, SU, SU, US]
+  warmup_order: round + reverse(round)
+  seconds_per_visit: 0.35
+PPS: [1, 2, 4, 8]
+kernels:
+  Unconstrained: [Cartesian_Hoisted, Factored_Hoisted, Split, FusedLUT]
+  Shared_PA: [Cartesian_Hoisted, Factored_Hoisted, 2bucket, FusedLUT]
+  BF16_Dense: [Dense]
+precompile: 'sm_89: 164 specializations'
+dense_num_stages: 2
+dense_num_warps: 4
+prefill: Frozen book suffix, B=1 per book and physical table, independent KV rows.
+scan: Random(42) within method, first-step Q, median of five stack replays with merge.
+e2e: 256 teacher-forced steps with append and real quantized seals at 127 and 255. Prefill, weight reorder
+  and warmup excluded.
+clocks: Unlocked NVML, 10 ms poll and endpoints. Pooled gap relative to S. Cool at 78 to 73 C before warmup.
+  Up to 3 whole groups on gap >2%, repeat cooling at 74 to 69 C.
+intervals: Observed min/max paired round ratios within each complete group.
+attention: Winning first-step Q, 256 active lengths, segment snapshots restored before replay. Mirrored read
+  warmup. Hot and 128 MiB sweep before each timed stack, all cells. Clock window includes sweep.
+scaled_scores: Explicit FP32 mul.rn before subtracting row max on sealed pages. Qwen3 book 0 separately replays
+  EXP-15 fused score scaling at quant PPS=1.
+kld: Mean KL(Dense || quant) of 256 book-0 live outputs. Fixed 4 and per-kernel tuned PPS crossed with fixed
+  4 and tuned Dense. Qwen3 includes historical 1/8.
+book0_gate: User revision. At most 2% absolute relative drift at the historical EXP-14 quant and Dense PPS
+  of each frozen table.
+EXP14_PPS:
+  qwen3: {BF16_Dense: 4, Shared_PA: 4, Unconstrained: 4}
+  qwen: {BF16_Dense: 4, Shared_PA: 1, Unconstrained: 2}
+  llama: {BF16_Dense: 4, Shared_PA: 2, Unconstrained: 4}
+  mistral: {BF16_Dense: 4, Shared_PA: 4, Unconstrained: 4}
+completed: true
+sha256: {exp_16_engine.py: 4db71f170804131aa985b2eaf4e1cf7e37c338322c0ba65921093a3c8525074e, exp_16_kernels.py: 275149c5d0d59c98dcbd9258845ccedd0b69d54e812d2a9e78485a7d6ef5bb00,
+  exp_16_m0.py: a9b3a86980fd4c5d7bd63abb75283c688b10f5f03c166698ff747eb5a648abed, exp_16_measure.py: 0d7b7a5f11c92dc7a14f8c8d31148fd9a8a06ace4b04ff4592bdd9a86f5652ff,
+  exp_16_precompile.py: e21e2f0a97d4614566aa37593fe5a7ddd780b64320cb94d66b763ffe11ea5bf3, exp_16_run.py: 398277fe928828a53558bb7d46bdb43c3cb465dea526a936e92354f8632ad011,
+  exp15_bundle.json: 99ec015cd1e76ed40fedeb0856fadf430811340290b62502f27f6e3f04785d53}
+clock_sign_counts: {U_gt_S: 5, U_eq_S: 3, U_lt_S: 13, mean_signed_pct: -0.026822689819806986, mean_abs_pct: 0.0663146091671285,
+  max_abs_pct: 0.2422872066220938}
+checks: {fp64: true, pack_and_book0: true, replay: true, protocol_and_clocks: true}
+prior_killed_attempt:
+  stage_info:
+    A:
+      seconds: 460.39641917683184
+      device_peak_bytes: 20872232960
+      completed: true
+      start_utc: '2026-12-04T08:33:45.136605+00:00'
+      jobs: ['32070']
+      end_utc: '2026-12-04T08:41:25.509655+00:00'
+    B:
+      seconds: 45.95671609137207
+      device_peak_bytes: 23208460288
+      completed: false
+      start_utc: '2026-12-04T08:41:25.540731+00:00'
+      jobs: ['32070']
+      end_utc: '2026-12-04T08:42:12+00:00'
+  sha256: {exp_16_engine.py: 4db71f170804131aa985b2eaf4e1cf7e37c338322c0ba65921093a3c8525074e, exp_16_kernels.py: 7fd830ed9d6384c4112389751375d18db92041c1099b7db0400dc8b85d466952,
+    exp_16_m0.py: a9b3a86980fd4c5d7bd63abb75283c688b10f5f03c166698ff747eb5a648abed, exp_16_measure.py: 0d7b7a5f11c92dc7a14f8c8d31148fd9a8a06ace4b04ff4592bdd9a86f5652ff,
+    exp_16_precompile.py: e21e2f0a97d4614566aa37593fe5a7ddd780b64320cb94d66b763ffe11ea5bf3, exp_16_run.py: 332831445c1e1443315adce3bbc8f42867e469b2e2925d5acfd109f1e057aeb2,
+    exp15_bundle.json: 99ec015cd1e76ed40fedeb0856fadf430811340290b62502f27f6e3f04785d53}
+  status: 'Kill: Qwen3 Cartesian fixed 4/4 drift 2.39075152344%'
+  wall_s: 517
+  excluded_from_current_run: true
+rounding_diagnostic_job: {id: 32107, wall_s: 154}
+first_group_clock_sign_counts: {U_gt_S: 5, U_eq_S: 3, U_lt_S: 13, mean_signed_pct: -0.03245154286143676, mean_abs_pct: 0.07194346220875827,
+  max_abs_pct: 0.2422872066220938}
+additional_e2e_groups:
+  model: mistral
+  cell: 4096/1
+  selection: Largest absolute initial pooled SM gap among triple cells. Reuse the original winners and frozen
+    _group, _decode, TRIPLE with 74/69 C cooldown. Retain all groups.
+  count: 2
+  job: {id: '32124', seconds: 262.70025209803134, device_peak_bytes: 16937975808}
+gpu_jobs:
+  32070: {state: FAILED, wall_s: 517, limit_s: 5400}
+  32107: {state: FAILED, wall_s: 154, limit_s: 360}
+  32115: {state: CANCELLED by 2111, wall_s: 4022, limit_s: 4729}
+  32120: {state: COMPLETED, wall_s: 833, limit_s: 1378}
+  32124: {state: COMPLETED, wall_s: 276, limit_s: 540}
+frozen_run_gpu_job_seconds: 5131
+all_gpu_job_seconds_including_kill_and_diagnostics: 5802
+checkpoint: Job 32115 stopped at the 16-cell model boundary. Job 32120 continued the frozen run on the same
+  GPU. Job 32124 repeated only E2E on the selected cell.
+m0:
+  active_len: 128
+  rotations: 16
+  sweep_MiB: 128
+  layout: Same seed-42 logical KV across methods. One Q per physical head group. Paged read+merge, native SDPA
+    on equivalent contiguous BF16 KV with built-in reduction (PPS inapplicable). Multi-slice totals sum matched
+    sample indices. 16 mirrored rotations. Hot primes with identical graph; clear_l2 writes 128 MiB before
+    each slice. Bytes count logical KV including protected pages and metadata, excluding workspace and unused
+    capacity.
+  layer_ranges:
+    llama/4096/4:
+    - [0, 32]
+    qwen/16384/4:
+    - [0, 28]
+    qwen/16384/16:
+    - [0, 9]
+    - [9, 18]
+    - [18, 28]
+    llama/16384/4:
+    - [0, 16]
+    - [16, 32]
+representative_e2e: llama 4096/4, AB/BA/BA/AB, 256 steps. Fixed PPS 4 or each path's best cold M0 PPS. U mode
+  prefix on the identical S table selects PAIRED=False.
+ncu: CUDA toolkit 12.4, application replay, unlocked clocks, explicit 128 MiB sweep before read. No automatic
+  cache flush before merge.
+memory_peak_source: NVML whole-device used bytes, 10 ms poll plus sample endpoints.

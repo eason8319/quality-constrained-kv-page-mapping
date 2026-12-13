@@ -1,0 +1,358 @@
+experiment: EXP-15_ispass_preflight_4090_pps_fix_and_portable_bundle
+hardware:
+  sessions:
+  - {job: '32004', seconds: 102, state: CANCELLED by 2111, local_start: '2026-12-04T14:49:38', local_end: '2026-12-04T14:51:20'}
+  - {job: '32007', seconds: 440, state: FAILED, local_start: '2026-12-04T14:54:37', local_end: '2026-12-04T15:01:57'}
+  - {job: '32017', seconds: 1739, device_peak_bytes: 23131586560, allocated_peak_bytes: 21836196352, reserved_peak_bytes: 22426943488,
+    state: COMPLETED, local_start: '2026-12-04T15:03:22', local_end: '2026-12-04T15:32:21'}
+  - {job: '32063', seconds: 86, device_peak_bytes: 19987955712, allocated_peak_bytes: 18935437824, reserved_peak_bytes: 19398656000,
+    state: COMPLETED, local_start: '2026-12-04T15:34:00', local_end: '2026-12-04T15:35:26'}
+  uuid: GPU-a8874449-9b48-cff8-b5fb-0c32c5a81afb
+  name: NVIDIA GeForce RTX 4090
+  memory_bytes: 25386352640
+  cap_bytes: 25232932864
+  peak_GB_s: 1008
+  python: 3.11.15
+  torch: 2.5.1+cu121
+  triton: 3.1.0
+  transformers: 5.14.1
+  cuda: '12.1'
+  driver: '550.78'
+gpu_seconds: 2367
+gpu_limit_s: 2400
+device_peak_bytes: 23131586560
+device_limit_bytes: 25232932864
+seed: 42
+weights_frozen: true
+dtype: torch.bfloat16
+allow_bf16_reduced_precision_reduction: true
+L_page: 128
+W: 1
+g: 128
+format: BF16_32b SoA
+K: channel
+V: token
+enable_thinking: false
+test_split_touched: false
+split: EXP-11 Dev_Val PG-19
+models:
+  qwen:
+    name: Qwen2.5-7B-Instruct
+    shape: [28, 2, 4]
+    head_dim: 128
+    GQA: 7
+    revision: a09a35458c702b33eeacc393d103063234e8bc28
+    repo_id: Qwen/Qwen2.5-7B-Instruct
+  llama:
+    name: Llama-3.1-8B-Instruct
+    shape: [32, 2, 8]
+    head_dim: 128
+    GQA: 4
+    revision: 0e9e39f249a16976918f6564b8830bc894c89659
+    repo_id: meta-llama/Llama-3.1-8B-Instruct
+  mistral:
+    name: mistralai/Mistral-7B-Instruct-v0.3
+    shape: [32, 2, 8]
+    head_dim: 128
+    GQA: 4
+    revision: c170c708c41dac9275d15a8fff4eca08d52bab71
+    repo_id: mistralai/Mistral-7B-Instruct-v0.3
+  qwen3:
+    name: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    shape: [36, 2, 8]
+    GQA: 4
+    head_dim: 128
+    enable_thinking: false
+    repo_id: Qwen/Qwen3-8B
+  qwen25_14b:
+    name: Qwen/Qwen2.5-14B-Instruct
+    revision: cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8
+    shape: [48, 2, 8]
+    GQA: 5
+    head_dim: 128
+    repo_id: Qwen/Qwen2.5-14B-Instruct
+executed_models: [qwen, llama, mistral, qwen3]
+budget: '3.000'
+lut_source: EXP-12 B3 NLGN_Unverified, four books x R=8, W=1. Frozen main-model layouts from EXP-14, 14B from EXP-12
+  LUTs.
+slot_check:
+  qwen:
+    Unconstrained: {slots: 224, high_slots: 84, slot_diff: 0}
+    Shared_PA: {slots: 224, high_slots: 84, slot_diff: 0}
+  llama:
+    Unconstrained: {slots: 512, high_slots: 192, slot_diff: 0}
+    Shared_PA: {slots: 512, high_slots: 192, slot_diff: 0}
+  mistral:
+    Unconstrained: {slots: 512, high_slots: 192, slot_diff: 0}
+    Shared_PA: {slots: 512, high_slots: 192, slot_diff: 0}
+  qwen3:
+    Unconstrained: {slots: 576, high_slots: 216, slot_diff: 0}
+    Shared_PA: {slots: 576, high_slots: 216, slot_diff: 0}
+  qwen25_14b:
+    Unconstrained: {slots: 768, high_slots: 288, slot_diff: 0}
+    Shared_PA: {slots: 768, high_slots: 288, slot_diff: 0}
+tokenizer_match: true
+bundle_bytes: 6181529
+dense_num_stages: 2
+dense_num_warps: 4
+residency:
+  qwen:
+    4096/1:
+      cache_bytes: {Unconstrained: 63307776, Shared_PA: 63307776, BF16_Dense: 234881024}
+      device_used_before_caches_bytes: 15929573376
+      capture_reserve_bytes: 268435456
+      cap_bytes: 25232932864
+      weight_bytes: 15231233024
+      dual_projected_bytes: 16324624384
+      projected_bytes: 16559505408
+      dense_shortfall_bytes: 0
+      resident: [Unconstrained, Shared_PA, BF16_Dense]
+    4096/4:
+      cache_bytes: {Unconstrained: 253231104, Shared_PA: 253231104, BF16_Dense: 939524096}
+      device_used_before_caches_bytes: 16055402496
+      capture_reserve_bytes: 268435456
+      cap_bytes: 25232932864
+      weight_bytes: 15231233024
+      dual_projected_bytes: 16830300160
+      projected_bytes: 17769824256
+      dense_shortfall_bytes: 0
+      resident: [Unconstrained, Shared_PA, BF16_Dense]
+    4096/16:
+      cache_bytes: {Unconstrained: 1012924416, Shared_PA: 1012924416, BF16_Dense: 3758096384}
+      device_used_before_caches_bytes: 16101539840
+      capture_reserve_bytes: 268435456
+      cap_bytes: 25232932864
+      weight_bytes: 15231233024
+      dual_projected_bytes: 18395824128
+      projected_bytes: 22153920512
+      dense_shortfall_bytes: 0
+      resident: [Unconstrained, Shared_PA, BF16_Dense]
+    4096/32:
+      cache_bytes: {Unconstrained: 2025848832, Shared_PA: 2025848832, BF16_Dense: 7516192768}
+      device_used_before_caches_bytes: 16160260096
+      capture_reserve_bytes: 268435456
+      cap_bytes: 25232932864
+      weight_bytes: 15231233024
+      dual_projected_bytes: 20480393216
+      projected_bytes: 27996585984
+      dense_shortfall_bytes: 2763653121
+      resident: [Unconstrained, Shared_PA]
+    16384/1:
+      cache_bytes: {Unconstrained: 195428352, Shared_PA: 195428352, BF16_Dense: 939524096}
+      device_used_before_caches_bytes: 15833104384
+      capture_reserve_bytes: 268435456
+      cap_bytes: 25232932864
+      weight_bytes: 15231233024
+      dual_projected_bytes: 16492396544
+      projected_bytes: 17431920640
+      dense_shortfall_bytes: 0
+      resident: [Unconstrained, Shared_PA, BF16_Dense]
+    16384/4:
+      cache_bytes: {Unconstrained: 781713408, Shared_PA: 781713408, BF16_Dense: 3758096384}
+      device_used_before_caches_bytes: 15963127808
+      capture_reserve_bytes: 268435456
+      cap_bytes: 25232932864
+      weight_bytes: 15231233024
+      dual_projected_bytes: 17794990080
+      projected_bytes: 21553086464
+      dense_shortfall_bytes: 0
+      resident: [Unconstrained, Shared_PA, BF16_Dense]
+    16384/16:
+      cache_bytes: {Unconstrained: 3126853632, Shared_PA: 3126853632, BF16_Dense: 15032385536}
+      device_used_before_caches_bytes: 16097345536
+      capture_reserve_bytes: 268435456
+      cap_bytes: 25232932864
+      weight_bytes: 15231233024
+      dual_projected_bytes: 22619488256
+      projected_bytes: 37651873792
+      dense_shortfall_bytes: 12418940929
+      resident: [Unconstrained, Shared_PA]
+  llama:
+    4096/1:
+      cache_bytes: {Unconstrained: 144703488, Shared_PA: 144703488, BF16_Dense: 536870912}
+      device_used_before_caches_bytes: 16871194624
+      capture_reserve_bytes: 268435456
+      cap_bytes: 25232932864
+      weight_bytes: 16060522496
+      dual_projected_bytes: 17429037056
+      projected_bytes: 17965907968
+      dense_shortfall_bytes: 0
+      resident: [Unconstrained, Shared_PA, BF16_Dense]
+    4096/4:
+      cache_bytes: {Unconstrained: 578813952, Shared_PA: 578813952, BF16_Dense: 2147483648}
+      device_used_before_caches_bytes: 16911040512
+      capture_reserve_bytes: 268435456
+      cap_bytes: 25232932864
+      weight_bytes: 16060522496
+      dual_projected_bytes: 18337103872
+      projected_bytes: 20484587520
+      dense_shortfall_bytes: 0
+      resident: [Unconstrained, Shared_PA, BF16_Dense]
+    4096/16:
+      cache_bytes: {Unconstrained: 2315255808, Shared_PA: 2315255808, BF16_Dense: 8589934592}
+      device_used_before_caches_bytes: 16934109184
+      capture_reserve_bytes: 268435456
+      cap_bytes: 25232932864
+      weight_bytes: 16060522496
+      dual_projected_bytes: 21833056256
+      projected_bytes: 30422990848
+      dense_shortfall_bytes: 5190057985
+      resident: [Unconstrained, Shared_PA]
+    16384/1:
+      cache_bytes: {Unconstrained: 446693376, Shared_PA: 446693376, BF16_Dense: 2147483648}
+      device_used_before_caches_bytes: 16955080704
+      capture_reserve_bytes: 268435456
+      cap_bytes: 25232932864
+      weight_bytes: 16060522496
+      dual_projected_bytes: 18116902912
+      projected_bytes: 20264386560
+      dense_shortfall_bytes: 0
+      resident: [Unconstrained, Shared_PA, BF16_Dense]
+    16384/4:
+      cache_bytes: {Unconstrained: 1786773504, Shared_PA: 1786773504, BF16_Dense: 8589934592}
+      device_used_before_caches_bytes: 16978149376
+      capture_reserve_bytes: 268435456
+      cap_bytes: 25232932864
+      weight_bytes: 16060522496
+      dual_projected_bytes: 20820131840
+      projected_bytes: 29410066432
+      dense_shortfall_bytes: 4177133569
+      resident: [Unconstrained, Shared_PA]
+  mistral:
+    4096/1:
+      cache_bytes: {Unconstrained: 144703488, Shared_PA: 144703488, BF16_Dense: 536870912}
+      device_used_before_caches_bytes: 15434645504
+      capture_reserve_bytes: 268435456
+      cap_bytes: 25232932864
+      weight_bytes: 14496047104
+      dual_projected_bytes: 15992487936
+      projected_bytes: 16529358848
+      dense_shortfall_bytes: 0
+      resident: [Unconstrained, Shared_PA, BF16_Dense]
+    4096/4:
+      cache_bytes: {Unconstrained: 578813952, Shared_PA: 578813952, BF16_Dense: 2147483648}
+      device_used_before_caches_bytes: 15455617024
+      capture_reserve_bytes: 268435456
+      cap_bytes: 25232932864
+      weight_bytes: 14496047104
+      dual_projected_bytes: 16881680384
+      projected_bytes: 19029164032
+      dense_shortfall_bytes: 0
+      resident: [Unconstrained, Shared_PA, BF16_Dense]
+    4096/16:
+      cache_bytes: {Unconstrained: 2315255808, Shared_PA: 2315255808, BF16_Dense: 8589934592}
+      device_used_before_caches_bytes: 15476588544
+      capture_reserve_bytes: 268435456
+      cap_bytes: 25232932864
+      weight_bytes: 14496047104
+      dual_projected_bytes: 20375535616
+      projected_bytes: 28965470208
+      dense_shortfall_bytes: 3732537345
+      resident: [Unconstrained, Shared_PA]
+    16384/1:
+      cache_bytes: {Unconstrained: 446693376, Shared_PA: 446693376, BF16_Dense: 2147483648}
+      device_used_before_caches_bytes: 15497560064
+      capture_reserve_bytes: 268435456
+      cap_bytes: 25232932864
+      weight_bytes: 14496047104
+      dual_projected_bytes: 16659382272
+      projected_bytes: 18806865920
+      dense_shortfall_bytes: 0
+      resident: [Unconstrained, Shared_PA, BF16_Dense]
+    16384/4:
+      cache_bytes: {Unconstrained: 1786773504, Shared_PA: 1786773504, BF16_Dense: 8589934592}
+      device_used_before_caches_bytes: 15539503104
+      capture_reserve_bytes: 268435456
+      cap_bytes: 25232932864
+      weight_bytes: 14496047104
+      dual_projected_bytes: 19381485568
+      projected_bytes: 27971420160
+      dense_shortfall_bytes: 2738487297
+      resident: [Unconstrained, Shared_PA]
+  qwen3:
+    4096/1:
+      cache_bytes: {Unconstrained: 162791424, Shared_PA: 162791424, BF16_Dense: 603979776}
+      device_used_before_caches_bytes: 17464688640
+      capture_reserve_bytes: 268435456
+      cap_bytes: 25232932864
+      weight_bytes: 16381470720
+      dual_projected_bytes: 18058706944
+      projected_bytes: 18662686720
+      dense_shortfall_bytes: 0
+      resident: [Unconstrained, Shared_PA, BF16_Dense]
+    4096/4:
+      cache_bytes: {Unconstrained: 651165696, Shared_PA: 651165696, BF16_Dense: 2415919104}
+      device_used_before_caches_bytes: 17504534528
+      capture_reserve_bytes: 268435456
+      cap_bytes: 25232932864
+      weight_bytes: 16381470720
+      dual_projected_bytes: 19075301376
+      projected_bytes: 21491220480
+      dense_shortfall_bytes: 0
+      resident: [Unconstrained, Shared_PA, BF16_Dense]
+    4096/16:
+      cache_bytes: {Unconstrained: 2604662784, Shared_PA: 2604662784, BF16_Dense: 9663676416}
+      device_used_before_caches_bytes: 17527603200
+      capture_reserve_bytes: 268435456
+      cap_bytes: 25232932864
+      weight_bytes: 16381470720
+      dual_projected_bytes: 23005364224
+      projected_bytes: 32669040640
+      dense_shortfall_bytes: 7436107777
+      resident: [Unconstrained, Shared_PA]
+    16384/1:
+      cache_bytes: {Unconstrained: 502530048, Shared_PA: 502530048, BF16_Dense: 2415919104}
+      device_used_before_caches_bytes: 17548574720
+      capture_reserve_bytes: 268435456
+      cap_bytes: 25232932864
+      weight_bytes: 16381470720
+      dual_projected_bytes: 18822070272
+      projected_bytes: 21237989376
+      dense_shortfall_bytes: 0
+      resident: [Unconstrained, Shared_PA, BF16_Dense]
+    16384/4:
+      cache_bytes: {Unconstrained: 2010120192, Shared_PA: 2010120192, BF16_Dense: 9663676416}
+      device_used_before_caches_bytes: 17603100672
+      capture_reserve_bytes: 268435456
+      cap_bytes: 25232932864
+      weight_bytes: 16381470720
+      dual_projected_bytes: 21891776512
+      projected_bytes: 31555452928
+      dense_shortfall_bytes: 6322520065
+      resident: [Unconstrained, Shared_PA]
+cleanup:
+  qwen: {model: qwen, dry_run: true, worker_cache: worker-weights-qwen, external_weights_protected: true, removed: false}
+  llama: {model: llama, dry_run: true, worker_cache: worker-weights-llama, external_weights_protected: true, removed: false}
+  mistral: {model: mistral, dry_run: true, worker_cache: worker-weights-mistral, external_weights_protected: true,
+    removed: false}
+  qwen3: {model: qwen3, dry_run: true, worker_cache: worker-weights-qwen3, external_weights_protected: true, removed: false}
+checks: {alignment: true, quality: true, inputs: true, clocks: true}
+gates: {recovery_comparisons: 24, speedup_ge_1p20_and_beats_best_fused: 24, lower_pps1_spills: true, dense_within_sdpa_limit: true,
+  portable_p0: true}
+prior_gpu_uuid: GPU-ff863e95-211d-3e8b-e28a-d2a946656551
+memory_peak_source: Maximum logged device use from 100 ms polling.
+hoisted_pps1: One masked BF16 path. Full sealed pages dispatch once per K and V plane with aligned code loads and
+  two ordered 64-token tiles.
+alignment: FP64, unrounded. 31/32/33 pages, active 64/128, GQA 4/5.
+roofline: Seed 42 synthetic BF16, full context. 15 rotating full-stack graph replays, 128 MiB L2 sweep. Common Dense
+  stages minimize geometric latency ratio subject to SDPA gate.
+prefill: Raw frozen token IDs. Physical weight permutations. Reuse per-book per-method B=1 prefill outside timing.
+  Independent KV rows.
+scan: Random(42), PPS 1/2/4/8, median of 5 first-step stack CUDA graph replays. Heuristic 1 if 4K or B*h<16, else
+  4.
+e2e: 2s warmup, 3 U/S/(Dense) rounds, 256 teacher-forced steps. Includes append and two real seals at 127/255. Excludes
+  prefill and weight reorder.
+attention: Separate 256-step read and merge replay with first-step Q, real KV and active lengths. Fraction estimates
+  replay mean over uninstrumented E2E mean. Logical KV bytes include scale and min, exclude descriptors, queries
+  and scratch.
+kld: KL(dense || method), 256 live outputs, book 0, tuned winners. For >2% to 10% drift rerun affected winners with
+  prior PPS including Dense. Control must be within 2%.
+clocks: Unlocked. nvidia-smi every 100 ms. Pooled U/S difference relative to S. After thermal throttling, cool outside
+  timing before hot rounds and warm up again. Rejected groups retained separately.
+completed: true
+go: true
+attempts: First attempt stopped after qwen 4K/1 round 1. The initial scan and profile are excluded. Dense, SDPA
+  and Uniform roofline data were unaffected and retained. The next attempt was interrupted for thermal throttling.
+  qwen 16K/4 was repeated in full. All GPU job durations count toward the limit. qwen 16K/1 had >2% differences
+  in individual rounds. Its timing was repeated after cooling with the original scan and quality retained.

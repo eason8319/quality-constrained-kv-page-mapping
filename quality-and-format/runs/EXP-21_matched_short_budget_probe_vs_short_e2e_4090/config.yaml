@@ -1,0 +1,298 @@
+experiment: EXP-21_matched_short_budget_probe_vs_short_e2e_4090
+frozen_sha256:
+  exp_16_kernels.py: 275149c5d0d59c98dcbd9258845ccedd0b69d54e812d2a9e78485a7d6ef5bb00
+  exp15_bundle.json: 99ec015cd1e76ed40fedeb0856fadf430811340290b62502f27f6e3f04785d53
+  exp_18_factor.py: c1376a2ef11fb5a9f96c5aceca886132f038acd0ea8b0debb222ff0b79b1400b
+  exp_19_measure.py: 19a6e86b029a9c3c4d0333fcf871776ad3e45dedf6ed93a240c297f8f3abbb20
+history_sha256:
+  exp19: 0efd687031335e133ebc730e4936f023d06bd64786c1836d0354565f91cf4fca
+  exp20: 537e5f0f15ba6763b6ae4d91b80f22bb8efc2bf139a456816c1fb973031d1423
+plugin_sha256: f7e5353a421fce09e2036063ad808cecfe8afa5f045f485ba9dc0ed7ec288a4b
+seed: 42
+allocation: Unconstrained
+budget_bpe: '3.000'
+PAIRED: false
+W: 1
+L_page: 128
+dtype: bfloat16
+allow_bf16_reduced_precision_reduction: true
+split: EXP-11 Dev_Val PG-19
+models:
+  qwen:
+    name: Qwen2.5-7B-Instruct
+    shape:
+    - 28
+    - 2
+    - 4
+    head_dim: 128
+    GQA: 7
+    revision: a09a35458c702b33eeacc393d103063234e8bc28
+    repo_id: Qwen/Qwen2.5-7B-Instruct
+  mistral:
+    name: mistralai/Mistral-7B-Instruct-v0.3
+    shape:
+    - 32
+    - 2
+    - 8
+    head_dim: 128
+    GQA: 4
+    revision: c170c708c41dac9275d15a8fff4eca08d52bab71
+    repo_id: mistralai/Mistral-7B-Instruct-v0.3
+  qwen3:
+    name: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    shape:
+    - 36
+    - 2
+    - 8
+    GQA: 4
+    head_dim: 128
+    enable_thinking: false
+    repo_id: Qwen/Qwen3-8B
+  llama:
+    name: Llama-3.1-8B-Instruct
+    shape:
+    - 32
+    - 2
+    - 8
+    head_dim: 128
+    GQA: 4
+    revision: 0e9e39f249a16976918f6564b8830bc894c89659
+    repo_id: meta-llama/Llama-3.1-8B-Instruct
+lut_source: EXP-12 B3 NLGN_Unverified, four books x R=8, W=1. Frozen main-model layouts
+  from EXP-14, 14B from EXP-12 LUTs.
+test_split_touched: false
+book0_rerun: false
+cloud_rented: false
+K:
+- 4
+- 16
+skip: 1
+rounds:
+- forward
+- reverse
+warm_seconds: 0.35
+pre_arm_max_C: 69
+within_arm_cooling_C:
+- 74
+- 69
+nvml_poll_ms: 10
+clock_gate_pct: 2.0
+max_groups: 3
+hard_limit_s: 1500
+families:
+- Cartesian_Hoisted
+- Factored_Hoisted
+- Split
+PPS:
+- 1
+- 2
+- 4
+- 8
+arm_order:
+  qwen/4096/4:
+  - real_probe
+  - short_e2e
+  mistral/4096/4:
+  - short_e2e
+  - real_probe
+  qwen3/4096/16:
+  - real_probe
+  - short_e2e
+  llama/4096/16:
+  - short_e2e
+  - real_probe
+  qwen/16384/4:
+  - real_probe
+  - short_e2e
+  mistral/16384/4:
+  - short_e2e
+  - real_probe
+warm_jit_recheck:
+- qwen/4096/4
+- mistral/4096/4
+confirmation:
+  steps: 256
+  seals: 2
+  rounds:
+  - AB
+  - BA
+  - BA
+  - AB
+  clock_gate_pct: 0.5
+  groups: 1
+  pack_max_abs_err: 0.0
+first_round: zero incremental GPU work
+historical_K32: timed steps matched only
+phases:
+  synth:
+    elapsed_s: 209.94894248992205
+    peak_bytes: 17655201792
+    worker_pid: 3506159
+    real_weights_loaded: false
+    prefill_count: 0
+    warm_jit_recheck_cells:
+    - qwen/4096/4
+    - mistral/4096/4
+    process_wall_s: 222.64809598587453
+  real:
+    elapsed_s: 293.948299029842
+    peak_bytes: 21218263040
+    worker_pid: 3506708
+    real_weights_loaded: true
+    prefill_count: 6
+    warm_jit_recheck_cells: []
+    process_wall_s: 307.4386489316821
+  warm_16k_k4:
+    elapsed_s: 15.874815680086613
+    peak_bytes: 16826826752
+    worker_pid: 3507157
+    real_weights_loaded: false
+    prefill_count: 0
+    preparation:
+      qwen/16384/4:
+        wall_s: 5.737537078559399
+        triton_cache:
+          cubin_count_before: 60
+          cubin_count_after: 60
+          new_cubin_count: 0
+          new_cubin_paths: []
+        peak_bytes: 14918418432
+        candidate_scores_recorded: false
+        real_weights_loaded: false
+        prefill: false
+      mistral/16384/4:
+        wall_s: 0.897016167640686
+        triton_cache:
+          cubin_count_before: 60
+          cubin_count_after: 60
+          new_cubin_count: 0
+          new_cubin_paths: []
+        peak_bytes: 16799563776
+        candidate_scores_recorded: false
+        real_weights_loaded: false
+        prefill: false
+    warm_jit_recheck_cells:
+    - qwen/16384/4
+    - mistral/16384/4
+    K: 4
+    process_wall_s: 28.04061088897288
+    hardware:
+      uuid: GPU-cb129fa3-b9f9-f464-65ed-2a494f4e6d77
+      name: NVIDIA GeForce RTX 4090
+      sm: 89
+      memory_bytes: 25386352640
+      cap_bytes: 25232932864
+      driver: '550.78'
+      cuda: '12.1'
+      torch: 2.5.1+cu121
+      triton: 3.1.0
+      transformers: 5.14.1
+      python: 3.11.15
+      os: Linux-4.18.0-372.9.1.el8.x86_64-x86_64-with-glibc2.28
+      cudnn: 90100
+      slurm_job: '33842'
+      host: node7
+      memory_clock_kHz: 10501000
+      memory_bus_bits: 384
+      peak_GB_s: 1008.096
+    plugin_sha256: 6ecda22d0798ceba3b6a96c5eb26c478ae72d3f40b71a82a903e7c19d0f005fc
+decision: Pivot
+hardware:
+  uuid: GPU-cb129fa3-b9f9-f464-65ed-2a494f4e6d77
+  name: NVIDIA GeForce RTX 4090
+  sm: 89
+  memory_bytes: 25386352640
+  cap_bytes: 25232932864
+  driver: '550.78'
+  cuda: '12.1'
+  torch: 2.5.1+cu121
+  triton: 3.1.0
+  transformers: 5.14.1
+  python: 3.11.15
+  os: Linux-4.18.0-372.9.1.el8.x86_64-x86_64-with-glibc2.28
+  cudnn: 90100
+  slurm_job: '33841'
+  host: node7
+  memory_clock_kHz: 10501000
+  memory_bus_bits: 384
+  peak_GB_s: 1008.096
+self_checks:
+  frozen_hashes: true
+  coverage: true
+  isolation_shapes: true
+  raw_steps_selection_and_timing: true
+  clock_gates: true
+  confirmation_gate: true
+  hot_jit_coverage: true
+  phase_isolation: true
+  six_shared_prefills: true
+  within_wall_limit: true
+preregistration:
+  decision: Pivot
+  go_criteria:
+    accuracy: true
+    k16_turnaround: false
+    k4_fast: false
+    clean_gate: true
+  pivot_triggers:
+    k4_mirrored_regret_gt_0_1_pct: false
+    k4_clock_gate_failed: false
+    real_excl_wins_below_four_by_budget:
+      K4: false
+      K16: false
+  real_k16_joint_wins: 6
+  max_synth_k4_warm_wall_s: 4.721453599631786
+  k16_recommended_by_k4_trigger: false
+  go_subcriteria:
+    k4:
+      synth_warm_all_six_within_4p5_s: false
+      synth_warm_six_cell_median_speedup_at_least_2x: true
+      real_faster_excl_at_least_five: true
+    k16:
+      real_joint_wins_at_least_five: true
+      real_median_speedup_excl_at_least_1p15x: true
+      real_median_speedup_incl_at_least_1p15x: false
+      synth_warm_faster_all_six: true
+  max_synth_k4_warm_wall_s_observed: 4.721453599631786
+total_wall_s: 558.4282425493002
+summary_plugin_sha256: 8c57ec2d2ae790f994bafd5619d35b7a471482d5d53df12173085f21c03a615a
+measurement_plugin_sha256: f7e5353a421fce09e2036063ad808cecfe8afa5f045f485ba9dc0ed7ec288a4b
+effective_defaults:
+  unmirrored: first chronological forward round
+  median_speedup: median of per-cell Short-E2E/Probe wall-time ratios
+  nvml_counts: window endpoints plus periodic samples; periodic counts also reported
+  hot_jit: zero new Triton cubins in a per-job cache; use same-process rechecks where
+    available
+  device: one locally scheduled RTX 4090; actual UUID recorded
+main_wall_s: 530.3876316603273
+supplemental_warm_jit_recheck:
+  K: 4
+  cells:
+  - qwen/16384/4
+  - mistral/16384/4
+  cache: reuse main job cache in a new weight-free worker
+slurm_accounting:
+  jobs:
+    '33841':
+      start: '2026-12-10T13:31:34'
+      end: '2026-12-10T13:40:25'
+      elapsed_s: 531
+      exit_code: 0:0
+    '33842':
+      start: '2026-12-10T13:43:11'
+      end: '2026-12-10T13:43:40'
+      elapsed_s: 29
+      exit_code: 0:0
+  allocated_wall_s: 560
+  first_start_to_last_end_s: 726.0
+preregistered_thresholds:
+  min_hits: 5
+  max_cell_regret_pct: 0.1
+  k16_min_joint_wins: 5
+  k16_min_median_speedup_per_scope: 1.15
+  k16_synth_min_wins: 6
+  k4_hot_synth_max_seconds: 4.5
+  k4_min_median_speedup_incl: 2.0
+  k4_min_real_wins_excl: 5
+  pivot_real_excl_wins_below: 4

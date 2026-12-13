@@ -1,0 +1,158 @@
+experiment: EXP-18_cross_gpu_e2e_pps_factorial_and_a800_closure
+part: a
+hardware: {uuid: GPU-a8874449-9b48-cff8-b5fb-0c32c5a81afb, name: NVIDIA GeForce RTX
+    4090, sm: 89, memory_bytes: 25386352640, cap_bytes: 25232932864, L2_bytes: 75497472,
+  theoretical_GB_s: 1008.096, memory_clock_kHz: 10501000, memory_bus_bits: 384, peak_GB_s: 1008.096,
+  driver: '550.78', cuda: '12.1', torch: 2.5.1+cu121, transformers: 5.14.1, triton: 3.1.0,
+  python: 3.11.15, os: Linux-4.18.0-372.9.1.el8.x86_64-x86_64-with-glibc2.28, cudnn: 90100}
+sha256: {exp15_bundle.json: 99ec015cd1e76ed40fedeb0856fadf430811340290b62502f27f6e3f04785d53,
+  manifest.json: 1bb7b5dbd44617cbb39d54bfce348442991c88448a3bb11959da8778fc7cb59e,
+  exp_17_measure.py: 135a913fbfd581838e0b434a587ef76330a97067b34a7ea9c4bc3acf713a11aa,
+  exp_16_engine.py: 4db71f170804131aa985b2eaf4e1cf7e37c338322c0ba65921093a3c8525074e,
+  exp_16_kernels.py: 275149c5d0d59c98dcbd9258845ccedd0b69d54e812d2a9e78485a7d6ef5bb00,
+  exp_16_m0.py: a9b3a86980fd4c5d7bd63abb75283c688b10f5f03c166698ff747eb5a648abed,
+  exp_16_measure.py: 0d7b7a5f11c92dc7a14f8c8d31148fd9a8a06ace4b04ff4592bdd9a86f5652ff,
+  exp_16_precompile.py: e21e2f0a97d4614566aa37593fe5a7ddd780b64320cb94d66b763ffe11ea5bf3,
+  exp_16_run.py: 398277fe928828a53558bb7d46bdb43c3cb465dea526a936e92354f8632ad011,
+  exp_18_factor.py: c1376a2ef11fb5a9f96c5aceca886132f038acd0ea8b0debb222ff0b79b1400b,
+  exp_18_fetch.py: 577a438db9a87c22b012f68da6b83f00c3e3259453e30c51993299e83faf385c,
+  exp_18_m0.py: 3f7a7a166007ccba809c450e7e8d1ba374ebddca07197c2ebb8d439b5ced3013,
+  exp_18_matrix.py: 6dbbd16bbcf1e32f4ee6287d26a826210c3923455f24409a1228ccd035035838,
+  exp_18_models.py: 1352fecabb35dc39cb0b035f1ce3fe1934a9e0ceba68ccfbb31c2762166ba31c,
+  exp_18_run.py: 321a4e9d5d3d451ff02d3cd5128c410e0ab56ceffb908ce1902799704c5e0d33}
+start_utc: '2026-12-05T10:40:18.864137+00:00'
+models:
+  qwen:
+    name: Qwen2.5-7B-Instruct
+    shape: [28, 2, 4]
+    head_dim: 128
+    GQA: 7
+    revision: a09a35458c702b33eeacc393d103063234e8bc28
+    repo_id: Qwen/Qwen2.5-7B-Instruct
+  llama:
+    name: Llama-3.1-8B-Instruct
+    shape: [32, 2, 8]
+    head_dim: 128
+    GQA: 4
+    revision: 0e9e39f249a16976918f6564b8830bc894c89659
+    repo_id: meta-llama/Llama-3.1-8B-Instruct
+  mistral:
+    name: mistralai/Mistral-7B-Instruct-v0.3
+    shape: [32, 2, 8]
+    head_dim: 128
+    GQA: 4
+    revision: c170c708c41dac9275d15a8fff4eca08d52bab71
+    repo_id: mistralai/Mistral-7B-Instruct-v0.3
+  qwen3:
+    name: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    shape: [36, 2, 8]
+    GQA: 4
+    head_dim: 128
+    enable_thinking: false
+    repo_id: Qwen/Qwen3-8B
+  qwen25_14b:
+    name: Qwen/Qwen2.5-14B-Instruct
+    revision: cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8
+    shape: [48, 2, 8]
+    GQA: 5
+    head_dim: 128
+    repo_id: Qwen/Qwen2.5-14B-Instruct
+weight_shards:
+  qwen:
+    model-00001-of-00004.safetensors: {size: 3945441440, sha256: a1333e6293854747c481288ea83b348226af178dd565c49b6f9495ba1966aba7}
+    model-00002-of-00004.safetensors: {size: 3864726352, sha256: f5d25a2772cb825164a2a2c0fb6d51a87e282abf21e4dd75bc5cfb3cd0ea6185}
+    model-00003-of-00004.safetensors: {size: 3864726424, sha256: 8efdec4c1bc12317ae1a38dc42b595ce777738a64deea3fcb8a0a91381bcdfd5}
+    model-00004-of-00004.safetensors: {size: 3556377672, sha256: 1a72d403cdf0c1ec3cb7f289f17b394a01e64394c2e9b3c0f94dbce3faf879bd}
+  llama:
+    model-00001-of-00004.safetensors: {size: 4976698672, sha256: 2b1879f356aed350030bb40eb45ad362c89d9891096f79a3ab323d3ba5607668}
+    model-00002-of-00004.safetensors: {size: 4999802720, sha256: 09d433f650646834a83c580877bd60c6d1f88f7755305c12576b5c7058f9af15}
+    model-00003-of-00004.safetensors: {size: 4915916176, sha256: fc1cdddd6bfa91128d6e94ee73d0ce62bfcdb7af29e978ddcab30c66ae9ea7fa}
+    model-00004-of-00004.safetensors: {size: 1168138808, sha256: 92ecfe1a2414458b4821ac8c13cf8cb70aed66b5eea8dc5ad9eeb4ff309d6d7b}
+  mistral:
+    model-00001-of-00003.safetensors: {size: 4949453792, sha256: ce6fb6f6f4d0183f4813cbf4ece24109da629a08d4210da46f77e1d8b0bd5c19}
+    model-00002-of-00003.safetensors: {size: 4999819336, sha256: 8c0e72f148366b6a3709e002a98706a33d31aec8515090c856c95b2044f92ae0}
+    model-00003-of-00003.safetensors: {size: 4546807800, sha256: 905dd405363e43d95779c1c1155a2dbfd36155914ae95dbd934e12e490cfb4ca}
+  qwen3:
+    model-00001-of-00005.safetensors: {size: 3996250744, sha256: 31d6a825ae35f11fb85b195b4c42c146c051e446433125a215336abdf95cbf5f}
+    model-00002-of-00005.safetensors: {size: 3993160032, sha256: 5991236cea6fe21f3d43cab0f0e84448734fbbe0789816202989f2ddc9d18282}
+    model-00003-of-00005.safetensors: {size: 3959604768, sha256: c5185c4794be2d8a9784d5753c9922db38df478ce11f9ed0b415b7304d896836}
+    model-00004-of-00005.safetensors: {size: 3187841392, sha256: b5ee7de71fbf17db3d5704e0c8f2bc7d005ca9e1d7ca2aeb19827b0cfcaa917a}
+    model-00005-of-00005.safetensors: {size: 1244659840, sha256: 20c2d6366ab85c90786ccdd829cd2b9e7d30ef3b2ebbb998280e7e4014b542ff}
+  qwen25_14b:
+    model-00001-of-00008.safetensors: {size: 3885154816, sha256: b477be7572f0ab3ae3cbba38d508cc33e70600b2045669c4ad848051c3432094}
+    model-00002-of-00008.safetensors: {size: 3995327992, sha256: eb356aacae443e30f52712b1e98fadf206976365e2f5ee886321b0bb38c7cea8}
+    model-00003-of-00008.safetensors: {size: 3995328080, sha256: cee9dbdf738ce61adb21c70ad5c5585747caaab6457c9ffc3bfa20d73127c2c6}
+    model-00004-of-00008.safetensors: {size: 3995338432, sha256: b1201a6edcac8ef96a37040524fe37a5a84e446513ed40491e764a37302385fa}
+    model-00005-of-00008.safetensors: {size: 3979624824, sha256: fbbda3cdee31895d0c57d617449af5579d219df34f3d63f7a23acbfe7fb0a647}
+    model-00006-of-00008.safetensors: {size: 3995328080, sha256: f7ac652aa101717c97cfeccf5109985cca5b04529b57d3f4d2ec7a802266296b}
+    model-00007-of-00008.safetensors: {size: 3995328080, sha256: e9115e615b575acb6e8b3a06524b32cbf7f680f07517125e4334f62c3f4acb0d}
+    model-00008-of-00008.safetensors: {size: 1698703696, sha256: a77f603d8368749c19d3ac9cf2a300e476edcc794ea41af8e473ee12935eadb8}
+seed: 42
+dtype: torch.bfloat16
+allow_bf16_reduced_precision_reduction: true
+enable_thinking: false
+L_page: 128
+W: 1
+g: 128
+format: BF16_32b SoA
+K: channel
+V: token
+budget: '3.000'
+split: EXP-11 Dev_Val PG-19
+lut_source: EXP-12 B3 NLGN_Unverified, four books x R=8, W=1. Frozen main-model layouts
+  from EXP-14, 14B from EXP-12 LUTs.
+test_split_touched: false
+book0_rerun: false
+decode_steps: 256
+quantized_seals: 2
+PPS: [1, 2, 4, 8]
+candidates:
+  Unconstrained: [Cartesian_Hoisted, Factored_Hoisted, Split, FusedLUT]
+  Shared_PA: [Cartesian_Hoisted, Factored_Hoisted, 2bucket, FusedLUT]
+  BF16_Dense: [Dense]
+protocol:
+  passed: true
+  triple: [USD, SDU, DUS, SUD, UDS, DSU]
+  dual: [US, SU, SU, US]
+  warmup_order: round + reverse(round)
+  seconds_per_visit: 0.35
+factorial_schedule: T1 F1 T2 F2 T4 F4 T8 F8 and reverse
+confirmation: [AB, BA, BA, AB]
+scan: Random(42), median of five, cooldown 78/73, 74/69, 69/64 C, 0.35 s warmup
+probe: First-step Q/KV, 32 stack replays per visit, seven BF16 projections or 128
+  MiB read
+clock_gate_pct: 2
+late_drop_gate_pct: 2
+max_groups: 3
+nvml_period_s: 0.01
+m0_segments: {llama/4096/4: 1, llama/16384/4: 2, qwen/16384/4: 1, qwen/16384/16: 3}
+whole_stack_control: qwen/16384/16
+dense_options: [2, 4]
+attention_warm_seconds: 0.35
+resources: {disk_free_bytes: 82724563451904, host_available_bytes: 246071115776, ram_bytes: 246071115776,
+  cgroup_limit_bytes: 9223372036854771712, cgroup_used_bytes: 89671954432}
+hard_limit_s: 2700
+optional_limit_s: 9000
+reserve_14b_s: 1800
+checks: {frozen_hashes: true, correctness: true, factorial_and_interference: false,
+  matrix_and_clocks: true}
+checks_scope: combined_part_a_and_part_b
+decision: Pivot
+decision_reason: RTX 4090 qwen/16384/16 factorial screen exceeded the 2% clock gate after three groups.
+screen_clock_gap_pct: 6.002367849404933
+elapsed_s: 1688.136796492152
+peak_bytes: 19850919936
+m0_baseline_sha256: 135d0a2a1ff1ddfdbdfe0eae7ef19f1a01650bf6fbb275bfedb92f66ed37b211
+lifecycle:
+  llama: {path: /cluster/home/zengy/hf-cache/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659,
+    disk_free_bytes: 82724498440192, host_available_bytes: 246057410560, ram_bytes: 246057410560,
+    cgroup_limit_bytes: 9223372036854771712, cgroup_used_bytes: 103196184576}
+  qwen: {path: /cluster/home/zengy/workspace/EXP-01_gate0/model, disk_free_bytes: 82724502110208,
+    host_available_bytes: 244706492416, ram_bytes: 244706492416, cgroup_limit_bytes: 9223372036854771712,
+    cgroup_used_bytes: 104572129280}
+pre_freeze_fix: {utc: '2026-12-05T10:48:53.229548+00:00', event: pre_freeze_graph_pool_fix,
+  file: exp_18_factor.py, before: 56766f316b202db2249e56994ed9e07057fff46867200a9cecaa3fbfeb04ca7f,
+  after: c1376a2ef11fb5a9f96c5aceca886132f038acd0ea8b0debb222ff0b79b1400b, scope: Unmeasured
+    interference graphs use private pools; resume completed screen and confirmations}
+frozen: true

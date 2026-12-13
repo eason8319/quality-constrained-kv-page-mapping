@@ -1,0 +1,133 @@
+experiment: EXP-19_gemm_probe_heldout_validation_4090
+start_epoch: 1796718977.8567977
+start_utc: '2026-12-08T08:36:17.877316+00:00'
+sha256: {exp15_bundle.json: 99ec015cd1e76ed40fedeb0856fadf430811340290b62502f27f6e3f04785d53,
+  exp_19_gemm_probe_heldout_validation_4090.py: fa682390eb2e53db4368b3121b49d13e29bc63a2abd43b9436a72cdcf2c1400e,
+  exp_19_measure.py: 19a6e86b029a9c3c4d0333fcf871776ad3e45dedf6ed93a240c297f8f3abbb20,
+  exp_19_results.py: 5d0c32939c27d4c39b811af7947b5153b0e45261582cc9a09caceb283cade349,
+  exp_18_factor.py: c1376a2ef11fb5a9f96c5aceca886132f038acd0ea8b0debb222ff0b79b1400b,
+  exp_18_fetch.py: 577a438db9a87c22b012f68da6b83f00c3e3259453e30c51993299e83faf385c,
+  exp_18_m0.py: 3f7a7a166007ccba809c450e7e8d1ba374ebddca07197c2ebb8d439b5ced3013,
+  exp_18_matrix.py: 6dbbd16bbcf1e32f4ee6287d26a826210c3923455f24409a1228ccd035035838,
+  exp_18_models.py: 1352fecabb35dc39cb0b035f1ce3fe1934a9e0ceba68ccfbb31c2762166ba31c,
+  exp_18_run.py: 321a4e9d5d3d451ff02d3cd5128c410e0ab56ceffb908ce1902799704c5e0d33,
+  exp_16_engine.py: 4db71f170804131aa985b2eaf4e1cf7e37c338322c0ba65921093a3c8525074e,
+  exp_16_kernels.py: 275149c5d0d59c98dcbd9258845ccedd0b69d54e812d2a9e78485a7d6ef5bb00,
+  exp_16_m0.py: a9b3a86980fd4c5d7bd63abb75283c688b10f5f03c166698ff747eb5a648abed,
+  exp_16_measure.py: 0d7b7a5f11c92dc7a14f8c8d31148fd9a8a06ace4b04ff4592bdd9a86f5652ff,
+  exp_16_precompile.py: e21e2f0a97d4614566aa37593fe5a7ddd780b64320cb94d66b763ffe11ea5bf3,
+  exp_16_run.py: 398277fe928828a53558bb7d46bdb43c3cb465dea526a936e92354f8632ad011,
+  exp_17_measure.py: 135a913fbfd581838e0b434a587ef76330a97067b34a7ea9c4bc3acf713a11aa}
+frozen_expected: {exp_16_kernels.py: 275149c5d0d59c98dcbd9258845ccedd0b69d54e812d2a9e78485a7d6ef5bb00,
+  exp15_bundle.json: 99ec015cd1e76ed40fedeb0856fadf430811340290b62502f27f6e3f04785d53,
+  exp_18_factor.py: c1376a2ef11fb5a9f96c5aceca886132f038acd0ea8b0debb222ff0b79b1400b}
+seed: 42
+dtype: torch.bfloat16
+L_page: 128
+W: 1
+g: 128
+format: BF16_32b SoA
+K: channel
+V: token
+budget: '3.000'
+method: Unconstrained
+paired: false
+layout: NLGN_Unverified
+enable_thinking: false
+book0_rerun: false
+test_split_touched: false
+allow_bf16_reduced_precision_reduction: true
+steps: 256
+seals: 2
+hard_timeout_s: 4500
+max_vram_GiB: 23.5
+nvml_interval_ms: 10
+telemetry_columns: [unix_ns, sm_MHz, temperature_C, power_W, clocks_throttle_reasons]
+cell_order: [qwen/4096/4, mistral/4096/4, qwen3/4096/16, llama/4096/16, qwen/16384/4,
+  mistral/16384/4]
+families: [Cartesian_Hoisted, Factored_Hoisted, Split]
+PPS: [1, 2, 4, 8]
+isolated:
+  scan_order_seed: 42
+  repeats: 5
+  statistic: median
+  cooldown_C:
+  - [78, 73]
+  - [69, 64]
+  warm_s: 0.35
+  max_late_drop_pct: 2
+probe:
+  interferer: exp_18_factor._interferer(gemm)
+  projections_per_layer: 7
+  replays_per_candidate_per_round: 32
+  schedule: [forward, reverse]
+  warm_s: 0.35
+  max_clock_gap_pct: 2
+  cooldown_C:
+  - [74, 69]
+  - [69, 64]
+  max_groups: 3
+screen:
+  schedule: [forward, reverse]
+  warm_s: 0.35
+  cooldown_B4_C: [74, 69]
+  cooldown_B16_and_retry_C: [69, 64]
+  max_clock_gap_pct: 0.5
+  max_groups: 3
+  candidates: Cartesian/1,2,4,8 + isolated top 2 + probe top 2, deduplicated
+confirmation:
+  schedule: [AB, BA, BA, AB]
+  warm_s: 0.35
+  max_clock_gap_pct: 0.5
+  cooldown_C:
+  - [74, 69]
+  - [69, 64]
+  max_groups: 3
+wall_scope: Separate prefill. Tuning wall excludes model load and prefill. Exhaustive
+  12 estimated from E2E union.
+decision: Go
+hardware: {uuid: GPU-a8874449-9b48-cff8-b5fb-0c32c5a81afb, name: NVIDIA GeForce RTX
+    4090, sm: 89, memory_bytes: 25386352640, cap_bytes: 25232932864, L2_bytes: 75497472,
+  theoretical_GB_s: 1008.096, memory_clock_kHz: 10501000, memory_bus_bits: 384, peak_GB_s: 1008.096,
+  driver: '550.78', cuda: '12.1', torch: 2.5.1+cu121, transformers: 5.14.1, triton: 3.1.0,
+  python: 3.11.15, os: Linux-4.18.0-372.9.1.el8.x86_64-x86_64-with-glibc2.28, cudnn: 90100}
+split: EXP-11 Dev_Val PG-19
+lut_source: EXP-12 B3 NLGN_Unverified, four books x R=8, W=1. Frozen main-model layouts
+  from EXP-14, 14B from EXP-12 LUTs.
+models:
+  qwen:
+    name: Qwen2.5-7B-Instruct
+    shape: [28, 2, 4]
+    head_dim: 128
+    GQA: 7
+    revision: a09a35458c702b33eeacc393d103063234e8bc28
+    repo_id: Qwen/Qwen2.5-7B-Instruct
+    path: /cluster/home/zengy/workspace/EXP-01_gate0/model
+  mistral:
+    name: mistralai/Mistral-7B-Instruct-v0.3
+    shape: [32, 2, 8]
+    head_dim: 128
+    GQA: 4
+    revision: c170c708c41dac9275d15a8fff4eca08d52bab71
+    repo_id: mistralai/Mistral-7B-Instruct-v0.3
+    path: /cluster/home/zengy/hf-cache/hub/models--mistralai--Mistral-7B-Instruct-v0.3/snapshots/c170c708c41dac9275d15a8fff4eca08d52bab71
+  qwen3:
+    name: Qwen/Qwen3-8B
+    revision: b968826d9c46dd6066d109eabc6255188de91218
+    shape: [36, 2, 8]
+    GQA: 4
+    head_dim: 128
+    enable_thinking: false
+    repo_id: Qwen/Qwen3-8B
+    path: /cluster/home/zengy/hf-cache/hub/models--Qwen--Qwen3-8B/snapshots/b968826d9c46dd6066d109eabc6255188de91218
+  llama:
+    name: Llama-3.1-8B-Instruct
+    shape: [32, 2, 8]
+    head_dim: 128
+    GQA: 4
+    revision: 0e9e39f249a16976918f6564b8830bc894c89659
+    repo_id: meta-llama/Llama-3.1-8B-Instruct
+    path: /cluster/home/zengy/hf-cache/hub/models--meta-llama--Llama-3.1-8B-Instruct/snapshots/0e9e39f249a16976918f6564b8830bc894c89659
+elapsed_s: 939.3349022865295
+peak_bytes: 20259864576
+checks: {frozen_hashes: true, correctness: true, clocks_and_scans: true, heldout_coverage: true}

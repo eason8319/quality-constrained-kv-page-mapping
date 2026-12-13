@@ -1,0 +1,889 @@
+{
+  "model": "Qwen/Qwen2.5-7B-Instruct",
+  "local_model_path": "/cluster/home/zengy/workspace/EXP-01_gate0/model",
+  "dtype": "bfloat16",
+  "weights_frozen": true,
+  "attention": "sdpa",
+  "seed": 42,
+  "page_tokens": 128,
+  "prefix_tokens": 3840,
+  "protected": [
+    "page 0",
+    "page 29",
+    "entire suffix"
+  ],
+  "pool_pages": [
+    1,
+    28
+  ],
+  "grid": {
+    "order": [
+      "layer",
+      "K/V",
+      "kv_head",
+      "page_minus_one"
+    ],
+    "shape": [
+      28,
+      2,
+      4,
+      28
+    ],
+    "units": 6272
+  },
+  "quantizer": {
+    "K": "per channel, grouped along tokens",
+    "V": "per token, grouped along head_dim",
+    "minimum_scale": 1e-08,
+    "zero_point": "minimum",
+    "rounding": "ties to even",
+    "arithmetic": "FP32 fake quant, BF16 reconstruction",
+    "metadata_bytes_per_group": 4
+  },
+  "formats": {
+    "C0": {
+      "bits": 2,
+      "group": 128,
+      "unit_bytes": 4608
+    },
+    "C_b": {
+      "bits": 4,
+      "group": 128,
+      "unit_bytes": 8704
+    },
+    "C_g": {
+      "bits": 2,
+      "group": 32,
+      "unit_bytes": 6144
+    }
+  },
+  "realized_bpe_denominator": "controllable pool only; protected tokens excluded",
+  "task_A": {
+    "suffix_tokens": 256,
+    "selection_targets": [
+      0,
+      128
+    ],
+    "held_out_targets": [
+      128,
+      256
+    ],
+    "first_target": "reuse EXP-01 clean prefill final logit, included in first 128 targets",
+    "loss": "mean full-vocabulary forward KL on first 128 targets only"
+  },
+  "task_B": {
+    "header": "<|im_start|>user\n",
+    "query": "\nRetrieve the 7-digit secret codes for {k1}, {k2}, {k3}, and {k4} in that exact order. Output ONLY the four 7-digit numbers separated by single spaces on one line.<|im_end|>\n<|im_start|>assistant\n",
+    "needle": "\nThe secret code for {key} is {value}.\n",
+    "keys": [
+      "AMBER",
+      "BIRCH",
+      "CEDAR",
+      "DELTA",
+      "EMBER",
+      "FROST",
+      "GLASS",
+      "HAZEL",
+      "IVORY",
+      "JADE",
+      "KOALA",
+      "LEMON",
+      "MAPLE",
+      "NORTH",
+      "OLIVE",
+      "PEARL",
+      "QUARTZ",
+      "RAVEN",
+      "SOLAR",
+      "TIGER",
+      "UMBER",
+      "VIOLET",
+      "WILLOW",
+      "XENON",
+      "YARROW",
+      "ZEBRA",
+      "ACORN",
+      "BROOK"
+    ],
+    "query_keys": 4,
+    "answer": "four ordered 7-digit numbers, single spaces, no leading space",
+    "rng": "one Python random.Random(42) stream; Dev/Cal then Dev/Val in EXP-01 order; sample key permutation, values, then targets",
+    "background": "reuse EXP-01 start_token; header plus background truncated to exactly 3840 tokens",
+    "placement": "centered equal-length replacement within pages 1..28",
+    "loss": "mean full-vocabulary forward KL over answer tokens only, excluding query and EOS",
+    "decoding": "greedy; at most 48 new tokens; stop on model EOS or first newline",
+    "grading": "first non-empty line; all digit runs must exactly equal ordered four values",
+    "uniform_baseline": 0.14285714285714285
+  },
+  "summary": "unweighted mean, population std (ddof=0), median of per-sample metrics",
+  "score": "sum(abs(gradient) * (abs(C0-FP) - abs(target-FP))) / delta_bytes, FP32",
+  "score_scope": "remaining C0 units only; no clamp on error reduction",
+  "ranking": "stable descending, ties in layer/KV/head/page storage order",
+  "test_split_touched": false,
+  "experiment": "EXP-03_head_diag_and_topdown_bg",
+  "baseline": "EXP-02_clean_gate0",
+  "environment": {
+    "bottom-A-1A_b": {
+      "torch": "2.5.1+cu121",
+      "transformers": "5.14.1",
+      "cuda": "12.1",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "eos": [
+        151643,
+        151645
+      ]
+    },
+    "bottom-B-1A_b": {
+      "torch": "2.5.1+cu121",
+      "transformers": "5.14.1",
+      "cuda": "12.1",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "eos": [
+        151643,
+        151645
+      ]
+    },
+    "transfer-1A_b": {
+      "torch": "2.5.1+cu121",
+      "transformers": "5.14.1",
+      "cuda": "12.1",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "eos": [
+        151643,
+        151645
+      ]
+    },
+    "bottom-A-1B_g": {
+      "torch": "2.5.1+cu121",
+      "transformers": "5.14.1",
+      "cuda": "12.1",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "eos": [
+        151643,
+        151645
+      ]
+    },
+    "bottom-B-1B_g": {
+      "torch": "2.5.1+cu121",
+      "transformers": "5.14.1",
+      "cuda": "12.1",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "eos": [
+        151643,
+        151645
+      ]
+    },
+    "transfer-1B_g": {
+      "torch": "2.5.1+cu121",
+      "transformers": "5.14.1",
+      "cuda": "12.1",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "eos": [
+        151643,
+        151645
+      ]
+    },
+    "topdown-A": {
+      "torch": "2.5.1+cu121",
+      "transformers": "5.14.1",
+      "cuda": "12.1",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "eos": [
+        151643,
+        151645
+      ]
+    },
+    "topdown-B": {
+      "torch": "2.5.1+cu121",
+      "transformers": "5.14.1",
+      "cuda": "12.1",
+      "gpu": "NVIDIA GeForce RTX 4090",
+      "eos": [
+        151643,
+        151645
+      ]
+    }
+  },
+  "rounds_bottom_up": 5,
+  "samples": {
+    "B": {
+      "Dev/Cal": [
+        {
+          "id": "train/48583.txt",
+          "start_token": 14461,
+          "needle_pages": [
+            11,
+            24,
+            6,
+            2
+          ]
+        },
+        {
+          "id": "train/57921.txt",
+          "start_token": 21273,
+          "needle_pages": [
+            16,
+            3,
+            21,
+            2
+          ]
+        },
+        {
+          "id": "train/27162.txt",
+          "start_token": 46454,
+          "needle_pages": [
+            25,
+            26,
+            5,
+            14
+          ]
+        },
+        {
+          "id": "train/43880.txt",
+          "start_token": 2520,
+          "needle_pages": [
+            12,
+            15,
+            6,
+            11
+          ]
+        },
+        {
+          "id": "train/50785.txt",
+          "start_token": 58578,
+          "needle_pages": [
+            8,
+            18,
+            23,
+            26
+          ]
+        },
+        {
+          "id": "train/15384.txt",
+          "start_token": 55586,
+          "needle_pages": [
+            3,
+            14,
+            19,
+            10
+          ]
+        },
+        {
+          "id": "train/35615.txt",
+          "start_token": 75155,
+          "needle_pages": [
+            17,
+            2,
+            5,
+            15
+          ]
+        },
+        {
+          "id": "train/48197.txt",
+          "start_token": 83090,
+          "needle_pages": [
+            28,
+            6,
+            13,
+            4
+          ]
+        },
+        {
+          "id": "train/57858.txt",
+          "start_token": 40949,
+          "needle_pages": [
+            18,
+            4,
+            27,
+            6
+          ]
+        },
+        {
+          "id": "train/37889.txt",
+          "start_token": 50252,
+          "needle_pages": [
+            26,
+            19,
+            13,
+            7
+          ]
+        },
+        {
+          "id": "train/44165.txt",
+          "start_token": 42981,
+          "needle_pages": [
+            13,
+            28,
+            23,
+            27
+          ]
+        },
+        {
+          "id": "train/49618.txt",
+          "start_token": 36862,
+          "needle_pages": [
+            16,
+            4,
+            25,
+            18
+          ]
+        },
+        {
+          "id": "train/27221.txt",
+          "start_token": 9130,
+          "needle_pages": [
+            16,
+            22,
+            15,
+            4
+          ]
+        },
+        {
+          "id": "train/39064.txt",
+          "start_token": 82455,
+          "needle_pages": [
+            14,
+            10,
+            3,
+            9
+          ]
+        },
+        {
+          "id": "train/7234.txt",
+          "start_token": 56797,
+          "needle_pages": [
+            13,
+            28,
+            9,
+            27
+          ]
+        },
+        {
+          "id": "train/33466.txt",
+          "start_token": 12592,
+          "needle_pages": [
+            18,
+            10,
+            3,
+            26
+          ]
+        }
+      ],
+      "Dev/Val": [
+        {
+          "id": "train/36055.txt",
+          "start_token": 148816,
+          "needle_pages": [
+            17,
+            25,
+            14,
+            23
+          ]
+        },
+        {
+          "id": "train/45677.txt",
+          "start_token": 7249,
+          "needle_pages": [
+            16,
+            17,
+            27,
+            2
+          ]
+        },
+        {
+          "id": "train/30072.txt",
+          "start_token": 62469,
+          "needle_pages": [
+            13,
+            4,
+            23,
+            6
+          ]
+        },
+        {
+          "id": "train/45907.txt",
+          "start_token": 18660,
+          "needle_pages": [
+            6,
+            19,
+            3,
+            22
+          ]
+        },
+        {
+          "id": "train/46918.txt",
+          "start_token": 2477,
+          "needle_pages": [
+            18,
+            15,
+            20,
+            12
+          ]
+        },
+        {
+          "id": "train/35942.txt",
+          "start_token": 104822,
+          "needle_pages": [
+            15,
+            8,
+            28,
+            1
+          ]
+        },
+        {
+          "id": "train/47883.txt",
+          "start_token": 13708,
+          "needle_pages": [
+            5,
+            26,
+            6,
+            11
+          ]
+        },
+        {
+          "id": "train/56302.txt",
+          "start_token": 104860,
+          "needle_pages": [
+            24,
+            2,
+            18,
+            6
+          ]
+        },
+        {
+          "id": "train/40473.txt",
+          "start_token": 56857,
+          "needle_pages": [
+            6,
+            28,
+            10,
+            11
+          ]
+        },
+        {
+          "id": "train/37782.txt",
+          "start_token": 36839,
+          "needle_pages": [
+            21,
+            16,
+            27,
+            2
+          ]
+        },
+        {
+          "id": "train/36336.txt",
+          "start_token": 218685,
+          "needle_pages": [
+            3,
+            18,
+            17,
+            23
+          ]
+        },
+        {
+          "id": "train/49557.txt",
+          "start_token": 17960,
+          "needle_pages": [
+            18,
+            14,
+            28,
+            22
+          ]
+        },
+        {
+          "id": "train/53074.txt",
+          "start_token": 48233,
+          "needle_pages": [
+            28,
+            27,
+            13,
+            9
+          ]
+        },
+        {
+          "id": "train/34873.txt",
+          "start_token": 18757,
+          "needle_pages": [
+            26,
+            15,
+            24,
+            17
+          ]
+        },
+        {
+          "id": "train/42027.txt",
+          "start_token": 63704,
+          "needle_pages": [
+            22,
+            28,
+            1,
+            4
+          ]
+        },
+        {
+          "id": "train/33619.txt",
+          "start_token": 9925,
+          "needle_pages": [
+            13,
+            16,
+            27,
+            7
+          ]
+        }
+      ]
+    },
+    "A": {
+      "Dev/Cal": [
+        {
+          "id": "train/74.txt",
+          "start_token": 77013
+        },
+        {
+          "id": "train/9973.txt",
+          "start_token": 7037
+        },
+        {
+          "id": "train/36110.txt",
+          "start_token": 3143
+        },
+        {
+          "id": "train/25974.txt",
+          "start_token": 23885
+        },
+        {
+          "id": "train/31639.txt",
+          "start_token": 32405
+        },
+        {
+          "id": "train/46063.txt",
+          "start_token": 67033
+        },
+        {
+          "id": "train/10849.txt",
+          "start_token": 13440
+        },
+        {
+          "id": "train/32262.txt",
+          "start_token": 115446
+        },
+        {
+          "id": "train/44348.txt",
+          "start_token": 25614
+        },
+        {
+          "id": "train/56833.txt",
+          "start_token": 73671
+        },
+        {
+          "id": "train/36703.txt",
+          "start_token": 27246
+        },
+        {
+          "id": "train/44904.txt",
+          "start_token": 4610
+        },
+        {
+          "id": "train/42393.txt",
+          "start_token": 144645
+        },
+        {
+          "id": "train/52898.txt",
+          "start_token": 10802
+        },
+        {
+          "id": "train/58455.txt",
+          "start_token": 123356
+        },
+        {
+          "id": "train/42913.txt",
+          "start_token": 13095
+        }
+      ],
+      "Dev/Val": [
+        {
+          "id": "train/49479.txt",
+          "start_token": 6421
+        },
+        {
+          "id": "train/45585.txt",
+          "start_token": 164175
+        },
+        {
+          "id": "train/41109.txt",
+          "start_token": 20106
+        },
+        {
+          "id": "train/27967.txt",
+          "start_token": 12076
+        },
+        {
+          "id": "train/52813.txt",
+          "start_token": 91116
+        },
+        {
+          "id": "train/608.txt",
+          "start_token": 19068
+        },
+        {
+          "id": "train/55380.txt",
+          "start_token": 59833
+        },
+        {
+          "id": "train/48084.txt",
+          "start_token": 85792
+        },
+        {
+          "id": "train/45997.txt",
+          "start_token": 279661
+        },
+        {
+          "id": "train/996.txt",
+          "start_token": 3140
+        },
+        {
+          "id": "train/4225.txt",
+          "start_token": 35240
+        },
+        {
+          "id": "train/9793.txt",
+          "start_token": 34058
+        },
+        {
+          "id": "train/56505.txt",
+          "start_token": 40513
+        },
+        {
+          "id": "train/40798.txt",
+          "start_token": 331494
+        },
+        {
+          "id": "train/42307.txt",
+          "start_token": 14845
+        },
+        {
+          "id": "train/41310.txt",
+          "start_token": 107687
+        }
+      ]
+    }
+  },
+  "splits": {
+    "A": {
+      "Dev/Cal": [
+        "train/74.txt",
+        "train/9973.txt",
+        "train/36110.txt",
+        "train/25974.txt",
+        "train/31639.txt",
+        "train/46063.txt",
+        "train/10849.txt",
+        "train/32262.txt",
+        "train/44348.txt",
+        "train/56833.txt",
+        "train/36703.txt",
+        "train/44904.txt",
+        "train/42393.txt",
+        "train/52898.txt",
+        "train/58455.txt",
+        "train/42913.txt"
+      ],
+      "Dev/Val": [
+        "train/49479.txt",
+        "train/45585.txt",
+        "train/41109.txt",
+        "train/27967.txt",
+        "train/52813.txt",
+        "train/608.txt",
+        "train/55380.txt",
+        "train/48084.txt",
+        "train/45997.txt",
+        "train/996.txt",
+        "train/4225.txt",
+        "train/9793.txt",
+        "train/56505.txt",
+        "train/40798.txt",
+        "train/42307.txt",
+        "train/41310.txt"
+      ]
+    },
+    "B": {
+      "Dev/Cal": [
+        "train/48583.txt",
+        "train/57921.txt",
+        "train/27162.txt",
+        "train/43880.txt",
+        "train/50785.txt",
+        "train/15384.txt",
+        "train/35615.txt",
+        "train/48197.txt",
+        "train/57858.txt",
+        "train/37889.txt",
+        "train/44165.txt",
+        "train/49618.txt",
+        "train/27221.txt",
+        "train/39064.txt",
+        "train/7234.txt",
+        "train/33466.txt"
+      ],
+      "Dev/Val": [
+        "train/36055.txt",
+        "train/45677.txt",
+        "train/30072.txt",
+        "train/45907.txt",
+        "train/46918.txt",
+        "train/35942.txt",
+        "train/47883.txt",
+        "train/56302.txt",
+        "train/40473.txt",
+        "train/37782.txt",
+        "train/36336.txt",
+        "train/49557.txt",
+        "train/53074.txt",
+        "train/34873.txt",
+        "train/42027.txt",
+        "train/33619.txt"
+      ]
+    }
+  },
+  "test_locked_per_task": 64,
+  "axes": {
+    "1A_b": {
+      "target": "C_b",
+      "cumulative_heads": [
+        4,
+        9,
+        13,
+        18,
+        22
+      ],
+      "cumulative_band_unit_caps": [
+        125,
+        251,
+        376,
+        502,
+        627
+      ]
+    },
+    "1B_g": {
+      "target": "C_g",
+      "cumulative_heads": [
+        12,
+        24,
+        36,
+        48,
+        60
+      ],
+      "cumulative_band_unit_caps": [
+        335,
+        669,
+        1004,
+        1338,
+        1673
+      ]
+    }
+  },
+  "bottom_up": {
+    "aggregation": "sum numerator / sum delta bytes over eligible pages and samples",
+    "static_reference": "Dev/Val",
+    "dynamic_reference": "each Dev/Val sample",
+    "bands": [
+      [
+        1,
+        9
+      ],
+      [
+        10,
+        19
+      ],
+      [
+        20,
+        28
+      ]
+    ],
+    "band_calibration": "Dev/Cal",
+    "band_ranking": "stable score descending; skip if too large",
+    "transfer": "single-task Dev/Cal LUTs reconstructed R1-R5; R5 checked against EXP-02",
+    "B_group_calibration": "full EXP-02 Task B execution order; capture each returned I0_head LUT",
+    "joint": "per-task remaining-head scores, divide by L1 norm + 1e-12; equal weights; recalibrate each round"
+  },
+  "top_down": {
+    "calibration": "Dev/Cal",
+    "validation": "Dev/Val",
+    "format_order": [
+      "C0",
+      "C_g",
+      "C_b"
+    ],
+    "start": {
+      "TD_b": "C_b",
+      "TD_g": "C_g",
+      "TD_joint": "C_b"
+    },
+    "caps": {
+      "TD_b": [
+        3.0,
+        2.6518,
+        2.4509,
+        2.3706,
+        2.3304,
+        2.2902
+      ],
+      "TD_g": [
+        2.6518,
+        2.4509,
+        2.3706,
+        2.3304,
+        2.2902
+      ],
+      "TD_joint": [
+        3.0,
+        2.6518,
+        2.4509,
+        2.3706,
+        2.3304,
+        2.2902
+      ]
+    },
+    "binary_remaining_heads": {
+      "TD_b": [
+        84,
+        45,
+        22,
+        13,
+        9,
+        4
+      ],
+      "TD_g": [
+        120,
+        60,
+        36,
+        24,
+        12
+      ]
+    },
+    "target_A": [
+      0,
+      128
+    ],
+    "target_B": "answer tokens",
+    "clean_target": "greedy class per target from frozen clean prefill/cache forward",
+    "objective": "mean(logsumexp(non-winner current logits) - current frozen-winner logit), FP32",
+    "error": "sum |current margin gradient| * |format reconstruction - clean| over Dev/Cal and 28 pages",
+    "edge_bytes": {
+      "b->g": 2560,
+      "g->0": 1536,
+      "b->0": 4096
+    },
+    "edges": "ascending signed error increment / saved unit bytes; fixed gradients per checkpoint",
+    "joint_edges": "b->g iff cheaper than b->0; immediately enqueue g->0 after b->g",
+    "ties": "layer/KV/head, then C_g before C0; K=0, V=1",
+    "budget": "exact integer pool bytes versus literal four-decimal upper bound",
+    "diagnostic_norm": "one L2 norm per Dev/Cal sample over controllable K and V; FP32"
+  },
+  "defaults": [
+    "zero-based layers and KV heads, K=0/V=1; inclusive one-based band endpoints",
+    "gradient norms cover controllable pages; max sample share uses the sum of the 16 norms",
+    "top-five ranks by head count then layer index; zero-count layers omitted",
+    "JSON encoding valid as YAML 1.2"
+  ]
+}

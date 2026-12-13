@@ -1,0 +1,1497 @@
+{
+  "frozen_hashes": {
+    "exp_16_kernels.py": "275149c5d0d59c98dcbd9258845ccedd0b69d54e812d2a9e78485a7d6ef5bb00",
+    "exp15_bundle.json": "99ec015cd1e76ed40fedeb0856fadf430811340290b62502f27f6e3f04785d53",
+    "exp_18_factor.py": "c1376a2ef11fb5a9f96c5aceca886132f038acd0ea8b0debb222ff0b79b1400b",
+    "exp_19_measure.py": "19a6e86b029a9c3c4d0333fcf871776ad3e45dedf6ed93a240c297f8f3abbb20"
+  },
+  "test_split_touched": false,
+  "book0_rerun": false,
+  "source_sha256": {
+    "../EXP-19/out/metrics.json": "0efd687031335e133ebc730e4936f023d06bd64786c1836d0354565f91cf4fca",
+    "../EXP-19/out/config.yaml": "b082e85bc2096b8169952de19f36ad270d459b8e3e44ec991446650b087d252a",
+    "../EXP-18/part_b_a800/metrics.json": "b9c6eaa80ce53a4f53de015186bd66701f8d53d237a21de1a5f16376cef93f63",
+    "../EXP-18/part_b_a800/config.yaml": "95538ee6ce8a1209675594af3d6be9206ada14557bddcf0a1edb81e0b850a656",
+    "../EXP-18/out/metrics.json": "5331cc448d4ba5282a6f87e5de40a40b293d0a5a24a4ba55da4733a35d86606d",
+    "../EXP-17_4090_warmup_patch/runs/EXP-16_fair_kernel_protocol_and_dispatch_ablation_4090/metrics.json": "135d0a2a1ff1ddfdbdfe0eae7ef19f1a01650bf6fbb275bfedb92f66ed37b211",
+    "../EXP-12_triton_hoist_profiling_64k_scale_and_test_freeze/out/metrics.json": "0ac9eb1a4d85ae838b55f61749afd309aafea7ac6ec251294fd053d3cb322fa7"
+  },
+  "tables": {
+    "exp19_union_spearman": {
+      "cells": {
+        "qwen/4096/4": {
+          "union": [
+            "Cartesian_Hoisted/1",
+            "Cartesian_Hoisted/2",
+            "Cartesian_Hoisted/4",
+            "Cartesian_Hoisted/8",
+            "Factored_Hoisted/1"
+          ],
+          "k": 5,
+          "ms_per_step": {
+            "probe": [
+              14.965948551893234,
+              14.998827531933784,
+              15.063212990760803,
+              15.369728088378906,
+              14.908303990960121
+            ],
+            "isolated": [
+              0.39526399970054626,
+              0.40038400888442993,
+              0.5099520087242126,
+              0.8642560243606567,
+              0.4044800102710724
+            ],
+            "screen": [
+              17.4285575337708,
+              17.451474003493786,
+              17.5180859901011,
+              17.825701598078012,
+              17.371671997010708
+            ]
+          },
+          "probe_rho": 1.0,
+          "isolated_rho": 0.7
+        },
+        "mistral/4096/4": {
+          "union": [
+            "Cartesian_Hoisted/1",
+            "Cartesian_Hoisted/2",
+            "Cartesian_Hoisted/4",
+            "Cartesian_Hoisted/8",
+            "Factored_Hoisted/1"
+          ],
+          "k": 5,
+          "ms_per_step": {
+            "probe": [
+              16.29036647081375,
+              16.306671887636185,
+              16.271418929100037,
+              16.52436363697052,
+              16.2530879676342
+            ],
+            "isolated": [
+              0.7567359805107117,
+              0.7741439938545227,
+              0.7854080200195312,
+              1.0711040496826172,
+              0.7854080200195312
+            ],
+            "screen": [
+              18.155657913535833,
+              18.184300012886524,
+              18.11501596495509,
+              18.360969692468643,
+              18.107031490653753
+            ]
+          },
+          "probe_rho": 1.0,
+          "isolated_rho": 0.15389675281277312
+        },
+        "qwen3/4096/16": {
+          "union": [
+            "Cartesian_Hoisted/1",
+            "Cartesian_Hoisted/2",
+            "Cartesian_Hoisted/4",
+            "Cartesian_Hoisted/8"
+          ],
+          "k": 4,
+          "ms_per_step": {
+            "probe": [
+              19.683903843164444,
+              19.570127964019775,
+              19.484368085861206,
+              19.493616044521332
+            ],
+            "isolated": [
+              2.929663896560669,
+              2.9655039310455322,
+              2.9808640480041504,
+              3.0464000701904297
+            ],
+            "screen": [
+              24.05362395942211,
+              23.98831555247307,
+              23.888375986367464,
+              23.904115732759237
+            ]
+          },
+          "probe_rho": 1.0,
+          "isolated_rho": -0.8
+        },
+        "llama/4096/16": {
+          "union": [
+            "Cartesian_Hoisted/1",
+            "Cartesian_Hoisted/2",
+            "Cartesian_Hoisted/4",
+            "Cartesian_Hoisted/8"
+          ],
+          "k": 4,
+          "ms_per_step": {
+            "probe": [
+              18.511487990617752,
+              18.42421904206276,
+              18.343998551368713,
+              18.359853893518448
+            ],
+            "isolated": [
+              2.613248109817505,
+              2.6511359214782715,
+              2.6644480228424072,
+              2.7248640060424805
+            ],
+            "screen": [
+              21.61349580064416,
+              21.57023200765252,
+              21.481591660529375,
+              21.504361674189568
+            ]
+          },
+          "probe_rho": 1.0,
+          "isolated_rho": -0.8
+        },
+        "qwen/16384/4": {
+          "union": [
+            "Cartesian_Hoisted/1",
+            "Cartesian_Hoisted/2",
+            "Cartesian_Hoisted/4",
+            "Cartesian_Hoisted/8"
+          ],
+          "k": 4,
+          "ms_per_step": {
+            "probe": [
+              16.02751749753952,
+              15.962640061974525,
+              15.821344003081322,
+              15.763391956686974
+            ],
+            "isolated": [
+              1.260543942451477,
+              1.2666879892349243,
+              1.2113920450210571,
+              1.1909120082855225
+            ],
+            "screen": [
+              18.52448396384716,
+              18.44761800020933,
+              18.290869899094105,
+              18.235197316855192
+            ]
+          },
+          "probe_rho": 1.0,
+          "isolated_rho": 0.8
+        },
+        "mistral/16384/4": {
+          "union": [
+            "Cartesian_Hoisted/1",
+            "Cartesian_Hoisted/2",
+            "Cartesian_Hoisted/4",
+            "Cartesian_Hoisted/8"
+          ],
+          "k": 4,
+          "ms_per_step": {
+            "probe": [
+              18.500780135393143,
+              18.357855945825577,
+              18.091743975877762,
+              17.9789280295372
+            ],
+            "isolated": [
+              2.6112000942230225,
+              2.648063898086548,
+              2.5088000297546387,
+              2.48524808883667
+            ],
+            "screen": [
+              20.363126020878553,
+              20.20780561491847,
+              19.958045460283756,
+              19.82522999495268
+            ]
+          },
+          "probe_rho": 1.0,
+          "isolated_rho": 0.8
+        }
+      },
+      "total_candidates": 26,
+      "mean_cell_rho": {
+        "probe": 1.0,
+        "isolated": 0.14231612546879552
+      },
+      "pooled_within_cell_rank_spearman": {
+        "probe": 1.0,
+        "isolated": 0.1908190702597794
+      }
+    },
+    "exp16_stage_a_ncu": {
+      "launches": [
+        {
+          "mode": "Unconstrained_Cartesian_Hoisted",
+          "paired": false,
+          "pps": 1,
+          "kernel": "_cartesian",
+          "dram_read_bytes": 19771392.0,
+          "dram_write_bytes": 6155136.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "Unconstrained_Cartesian_Hoisted",
+          "paired": false,
+          "pps": 1,
+          "kernel": "_merge",
+          "dram_read_bytes": 7424.0,
+          "dram_write_bytes": 704384.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "Unconstrained_Cartesian_Hoisted",
+          "paired": false,
+          "pps": 4,
+          "kernel": "_cartesian",
+          "dram_read_bytes": 19808000.0,
+          "dram_write_bytes": 10671104.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "Unconstrained_Cartesian_Hoisted",
+          "paired": false,
+          "pps": 4,
+          "kernel": "_merge",
+          "dram_read_bytes": 4736.0,
+          "dram_write_bytes": 388864.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "Unconstrained_Factored_Hoisted",
+          "paired": false,
+          "pps": 1,
+          "kernel": "_factored",
+          "dram_read_bytes": 19705088.0,
+          "dram_write_bytes": 12220672.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "Unconstrained_Factored_Hoisted",
+          "paired": false,
+          "pps": 1,
+          "kernel": "_merge",
+          "dram_read_bytes": 7424.0,
+          "dram_write_bytes": 759296.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "Unconstrained_Factored_Hoisted",
+          "paired": false,
+          "pps": 4,
+          "kernel": "_factored",
+          "dram_read_bytes": 19707392.0,
+          "dram_write_bytes": 13444224.0,
+          "local_load_bytes": 5619712.0,
+          "local_store_bytes": 2490368.0
+        },
+        {
+          "mode": "Unconstrained_Factored_Hoisted",
+          "paired": false,
+          "pps": 4,
+          "kernel": "_merge",
+          "dram_read_bytes": 4736.0,
+          "dram_write_bytes": 450304.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "Shared_PA_Cartesian_Hoisted",
+          "paired": true,
+          "pps": 4,
+          "kernel": "_cartesian",
+          "dram_read_bytes": 20670720.0,
+          "dram_write_bytes": 11269632.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "Shared_PA_Cartesian_Hoisted",
+          "paired": true,
+          "pps": 4,
+          "kernel": "_merge",
+          "dram_read_bytes": 4352.0,
+          "dram_write_bytes": 399744.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "Shared_PA_Cartesian_Hoisted",
+          "paired": false,
+          "pps": 4,
+          "kernel": "_cartesian",
+          "dram_read_bytes": 20694272.0,
+          "dram_write_bytes": 11161216.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "Shared_PA_Cartesian_Hoisted",
+          "paired": false,
+          "pps": 4,
+          "kernel": "_merge",
+          "dram_read_bytes": 4096.0,
+          "dram_write_bytes": 355072.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "Shared_PA_Factored_Hoisted",
+          "paired": true,
+          "pps": 4,
+          "kernel": "_factored",
+          "dram_read_bytes": 20654592.0,
+          "dram_write_bytes": 13506816.0,
+          "local_load_bytes": 5619712.0,
+          "local_store_bytes": 2490368.0
+        },
+        {
+          "mode": "Shared_PA_Factored_Hoisted",
+          "paired": true,
+          "pps": 4,
+          "kernel": "_merge",
+          "dram_read_bytes": 640.0,
+          "dram_write_bytes": 470912.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "Shared_PA_Factored_Hoisted",
+          "paired": false,
+          "pps": 4,
+          "kernel": "_factored",
+          "dram_read_bytes": 20654720.0,
+          "dram_write_bytes": 13580032.0,
+          "local_load_bytes": 5619712.0,
+          "local_store_bytes": 2490368.0
+        },
+        {
+          "mode": "Shared_PA_Factored_Hoisted",
+          "paired": false,
+          "pps": 4,
+          "kernel": "_merge",
+          "dram_read_bytes": 1920.0,
+          "dram_write_bytes": 481664.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "Uniform_4g128",
+          "paired": null,
+          "pps": 4,
+          "kernel": "_split",
+          "dram_read_bytes": 22528512.0,
+          "dram_write_bytes": 10805632.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "Uniform_4g128",
+          "paired": null,
+          "pps": 4,
+          "kernel": "_merge",
+          "dram_read_bytes": 384.0,
+          "dram_write_bytes": 430464.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "Uniform_2g128",
+          "paired": null,
+          "pps": 4,
+          "kernel": "_split",
+          "dram_read_bytes": 14927872.0,
+          "dram_write_bytes": 10075136.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "Uniform_2g128",
+          "paired": null,
+          "pps": 4,
+          "kernel": "_merge",
+          "dram_read_bytes": 640.0,
+          "dram_write_bytes": 506368.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "BF16_Dense",
+          "paired": null,
+          "pps": 4,
+          "kernel": "_dense_split",
+          "dram_read_bytes": 67163392.0,
+          "dram_write_bytes": 23420288.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "BF16_Dense",
+          "paired": null,
+          "pps": 4,
+          "kernel": "_merge",
+          "dram_read_bytes": 256.0,
+          "dram_write_bytes": 222080.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        }
+      ],
+      "by_configuration": [
+        {
+          "mode": "Unconstrained_Cartesian_Hoisted",
+          "paired": false,
+          "pps": 1,
+          "dram_read_bytes": 19778816.0,
+          "dram_write_bytes": 6859520.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "Unconstrained_Cartesian_Hoisted",
+          "paired": false,
+          "pps": 4,
+          "dram_read_bytes": 19812736.0,
+          "dram_write_bytes": 11059968.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "Unconstrained_Factored_Hoisted",
+          "paired": false,
+          "pps": 1,
+          "dram_read_bytes": 19712512.0,
+          "dram_write_bytes": 12979968.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "Unconstrained_Factored_Hoisted",
+          "paired": false,
+          "pps": 4,
+          "dram_read_bytes": 19712128.0,
+          "dram_write_bytes": 13894528.0,
+          "local_load_bytes": 5619712.0,
+          "local_store_bytes": 2490368.0
+        },
+        {
+          "mode": "Shared_PA_Cartesian_Hoisted",
+          "paired": true,
+          "pps": 4,
+          "dram_read_bytes": 20675072.0,
+          "dram_write_bytes": 11669376.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "Shared_PA_Cartesian_Hoisted",
+          "paired": false,
+          "pps": 4,
+          "dram_read_bytes": 20698368.0,
+          "dram_write_bytes": 11516288.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "Shared_PA_Factored_Hoisted",
+          "paired": true,
+          "pps": 4,
+          "dram_read_bytes": 20655232.0,
+          "dram_write_bytes": 13977728.0,
+          "local_load_bytes": 5619712.0,
+          "local_store_bytes": 2490368.0
+        },
+        {
+          "mode": "Shared_PA_Factored_Hoisted",
+          "paired": false,
+          "pps": 4,
+          "dram_read_bytes": 20656640.0,
+          "dram_write_bytes": 14061696.0,
+          "local_load_bytes": 5619712.0,
+          "local_store_bytes": 2490368.0
+        },
+        {
+          "mode": "Uniform_4g128",
+          "paired": null,
+          "pps": 4,
+          "dram_read_bytes": 22528896.0,
+          "dram_write_bytes": 11236096.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "Uniform_2g128",
+          "paired": null,
+          "pps": 4,
+          "dram_read_bytes": 14928512.0,
+          "dram_write_bytes": 10581504.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        },
+        {
+          "mode": "BF16_Dense",
+          "paired": null,
+          "pps": 4,
+          "dram_read_bytes": 67163648.0,
+          "dram_write_bytes": 23642368.0,
+          "local_load_bytes": 0.0,
+          "local_store_bytes": 0.0
+        }
+      ],
+      "cache_control": "none",
+      "evict_before_read_bytes": 134217728
+    },
+    "sm80_spills": {
+      "scope": {
+        "model": "llama",
+        "layer_index": 17,
+        "context": 4096,
+        "batch": 4,
+        "layouts": {
+          "U@3.000": {
+            "physical_to_logical": [
+              1,
+              3,
+              4,
+              5,
+              7,
+              0,
+              2,
+              6
+            ],
+            "pairs": [
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                4
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                2
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          },
+          "S@3.000": {
+            "physical_to_logical": [
+              1,
+              4,
+              0,
+              2,
+              3,
+              5,
+              6,
+              7
+            ],
+            "pairs": [
+              [
+                2,
+                2
+              ],
+              [
+                2,
+                2
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                4,
+                4
+              ],
+              [
+                4,
+                4
+              ]
+            ]
+          }
+        }
+      },
+      "observation": "static SASS loop-local loads and stores",
+      "kernels": [
+        {
+          "mode": "Unconstrained_Cartesian_Hoisted",
+          "pps": 1,
+          "kernel": "_cartesian",
+          "n_regs": 241,
+          "n_spills": 0,
+          "shared_bytes": 36864,
+          "paired": false,
+          "sass_key": "Unconstrained_Cartesian_Hoisted/1/0",
+          "total_instructions": 8720,
+          "loop_instructions": 0,
+          "LDG": {
+            "LDG.E.128": 57,
+            "LDG.E": 8,
+            "LDG.E.U16": 32
+          },
+          "LDL": 0,
+          "loop_LDL": 0,
+          "STL": 0,
+          "loop_STL": 0,
+          "sealed_code_line": 132,
+          "sealed_code_LDG": {
+            "LDG.E.128": 24
+          }
+        },
+        {
+          "mode": "Unconstrained_Cartesian_Hoisted",
+          "pps": 1,
+          "kernel": "_merge",
+          "n_regs": 32,
+          "n_spills": 0,
+          "shared_bytes": 2048,
+          "sass_key": "Unconstrained_Cartesian_Hoisted/1/1",
+          "total_instructions": 312,
+          "loop_instructions": 0,
+          "LDG": {
+            "LDG.E": 9,
+            "LDG.E.128": 8
+          },
+          "LDL": 0,
+          "loop_LDL": 0,
+          "STL": 0,
+          "loop_STL": 0
+        },
+        {
+          "mode": "Shared_PA_Cartesian_Hoisted",
+          "pps": 8,
+          "kernel": "_cartesian",
+          "n_regs": 255,
+          "n_spills": 4,
+          "shared_bytes": 36864,
+          "paired": true,
+          "sass_key": "Shared_PA_Cartesian_Hoisted/8/0",
+          "total_instructions": 5688,
+          "loop_instructions": 4947,
+          "LDG": {
+            "LDG.E": 9,
+            "LDG.E.128": 78,
+            "LDG.E.U16": 16
+          },
+          "LDL": 3,
+          "loop_LDL": 0,
+          "STL": 6,
+          "loop_STL": 0,
+          "sealed_code_line": 132,
+          "sealed_code_LDG": {
+            "LDG.E.128": 12
+          }
+        },
+        {
+          "mode": "Shared_PA_Cartesian_Hoisted",
+          "pps": 8,
+          "kernel": "_merge",
+          "n_regs": 24,
+          "n_spills": 0,
+          "shared_bytes": 2048,
+          "sass_key": "Unconstrained_Cartesian_Hoisted/8/1",
+          "total_instructions": 136,
+          "loop_instructions": 0,
+          "LDG": {
+            "LDG.E": 2,
+            "LDG.E.128": 1
+          },
+          "LDL": 0,
+          "loop_LDL": 0,
+          "STL": 0,
+          "loop_STL": 0
+        },
+        {
+          "mode": "Unconstrained_Cartesian_Hoisted",
+          "pps": 8,
+          "kernel": "_cartesian",
+          "n_regs": 255,
+          "n_spills": 14,
+          "shared_bytes": 36864,
+          "paired": false,
+          "sass_key": "Unconstrained_Cartesian_Hoisted/8/0",
+          "total_instructions": 11280,
+          "loop_instructions": 9941,
+          "LDG": {
+            "LDG.E": 13,
+            "LDG.E.128": 155,
+            "LDG.E.U16": 32
+          },
+          "LDL": 14,
+          "loop_LDL": 11,
+          "STL": 23,
+          "loop_STL": 0,
+          "sealed_code_line": 132,
+          "sealed_code_LDG": {
+            "LDG.E.128": 24
+          }
+        },
+        {
+          "mode": "Unconstrained_Cartesian_Hoisted",
+          "pps": 8,
+          "kernel": "_merge",
+          "n_regs": 24,
+          "n_spills": 0,
+          "shared_bytes": 2048,
+          "sass_key": "Unconstrained_Cartesian_Hoisted/8/1",
+          "total_instructions": 136,
+          "loop_instructions": 0,
+          "LDG": {
+            "LDG.E": 2,
+            "LDG.E.128": 1
+          },
+          "LDL": 0,
+          "loop_LDL": 0,
+          "STL": 0,
+          "loop_STL": 0
+        },
+        {
+          "mode": "Unconstrained_Factored_Hoisted",
+          "pps": 8,
+          "kernel": "_factored",
+          "n_regs": 255,
+          "n_spills": 24,
+          "shared_bytes": 36864,
+          "paired": false,
+          "sass_key": "Unconstrained_Factored_Hoisted/8/0",
+          "total_instructions": 4728,
+          "loop_instructions": 4116,
+          "LDG": {
+            "LDG.E.128": 45,
+            "LDG.E": 8,
+            "LDG.E.U16": 16
+          },
+          "LDL": 31,
+          "loop_LDL": 31,
+          "STL": 23,
+          "loop_STL": 0,
+          "sealed_code_line": 132,
+          "sealed_code_LDG": {
+            "LDG.E.128": 12
+          }
+        },
+        {
+          "mode": "Unconstrained_Factored_Hoisted",
+          "pps": 8,
+          "kernel": "_merge",
+          "n_regs": 24,
+          "n_spills": 0,
+          "shared_bytes": 2048,
+          "sass_key": "Unconstrained_Cartesian_Hoisted/8/1",
+          "total_instructions": 136,
+          "loop_instructions": 0,
+          "LDG": {
+            "LDG.E": 2,
+            "LDG.E.128": 1
+          },
+          "LDL": 0,
+          "loop_LDL": 0,
+          "STL": 0,
+          "loop_STL": 0
+        }
+      ]
+    },
+    "w1_stack_and_selection": {
+      "W1": [
+        {
+          "model": "qwen",
+          "length": 4096,
+          "budget": "2.625",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.0014435512566706166,
+          "source": "partB_64k_iso_byte",
+          "W_star": 1,
+          "W1_relative_regret": 0.0,
+          "W2_minus_W1_KLD": 0.0002883409324567765,
+          "W4_minus_W1_KLD": 0.004299720618291758
+        },
+        {
+          "model": "qwen",
+          "length": 4096,
+          "budget": "3.000",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.001384561459417455,
+          "source": "partB_64k_iso_byte",
+          "W_star": 1,
+          "W1_relative_regret": 0.0,
+          "W2_minus_W1_KLD": 3.7491554394364357e-07,
+          "W4_minus_W1_KLD": 0.0013817250437568873
+        },
+        {
+          "model": "qwen",
+          "length": 16384,
+          "budget": "2.625",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.006178340991027653,
+          "source": "partB_64k_iso_byte",
+          "W_star": 1,
+          "W1_relative_regret": 0.0,
+          "W2_minus_W1_KLD": 0.0005886033759452403,
+          "W4_minus_W1_KLD": 0.0020052234176546335
+        },
+        {
+          "model": "qwen",
+          "length": 16384,
+          "budget": "3.000",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.003551121655618772,
+          "source": "partB_64k_iso_byte",
+          "W_star": 2,
+          "W1_relative_regret": 0.024416384474662323,
+          "W2_minus_W1_KLD": -8.463897393085063e-05,
+          "W4_minus_W1_KLD": 0.0009936982824001461
+        },
+        {
+          "model": "qwen",
+          "length": 32768,
+          "budget": "2.625",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.012620120192877948,
+          "source": "partB_64k_iso_byte",
+          "W_star": 2,
+          "W1_relative_regret": 0.11224569960025299,
+          "W2_minus_W1_KLD": -0.001273598289117217,
+          "W4_minus_W1_KLD": -0.0008989402558654547
+        },
+        {
+          "model": "qwen",
+          "length": 32768,
+          "budget": "3.000",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.006023931200616062,
+          "source": "partB_64k_iso_byte",
+          "W_star": 2,
+          "W1_relative_regret": 0.03969690822872862,
+          "W2_minus_W1_KLD": -0.00023000111104920506,
+          "W4_minus_W1_KLD": 0.0004464284866116941
+        },
+        {
+          "model": "qwen",
+          "length": 65536,
+          "budget": "2.625",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.07152892695739865,
+          "source": "partB_64k_iso_byte",
+          "W_star": 4,
+          "W1_relative_regret": 0.030841077560947117,
+          "W2_minus_W1_KLD": -0.0019582686945796013,
+          "W4_minus_W1_KLD": -0.002140028402209282
+        },
+        {
+          "model": "qwen",
+          "length": 65536,
+          "budget": "3.000",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.015433446504175663,
+          "source": "partB_64k_iso_byte",
+          "W_star": 2,
+          "W1_relative_regret": 0.005239476433153589,
+          "W2_minus_W1_KLD": -8.044170681387186e-05,
+          "W4_minus_W1_KLD": 1.0741641744971275e-06
+        },
+        {
+          "model": "llama",
+          "length": 4096,
+          "budget": "2.625",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.0012247838894836605,
+          "source": "partB_64k_iso_byte",
+          "W_star": 1,
+          "W1_relative_regret": 0.0,
+          "W2_minus_W1_KLD": 0.00020656760898418725,
+          "W4_minus_W1_KLD": 0.004084526764927432
+        },
+        {
+          "model": "llama",
+          "length": 4096,
+          "budget": "3.000",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.001198786667373497,
+          "source": "partB_64k_iso_byte",
+          "W_star": 2,
+          "W1_relative_regret": 0.03420138696110331,
+          "W2_minus_W1_KLD": -3.964427742175758e-05,
+          "W4_minus_W1_KLD": 0.0013150085069355555
+        },
+        {
+          "model": "llama",
+          "length": 16384,
+          "budget": "2.625",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.0046877338900230825,
+          "source": "partB_64k_iso_byte",
+          "W_star": 1,
+          "W1_relative_regret": 0.0,
+          "W2_minus_W1_KLD": 0.0005937078967690468,
+          "W4_minus_W1_KLD": 0.0019830125966109335
+        },
+        {
+          "model": "llama",
+          "length": 16384,
+          "budget": "3.000",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.002631574752740562,
+          "source": "partB_64k_iso_byte",
+          "W_star": 1,
+          "W1_relative_regret": 0.0,
+          "W2_minus_W1_KLD": 6.7465181928128e-05,
+          "W4_minus_W1_KLD": 0.0008313229773193598
+        },
+        {
+          "model": "llama",
+          "length": 32768,
+          "budget": "2.625",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.006855998013634235,
+          "source": "partB_64k_iso_byte",
+          "W_star": 2,
+          "W1_relative_regret": 0.004474697366829039,
+          "W2_minus_W1_KLD": -3.0541850719600916e-05,
+          "W4_minus_W1_KLD": 0.0004010558477602899
+        },
+        {
+          "model": "llama",
+          "length": 32768,
+          "budget": "3.000",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.003816793905571103,
+          "source": "partB_64k_iso_byte",
+          "W_star": 2,
+          "W1_relative_regret": 0.10039580724354469,
+          "W2_minus_W1_KLD": -0.0003482293395791203,
+          "W4_minus_W1_KLD": -7.764541078358889e-05
+        },
+        {
+          "model": "llama",
+          "length": 65536,
+          "budget": "2.625",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.012500447570346296,
+          "source": "partB_64k_iso_byte",
+          "W_star": 8,
+          "W1_relative_regret": 0.25742601254822506,
+          "W2_minus_W1_KLD": -0.0007069701096042991,
+          "W4_minus_W1_KLD": -0.0010947254486382008
+        },
+        {
+          "model": "llama",
+          "length": 65536,
+          "budget": "3.000",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.007267930690431967,
+          "source": "partB_64k_iso_byte",
+          "W_star": 8,
+          "W1_relative_regret": 0.05714329461831924,
+          "W2_minus_W1_KLD": 0.0001778992882464081,
+          "W4_minus_W1_KLD": -0.0001864551450125873
+        },
+        {
+          "model": "mistral",
+          "length": 4096,
+          "budget": "2.625",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.0007846419066481758,
+          "source": "partB_64k_iso_byte",
+          "W_star": 1,
+          "W1_relative_regret": 0.0,
+          "W2_minus_W1_KLD": 0.00022301017088466324,
+          "W4_minus_W1_KLD": 0.0027455155905045103
+        },
+        {
+          "model": "mistral",
+          "length": 4096,
+          "budget": "3.000",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.0007668718608329073,
+          "source": "partB_64k_iso_byte",
+          "W_star": 2,
+          "W1_relative_regret": 0.00034049216003873006,
+          "W2_minus_W1_KLD": -2.610249794088304e-07,
+          "W4_minus_W1_KLD": 0.000934093608520925
+        },
+        {
+          "model": "mistral",
+          "length": 16384,
+          "budget": "2.625",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.0030889642075635493,
+          "source": "partB_64k_iso_byte",
+          "W_star": 1,
+          "W1_relative_regret": 0.0,
+          "W2_minus_W1_KLD": 6.333141936920583e-05,
+          "W4_minus_W1_KLD": 0.0018917723500635475
+        },
+        {
+          "model": "mistral",
+          "length": 16384,
+          "budget": "3.000",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.0017525878793094307,
+          "source": "partB_64k_iso_byte",
+          "W_star": 1,
+          "W1_relative_regret": 0.0,
+          "W2_minus_W1_KLD": 2.0357270841486752e-05,
+          "W4_minus_W1_KLD": 0.0004073678719578311
+        },
+        {
+          "model": "mistral",
+          "length": 32768,
+          "budget": "2.625",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.004759506729897112,
+          "source": "partB_64k_iso_byte",
+          "W_star": 1,
+          "W1_relative_regret": 0.0,
+          "W2_minus_W1_KLD": 7.074503810144961e-05,
+          "W4_minus_W1_KLD": 0.0008672952535562217
+        },
+        {
+          "model": "mistral",
+          "length": 32768,
+          "budget": "3.000",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.00234393950086087,
+          "source": "partB_64k_iso_byte",
+          "W_star": 2,
+          "W1_relative_regret": 0.009431601073244034,
+          "W2_minus_W1_KLD": -2.1900545107200742e-05,
+          "W4_minus_W1_KLD": 0.0003393579099792987
+        },
+        {
+          "model": "mistral",
+          "length": 65536,
+          "budget": "2.625",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.04349185456521809,
+          "source": "partB_64k_iso_byte",
+          "W_star": 4,
+          "W1_relative_regret": 0.01282868157452266,
+          "W2_minus_W1_KLD": -0.0005330974236130714,
+          "W4_minus_W1_KLD": -0.0005508761387318373
+        },
+        {
+          "model": "mistral",
+          "length": 65536,
+          "budget": "3.000",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.0193673042813316,
+          "source": "partB_64k_iso_byte",
+          "W_star": 1,
+          "W1_relative_regret": 0.0,
+          "W2_minus_W1_KLD": 0.002778167254291475,
+          "W4_minus_W1_KLD": 0.014019034220837057
+        },
+        {
+          "model": "qwen3",
+          "length": 4096,
+          "budget": "2.625",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.0018548373482190073,
+          "source": "partB_64k_iso_byte",
+          "W_star": 1,
+          "W1_relative_regret": 0.0,
+          "W2_minus_W1_KLD": 0.0007735271356068552,
+          "W4_minus_W1_KLD": 0.00887540093390271
+        },
+        {
+          "model": "qwen3",
+          "length": 4096,
+          "budget": "3.000",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.001938122368301265,
+          "source": "partB_64k_iso_byte",
+          "W_star": 2,
+          "W1_relative_regret": 0.008804252735777007,
+          "W2_minus_W1_KLD": -1.6914797015488148e-05,
+          "W4_minus_W1_KLD": 0.002933510215370916
+        },
+        {
+          "model": "qwen3",
+          "length": 16384,
+          "budget": "2.625",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.010815623681992292,
+          "source": "partB_64k_iso_byte",
+          "W_star": 1,
+          "W1_relative_regret": 0.0,
+          "W2_minus_W1_KLD": 0.0015483153983950615,
+          "W4_minus_W1_KLD": 0.006268421304412186
+        },
+        {
+          "model": "qwen3",
+          "length": 16384,
+          "budget": "3.000",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.005257384851574898,
+          "source": "partB_64k_iso_byte",
+          "W_star": 1,
+          "W1_relative_regret": 0.0,
+          "W2_minus_W1_KLD": 0.00033836637157946825,
+          "W4_minus_W1_KLD": 0.0022954398882575333
+        },
+        {
+          "model": "qwen3",
+          "length": 32768,
+          "budget": "2.625",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.02372272126376629,
+          "source": "partB_64k_iso_byte",
+          "W_star": 2,
+          "W1_relative_regret": 0.016346218204739138,
+          "W2_minus_W1_KLD": -0.00038154004141688347,
+          "W4_minus_W1_KLD": 0.0029647101182490587
+        },
+        {
+          "model": "qwen3",
+          "length": 32768,
+          "budget": "3.000",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.010194719536229968,
+          "source": "partB_64k_iso_byte",
+          "W_star": 1,
+          "W1_relative_regret": 0.0,
+          "W2_minus_W1_KLD": 6.433518137782812e-06,
+          "W4_minus_W1_KLD": 0.002312095952220261
+        },
+        {
+          "model": "qwen3",
+          "length": 65536,
+          "budget": "2.625",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.05453556822612882,
+          "source": "partB_64k_iso_byte",
+          "W_star": 2,
+          "W1_relative_regret": 0.04784428139448904,
+          "W2_minus_W1_KLD": -0.002490079030394554,
+          "W4_minus_W1_KLD": -0.00098867854103446
+        },
+        {
+          "model": "qwen3",
+          "length": 65536,
+          "budget": "3.000",
+          "W": 1,
+          "n": 8,
+          "mean_KLD": 0.021100403741002083,
+          "source": "partB_64k_iso_byte",
+          "W_star": 1,
+          "W1_relative_regret": 0.0,
+          "W2_minus_W1_KLD": 0.0007259463891386986,
+          "W4_minus_W1_KLD": 0.0035149080213159323
+        },
+        {
+          "model": "qwen25_14b",
+          "length": 4096,
+          "budget": "2.625",
+          "W": 1,
+          "n": 16,
+          "mean_KLD": 0.0013200603134464473,
+          "source": "partB_scale_and_gqa"
+        },
+        {
+          "model": "qwen25_14b",
+          "length": 4096,
+          "budget": "3.000",
+          "W": 1,
+          "n": 16,
+          "mean_KLD": 0.0012802217897842638,
+          "source": "partB_scale_and_gqa"
+        },
+        {
+          "model": "qwen25_14b",
+          "length": 16384,
+          "budget": "2.625",
+          "W": 1,
+          "n": 16,
+          "mean_KLD": 0.006332919001579285,
+          "source": "partB_scale_and_gqa"
+        },
+        {
+          "model": "qwen25_14b",
+          "length": 16384,
+          "budget": "3.000",
+          "W": 1,
+          "n": 16,
+          "mean_KLD": 0.003174618716002442,
+          "source": "partB_scale_and_gqa"
+        },
+        {
+          "model": "qwen25_3b",
+          "length": 4096,
+          "budget": "2.625",
+          "W": 1,
+          "n": 16,
+          "mean_KLD": 0.0020495562494033948,
+          "source": "partB_scale_and_gqa"
+        },
+        {
+          "model": "qwen25_3b",
+          "length": 4096,
+          "budget": "3.000",
+          "W": 1,
+          "n": 16,
+          "mean_KLD": 0.0019491728744469583,
+          "source": "partB_scale_and_gqa"
+        },
+        {
+          "model": "qwen25_3b",
+          "length": 16384,
+          "budget": "2.625",
+          "W": 1,
+          "n": 16,
+          "mean_KLD": 0.007698950619669631,
+          "source": "partB_scale_and_gqa"
+        },
+        {
+          "model": "qwen25_3b",
+          "length": 16384,
+          "budget": "3.000",
+          "W": 1,
+          "n": 16,
+          "mean_KLD": 0.004546636933810078,
+          "source": "partB_scale_and_gqa"
+        }
+      ],
+      "hardware_and_software": {
+        "EXP19_4090": {
+          "uuid": "GPU-a8874449-9b48-cff8-b5fb-0c32c5a81afb",
+          "name": "NVIDIA GeForce RTX 4090",
+          "sm": 89,
+          "memory_bytes": 25386352640,
+          "cap_bytes": 25232932864,
+          "L2_bytes": 75497472,
+          "theoretical_GB_s": 1008.096,
+          "memory_clock_kHz": 10501000,
+          "memory_bus_bits": 384,
+          "peak_GB_s": 1008.096,
+          "driver": "550.78",
+          "cuda": "12.1",
+          "torch": "2.5.1+cu121",
+          "transformers": "5.14.1",
+          "triton": "3.1.0",
+          "python": "3.11.15",
+          "os": "Linux-4.18.0-372.9.1.el8.x86_64-x86_64-with-glibc2.28",
+          "cudnn": 90100
+        },
+        "EXP18B_A800": {
+          "uuid": "GPU-91067e84-5516-8dbe-50bc-1fcb59229672",
+          "name": "NVIDIA A800-SXM4-80GB",
+          "sm": 80,
+          "memory_bytes": 85093777408,
+          "cap_bytes": 81604378624,
+          "L2_bytes": 41943040,
+          "theoretical_GB_s": 2039,
+          "memory_clock_kHz": 1593000,
+          "memory_bus_bits": 5120,
+          "peak_GB_s": 2039.04,
+          "driver": "580.126.09",
+          "cuda": "12.4",
+          "torch": "2.5.1+cu124",
+          "transformers": "5.14.1",
+          "triton": "3.1.0",
+          "python": "3.12.3",
+          "os": "Linux-5.15.0-78-generic-x86_64-with-glibc2.35",
+          "cudnn": 90100
+        }
+      },
+      "heldout_rules": [
+        {
+          "cell": "qwen/4096/4",
+          "group": "correction",
+          "method": [
+            "Unconstrained"
+          ],
+          "PPS": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "families": [
+            "Cartesian_Hoisted",
+            "Factored_Hoisted",
+            "Split"
+          ],
+          "exp18_probe_design_overlap": false,
+          "union_rule_matches": true
+        },
+        {
+          "cell": "mistral/4096/4",
+          "group": "correction",
+          "method": [
+            "Unconstrained"
+          ],
+          "PPS": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "families": [
+            "Cartesian_Hoisted",
+            "Factored_Hoisted",
+            "Split"
+          ],
+          "exp18_probe_design_overlap": false,
+          "union_rule_matches": true
+        },
+        {
+          "cell": "qwen3/4096/16",
+          "group": "correction",
+          "method": [
+            "Unconstrained"
+          ],
+          "PPS": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "families": [
+            "Cartesian_Hoisted",
+            "Factored_Hoisted",
+            "Split"
+          ],
+          "exp18_probe_design_overlap": false,
+          "union_rule_matches": true
+        },
+        {
+          "cell": "llama/4096/16",
+          "group": "correction",
+          "method": [
+            "Unconstrained"
+          ],
+          "PPS": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "families": [
+            "Cartesian_Hoisted",
+            "Factored_Hoisted",
+            "Split"
+          ],
+          "exp18_probe_design_overlap": false,
+          "union_rule_matches": true
+        },
+        {
+          "cell": "qwen/16384/4",
+          "group": "negative_control",
+          "method": [
+            "Unconstrained"
+          ],
+          "PPS": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "families": [
+            "Cartesian_Hoisted",
+            "Factored_Hoisted",
+            "Split"
+          ],
+          "exp18_probe_design_overlap": false,
+          "union_rule_matches": true
+        },
+        {
+          "cell": "mistral/16384/4",
+          "group": "negative_control",
+          "method": [
+            "Unconstrained"
+          ],
+          "PPS": [
+            1,
+            2,
+            4,
+            8
+          ],
+          "families": [
+            "Cartesian_Hoisted",
+            "Factored_Hoisted",
+            "Split"
+          ],
+          "exp18_probe_design_overlap": false,
+          "union_rule_matches": true
+        }
+      ],
+      "frozen_probe_design_cells": [
+        "llama/4096/4"
+      ],
+      "selection_source": "EXP-19 cell_order and recorded blind top-two union"
+    }
+  },
+  "cpu_wall_s": 1.3617630675435066
+}
