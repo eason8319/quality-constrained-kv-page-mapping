@@ -1,0 +1,3496 @@
+{
+  "schema_version": "1.0",
+  "generated_utc": "2026-12-15T14:32:32.021345+00:00",
+  "budget_bpe": "3.000",
+  "page_layout": "BF16_32b_SoA",
+  "window_bf16_pages": 1,
+  "rtx4090_sm89": {
+    "peak_bandwidth_GB_s": 1008.1,
+    "l2_cache_MiB": 72,
+    "cell_count": 21,
+    "cells": {
+      "llama/16384/1": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "winners": {
+          "Unconstrained": {
+            "mode": "Unconstrained_Cartesian_Hoisted",
+            "PPS": 4
+          },
+          "Shared_PA": {
+            "mode": "Shared_PA_Cartesian_Hoisted",
+            "PPS": 4
+          },
+          "BF16_Dense": {
+            "mode": "BF16_Dense",
+            "PPS": 8
+          }
+        },
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.002013415664806,
+          "Dense_over_Unconstrained": 1.0872038552080412,
+          "Dense_over_Shared_PA": 1.0893928484809543
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 19.821392059326172,
+            "boundary_median_ms": 19.832368850708008,
+            "boundary_delta_ms": 0.010976791381835938,
+            "amortized_ms": 19.823411397635937,
+            "clock_mean_MHz": 2685.3851640513553
+          },
+          "Shared_PA": {
+            "normal_median_ms": 18.194496154785156,
+            "boundary_median_ms": 18.31372833251953,
+            "boundary_delta_ms": 0.119232177734375,
+            "amortized_ms": 18.196751911193132,
+            "clock_mean_MHz": 2678.1203883495145
+          },
+          "Unconstrained": {
+            "normal_median_ms": 18.23151969909668,
+            "boundary_median_ms": 18.35318374633789,
+            "boundary_delta_ms": 0.12166404724121094,
+            "amortized_ms": 18.233389536539715,
+            "clock_mean_MHz": 2676.9136043784206
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 2.3972770891462765,
+            "kv_bytes_mean_per_step": 2130771968.0,
+            "effective_GB_s": 888.8300721043537,
+            "peak_pct": 88.16918945262691
+          },
+          "Shared_PA": {
+            "attention_ms": 0.7628146458494788,
+            "kv_bytes_mean_per_step": 433651712.0,
+            "effective_GB_s": 568.4889695806518,
+            "peak_pct": 56.392344536696086
+          },
+          "Unconstrained": {
+            "attention_ms": 0.8041925838915631,
+            "kv_bytes_mean_per_step": 433651712.0,
+            "effective_GB_s": 539.2386359763713,
+            "peak_pct": 53.49080206412596
+          }
+        },
+        "attention_hot": {
+          "BF16_Dense": {
+            "attention_ms": 2.343137014346818,
+            "effective_GB_s": 909.3672094092126,
+            "peak_pct": 90.20640984680155
+          },
+          "Shared_PA": {
+            "attention_ms": 0.7262289392141005,
+            "effective_GB_s": 597.1281073834413,
+            "peak_pct": 59.23325827931479
+          },
+          "Unconstrained": {
+            "attention_ms": 0.7663518129459893,
+            "effective_GB_s": 565.8650565893066,
+            "peak_pct": 56.13206049714577
+          }
+        }
+      },
+      "llama/16384/4": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA"
+        ],
+        "winners": {
+          "Unconstrained": {
+            "mode": "Unconstrained_Cartesian_Hoisted",
+            "PPS": 8
+          },
+          "Shared_PA": {
+            "mode": "Shared_PA_Cartesian_Hoisted",
+            "PPS": 8
+          }
+        },
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0063477782233357
+        },
+        "e2e_summary": {
+          "Unconstrained": {
+            "normal_median_ms": 20.66923236846924,
+            "boundary_median_ms": 20.872032165527344,
+            "boundary_delta_ms": 0.20279979705810547,
+            "amortized_ms": 20.674495374783874,
+            "clock_mean_MHz": 2729.4453004622496
+          },
+          "Shared_PA": {
+            "normal_median_ms": 20.53718376159668,
+            "boundary_median_ms": 20.745455741882324,
+            "boundary_delta_ms": 0.20827198028564453,
+            "amortized_ms": 20.544086072593927,
+            "clock_mean_MHz": 2727.1450858034323
+          }
+        },
+        "attention_clear_128MiB": {
+          "Unconstrained": {
+            "attention_ms": 2.5522931355517358,
+            "kv_bytes_mean_per_step": 1734606848.0,
+            "effective_GB_s": 679.6268123900375,
+            "peak_pct": 67.41687422527592
+          },
+          "Shared_PA": {
+            "attention_ms": 2.452271619113162,
+            "kv_bytes_mean_per_step": 1734606848.0,
+            "effective_GB_s": 707.3469490411923,
+            "peak_pct": 70.16662590082613
+          }
+        },
+        "attention_hot": {
+          "Unconstrained": {
+            "attention_ms": 2.5229137979913503,
+            "effective_GB_s": 687.5410683397225,
+            "peak_pct": 68.20194389618871
+          },
+          "Shared_PA": {
+            "attention_ms": 2.424879214260727,
+            "effective_GB_s": 715.3374229111158,
+            "peak_pct": 70.95925615329452
+          }
+        }
+      },
+      "llama/4096/1": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "winners": {
+          "Unconstrained": {
+            "mode": "Unconstrained_Factored_Hoisted",
+            "PPS": 1
+          },
+          "Shared_PA": {
+            "mode": "Shared_PA_Cartesian_Hoisted",
+            "PPS": 1
+          },
+          "BF16_Dense": {
+            "mode": "BF16_Dense",
+            "PPS": 2
+          }
+        },
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0003909573684262,
+          "Dense_over_Unconstrained": 1.0196744173407541,
+          "Dense_over_Shared_PA": 1.0200730665676092
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 18.111536026000977,
+            "boundary_median_ms": 18.120288848876953,
+            "boundary_delta_ms": 0.008752822875976562,
+            "amortized_ms": 18.112582026670378,
+            "clock_mean_MHz": 2692.08480565371
+          },
+          "Shared_PA": {
+            "normal_median_ms": 17.754608154296875,
+            "boundary_median_ms": 17.872143745422363,
+            "boundary_delta_ms": 0.11753559112548828,
+            "amortized_ms": 17.756161416570347,
+            "clock_mean_MHz": 2689.017213771017
+          },
+          "Unconstrained": {
+            "normal_median_ms": 17.762592315673828,
+            "boundary_median_ms": 17.878111839294434,
+            "boundary_delta_ms": 0.11551952362060547,
+            "amortized_ms": 17.76310331871112,
+            "clock_mean_MHz": 2688.5332801913114
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 0.7158148142819604,
+            "kv_bytes_mean_per_step": 520159232.0,
+            "effective_GB_s": 726.6673190073273,
+            "peak_pct": 72.08314674468774
+          },
+          "Shared_PA": {
+            "attention_ms": 0.3264996247404876,
+            "kv_bytes_mean_per_step": 131661824.0,
+            "effective_GB_s": 403.2526043625595,
+            "peak_pct": 40.00140902875911
+          },
+          "Unconstrained": {
+            "attention_ms": 0.3309470197806756,
+            "kv_bytes_mean_per_step": 131661824.0,
+            "effective_GB_s": 397.83353869527093,
+            "peak_pct": 39.46385450346702
+          }
+        },
+        "attention_hot": {
+          "BF16_Dense": {
+            "attention_ms": 0.6626308528551211,
+            "effective_GB_s": 784.9909640620501,
+            "peak_pct": 77.8686716406027
+          },
+          "Shared_PA": {
+            "attention_ms": 0.28208612551679835,
+            "effective_GB_s": 466.7433527926544,
+            "peak_pct": 46.29949457121687
+          },
+          "Unconstrained": {
+            "attention_ms": 0.28917637465444085,
+            "effective_GB_s": 455.2993796859542,
+            "peak_pct": 45.164287893807156
+          }
+        }
+      },
+      "llama/4096/16": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA"
+        ],
+        "winners": {
+          "Unconstrained": {
+            "mode": "Unconstrained_Cartesian_Hoisted",
+            "PPS": 1
+          },
+          "Shared_PA": {
+            "mode": "Shared_PA_Cartesian_Hoisted",
+            "PPS": 2
+          }
+        },
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.008816843410802
+        },
+        "e2e_summary": {
+          "Unconstrained": {
+            "normal_median_ms": 21.659744262695312,
+            "boundary_median_ms": 22.208895683288574,
+            "boundary_delta_ms": 0.5491514205932617,
+            "amortized_ms": 21.665621995925903,
+            "clock_mean_MHz": 2698.1516936671574
+          },
+          "Shared_PA": {
+            "normal_median_ms": 21.47216033935547,
+            "boundary_median_ms": 22.02108860015869,
+            "boundary_delta_ms": 0.5489282608032227,
+            "amortized_ms": 21.476269094273448,
+            "clock_mean_MHz": 2698.8232373386295
+          }
+        },
+        "attention_clear_128MiB": {
+          "Unconstrained": {
+            "attention_ms": 2.81753690703772,
+            "kv_bytes_mean_per_step": 2106589184.0,
+            "effective_GB_s": 747.6704843645897,
+            "peak_pct": 74.16659567785108
+          },
+          "Shared_PA": {
+            "attention_ms": 2.7476265295408666,
+            "kv_bytes_mean_per_step": 2106589184.0,
+            "effective_GB_s": 766.6941490596304,
+            "peak_pct": 76.05368427804797
+          }
+        },
+        "attention_hot": {
+          "Unconstrained": {
+            "attention_ms": 2.779467658372596,
+            "effective_GB_s": 757.9110257513943,
+            "peak_pct": 75.1824256570202
+          },
+          "Shared_PA": {
+            "attention_ms": 2.7131466562859714,
+            "effective_GB_s": 776.4376389751491,
+            "peak_pct": 77.02020829118943
+          }
+        }
+      },
+      "llama/4096/4": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "winners": {
+          "Unconstrained": {
+            "mode": "Unconstrained_Cartesian_Hoisted",
+            "PPS": 1
+          },
+          "Shared_PA": {
+            "mode": "Shared_PA_Cartesian_Hoisted",
+            "PPS": 2
+          },
+          "BF16_Dense": {
+            "mode": "BF16_Dense",
+            "PPS": 8
+          }
+        },
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0040802453080377,
+          "Dense_over_Unconstrained": 1.0713049951324012,
+          "Dense_over_Shared_PA": 1.0756761823122676
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 20.338448524475098,
+            "boundary_median_ms": 20.36990451812744,
+            "boundary_delta_ms": 0.03145599365234375,
+            "amortized_ms": 20.33974456290404,
+            "clock_mean_MHz": 2730.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 18.90651226043701,
+            "boundary_median_ms": 19.1178560256958,
+            "boundary_delta_ms": 0.21134376525878906,
+            "amortized_ms": 18.908798853556316,
+            "clock_mean_MHz": 2730.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 18.981088638305664,
+            "boundary_median_ms": 19.190768241882324,
+            "boundary_delta_ms": 0.20967960357666016,
+            "amortized_ms": 18.98595139135917,
+            "clock_mean_MHz": 2730.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 2.3455728945943215,
+            "kv_bytes_mean_per_step": 2080636928.0,
+            "effective_GB_s": 887.0485043526462,
+            "peak_pct": 87.992463451164
+          },
+          "Shared_PA": {
+            "attention_ms": 0.8245556448043013,
+            "kv_bytes_mean_per_step": 526647296.0,
+            "effective_GB_s": 638.7043728564779,
+            "peak_pct": 63.35749500607858
+          },
+          "Unconstrained": {
+            "attention_ms": 0.8324190841522068,
+            "kv_bytes_mean_per_step": 526647296.0,
+            "effective_GB_s": 632.6708577763736,
+            "peak_pct": 62.758989002671726
+          }
+        },
+        "attention_hot": {
+          "BF16_Dense": {
+            "attention_ms": 2.291140857618302,
+            "effective_GB_s": 908.1226591030609,
+            "peak_pct": 90.08295431219456
+          },
+          "Shared_PA": {
+            "attention_ms": 0.7872454580307627,
+            "effective_GB_s": 668.9747023976104,
+            "peak_pct": 66.36021791551701
+          },
+          "Unconstrained": {
+            "attention_ms": 0.7933173321265107,
+            "effective_GB_s": 663.8545190841933,
+            "peak_pct": 65.85231159375628
+          }
+        }
+      },
+      "mistral/16384/1": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "winners": {
+          "Unconstrained": {
+            "mode": "Unconstrained_Cartesian_Hoisted",
+            "PPS": 4
+          },
+          "Shared_PA": {
+            "mode": "Shared_PA_Cartesian_Hoisted",
+            "PPS": 4
+          },
+          "BF16_Dense": {
+            "mode": "BF16_Dense",
+            "PPS": 8
+          }
+        },
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0021740543526172,
+          "Dense_over_Unconstrained": 1.0915921862001627,
+          "Dense_over_Shared_PA": 1.093965366943854
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 18.994176864624023,
+            "boundary_median_ms": 19.00543975830078,
+            "boundary_delta_ms": 0.011262893676757812,
+            "amortized_ms": 18.9963690067331,
+            "clock_mean_MHz": 2697.9152731326644
+          },
+          "Shared_PA": {
+            "normal_median_ms": 17.364992141723633,
+            "boundary_median_ms": 17.488895416259766,
+            "boundary_delta_ms": 0.12390327453613281,
+            "amortized_ms": 17.364689578612644,
+            "clock_mean_MHz": 2680.922920892495
+          },
+          "Unconstrained": {
+            "normal_median_ms": 17.398784637451172,
+            "boundary_median_ms": 17.52268886566162,
+            "boundary_delta_ms": 0.12390422821044922,
+            "amortized_ms": 17.402441357572872,
+            "clock_mean_MHz": 2679.4426428860966
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 2.3972106273286045,
+            "kv_bytes_mean_per_step": 2130771968.0,
+            "effective_GB_s": 888.8547146040657,
+            "peak_pct": 88.17163391225299
+          },
+          "Shared_PA": {
+            "attention_ms": 0.7540703549360236,
+            "kv_bytes_mean_per_step": 433651712.0,
+            "effective_GB_s": 575.0812363347603,
+            "peak_pct": 57.04627697508574
+          },
+          "Unconstrained": {
+            "attention_ms": 0.79194474988617,
+            "kv_bytes_mean_per_step": 433651712.0,
+            "effective_GB_s": 547.578239596046,
+            "peak_pct": 54.31806490612462
+          }
+        },
+        "attention_hot": {
+          "BF16_Dense": {
+            "attention_ms": 2.343180470634252,
+            "effective_GB_s": 909.3503444159566,
+            "peak_pct": 90.20473689172029
+          },
+          "Shared_PA": {
+            "attention_ms": 0.7215032514262324,
+            "effective_GB_s": 601.0391653021362,
+            "peak_pct": 59.62122310793181
+          },
+          "Unconstrained": {
+            "attention_ms": 0.751539294142276,
+            "effective_GB_s": 577.0180153985457,
+            "peak_pct": 57.23839945784386
+          }
+        }
+      },
+      "mistral/16384/4": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA"
+        ],
+        "winners": {
+          "Unconstrained": {
+            "mode": "Unconstrained_Cartesian_Hoisted",
+            "PPS": 8
+          },
+          "Shared_PA": {
+            "mode": "Shared_PA_Cartesian_Hoisted",
+            "PPS": 8
+          }
+        },
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.005948016200521
+        },
+        "e2e_summary": {
+          "Unconstrained": {
+            "normal_median_ms": 19.82259178161621,
+            "boundary_median_ms": 20.02995204925537,
+            "boundary_delta_ms": 0.20736026763916016,
+            "amortized_ms": 19.824825916439295,
+            "clock_mean_MHz": 2736.1048387096776
+          },
+          "Shared_PA": {
+            "normal_median_ms": 19.703807830810547,
+            "boundary_median_ms": 19.906559944152832,
+            "boundary_delta_ms": 0.20275211334228516,
+            "amortized_ms": 19.707604764029384,
+            "clock_mean_MHz": 2735.761105092091
+          }
+        },
+        "attention_clear_128MiB": {
+          "Unconstrained": {
+            "attention_ms": 2.537294609704986,
+            "kv_bytes_mean_per_step": 1734606848.0,
+            "effective_GB_s": 683.6442411398511,
+            "peak_pct": 67.81539071079057
+          },
+          "Shared_PA": {
+            "attention_ms": 2.458071706118062,
+            "kv_bytes_mean_per_step": 1734606848.0,
+            "effective_GB_s": 705.6778871351145,
+            "peak_pct": 70.00106013069335
+          }
+        },
+        "attention_hot": {
+          "Unconstrained": {
+            "attention_ms": 2.506281388923526,
+            "effective_GB_s": 692.1037899679061,
+            "peak_pct": 68.65455174585615
+          },
+          "Shared_PA": {
+            "attention_ms": 2.4333007466048002,
+            "effective_GB_s": 712.8616758205117,
+            "peak_pct": 70.7136697120623
+          }
+        }
+      },
+      "mistral/4096/1": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "winners": {
+          "Unconstrained": {
+            "mode": "Unconstrained_Factored_Hoisted",
+            "PPS": 1
+          },
+          "Shared_PA": {
+            "mode": "Shared_PA_Cartesian_Hoisted",
+            "PPS": 1
+          },
+          "BF16_Dense": {
+            "mode": "BF16_Dense",
+            "PPS": 2
+          }
+        },
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.000551735294349,
+          "Dense_over_Unconstrained": 1.0208230817371926,
+          "Dense_over_Shared_PA": 1.0213863058606731
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 17.270784378051758,
+            "boundary_median_ms": 17.280512809753418,
+            "boundary_delta_ms": 0.009728431701660156,
+            "amortized_ms": 17.271941319935852,
+            "clock_mean_MHz": 2721.296068796069
+          },
+          "Shared_PA": {
+            "normal_median_ms": 16.906240463256836,
+            "boundary_median_ms": 17.02246379852295,
+            "boundary_delta_ms": 0.11622333526611328,
+            "amortized_ms": 16.910292629566456,
+            "clock_mean_MHz": 2721.7141063206363
+          },
+          "Unconstrained": {
+            "normal_median_ms": 16.914432525634766,
+            "boundary_median_ms": 17.03014373779297,
+            "boundary_delta_ms": 0.11571121215820312,
+            "amortized_ms": 16.919622634847958,
+            "clock_mean_MHz": 2718.833658672616
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 0.7168702085036784,
+            "kv_bytes_mean_per_step": 520159232.0,
+            "effective_GB_s": 725.5975012348849,
+            "peak_pct": 71.97702413608278
+          },
+          "Shared_PA": {
+            "attention_ms": 0.3255998751264997,
+            "kv_bytes_mean_per_step": 131661824.0,
+            "effective_GB_s": 404.36693640882913,
+            "peak_pct": 40.1119473154173
+          },
+          "Unconstrained": {
+            "attention_ms": 0.33089952000106376,
+            "kv_bytes_mean_per_step": 131661824.0,
+            "effective_GB_s": 397.8906466820403,
+            "peak_pct": 39.469519438827284
+          }
+        },
+        "attention_hot": {
+          "BF16_Dense": {
+            "attention_ms": 0.66565318692786,
+            "effective_GB_s": 781.4267883259937,
+            "peak_pct": 77.51511644982162
+          },
+          "Shared_PA": {
+            "attention_ms": 0.28548727128266665,
+            "effective_GB_s": 461.18281704279207,
+            "peak_pct": 45.74790665202442
+          },
+          "Unconstrained": {
+            "attention_ms": 0.2923086664134947,
+            "effective_GB_s": 450.42052846203853,
+            "peak_pct": 44.68032096764976
+          }
+        }
+      },
+      "mistral/4096/16": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA"
+        ],
+        "winners": {
+          "Unconstrained": {
+            "mode": "Unconstrained_Cartesian_Hoisted",
+            "PPS": 1
+          },
+          "Shared_PA": {
+            "mode": "Shared_PA_Cartesian_Hoisted",
+            "PPS": 2
+          }
+        },
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.00980334404803
+        },
+        "e2e_summary": {
+          "Unconstrained": {
+            "normal_median_ms": 20.805631637573242,
+            "boundary_median_ms": 21.33145523071289,
+            "boundary_delta_ms": 0.5258235931396484,
+            "amortized_ms": 20.812598019838333,
+            "clock_mean_MHz": 2700.5601023017903
+          },
+          "Shared_PA": {
+            "normal_median_ms": 20.603904724121094,
+            "boundary_median_ms": 21.15532875061035,
+            "boundary_delta_ms": 0.5514240264892578,
+            "amortized_ms": 20.610545748844743,
+            "clock_mean_MHz": 2706.103929679421
+          }
+        },
+        "attention_clear_128MiB": {
+          "Unconstrained": {
+            "attention_ms": 2.774679310619831,
+            "kv_bytes_mean_per_step": 2106589184.0,
+            "effective_GB_s": 759.2189756622406,
+            "peak_pct": 75.31217023599345
+          },
+          "Shared_PA": {
+            "attention_ms": 2.714072342729196,
+            "kv_bytes_mean_per_step": 2106589184.0,
+            "effective_GB_s": 776.1728200220604,
+            "peak_pct": 76.99393907148331
+          }
+        },
+        "attention_hot": {
+          "Unconstrained": {
+            "attention_ms": 2.745894562685862,
+            "effective_GB_s": 767.177739679657,
+            "peak_pct": 76.10165496933396
+          },
+          "Shared_PA": {
+            "attention_ms": 2.6748668402433395,
+            "effective_GB_s": 787.5491790119759,
+            "peak_pct": 78.12243863798447
+          }
+        }
+      },
+      "mistral/4096/4": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "winners": {
+          "Unconstrained": {
+            "mode": "Unconstrained_Cartesian_Hoisted",
+            "PPS": 1
+          },
+          "Shared_PA": {
+            "mode": "Shared_PA_Cartesian_Hoisted",
+            "PPS": 2
+          },
+          "BF16_Dense": {
+            "mode": "BF16_Dense",
+            "PPS": 8
+          }
+        },
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.004748572538837,
+          "Dense_over_Unconstrained": 1.0734558884610546,
+          "Dense_over_Shared_PA": 1.0785532716146535
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 19.49286460876465,
+            "boundary_median_ms": 19.52563190460205,
+            "boundary_delta_ms": 0.032767295837402344,
+            "amortized_ms": 19.493287334839504,
+            "clock_mean_MHz": 2730.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 18.07360076904297,
+            "boundary_median_ms": 18.279423713684082,
+            "boundary_delta_ms": 0.20582294464111328,
+            "amortized_ms": 18.073550790548325,
+            "clock_mean_MHz": 2730.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 18.157567977905273,
+            "boundary_median_ms": 18.3623685836792,
+            "boundary_delta_ms": 0.20480060577392578,
+            "amortized_ms": 18.1593743575116,
+            "clock_mean_MHz": 2730.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 2.3458798696907857,
+            "kv_bytes_mean_per_step": 2080636928.0,
+            "effective_GB_s": 886.9324277352072,
+            "peak_pct": 87.98094901033306
+          },
+          "Shared_PA": {
+            "attention_ms": 0.8157353551359847,
+            "kv_bytes_mean_per_step": 526647296.0,
+            "effective_GB_s": 645.6104822282796,
+            "peak_pct": 64.04255965982203
+          },
+          "Unconstrained": {
+            "attention_ms": 0.8209772497648373,
+            "kv_bytes_mean_per_step": 526647296.0,
+            "effective_GB_s": 641.4882947741294,
+            "peak_pct": 63.633651435392004
+          }
+        },
+        "attention_hot": {
+          "BF16_Dense": {
+            "attention_ms": 2.2910217323030033,
+            "effective_GB_s": 908.169878383686,
+            "peak_pct": 90.08763831854169
+          },
+          "Shared_PA": {
+            "attention_ms": 0.7774791046588992,
+            "effective_GB_s": 677.3780707985126,
+            "peak_pct": 67.19380602626264
+          },
+          "Unconstrained": {
+            "attention_ms": 0.7840438744363686,
+            "effective_GB_s": 671.7064097702374,
+            "peak_pct": 66.63119482373081
+          }
+        }
+      },
+      "qwen/16384/1": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "winners": {
+          "Unconstrained": {
+            "mode": "Unconstrained_Cartesian_Hoisted",
+            "PPS": 1
+          },
+          "Shared_PA": {
+            "mode": "Shared_PA_Cartesian_Hoisted",
+            "PPS": 1
+          },
+          "BF16_Dense": {
+            "mode": "BF16_Dense",
+            "PPS": 4
+          }
+        },
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0008745613991572,
+          "Dense_over_Unconstrained": 1.0377405627111207,
+          "Dense_over_Shared_PA": 1.0386481305496074
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 17.38967990875244,
+            "boundary_median_ms": 17.3919038772583,
+            "boundary_delta_ms": 0.002223968505859375,
+            "amortized_ms": 17.389901023358107,
+            "clock_mean_MHz": 2680.8441822620016
+          },
+          "Shared_PA": {
+            "normal_median_ms": 16.74120044708252,
+            "boundary_median_ms": 16.83647918701172,
+            "boundary_delta_ms": 0.09527873992919922,
+            "amortized_ms": 16.742822243521612,
+            "clock_mean_MHz": 2678.5368956743005
+          },
+          "Unconstrained": {
+            "normal_median_ms": 16.754608154296875,
+            "boundary_median_ms": 16.84992027282715,
+            "boundary_delta_ms": 0.09531211853027344,
+            "amortized_ms": 16.757464869568746,
+            "clock_mean_MHz": 2677.7787162162163
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 1.1402470409714927,
+            "kv_bytes_mean_per_step": 932212736.0,
+            "effective_GB_s": 817.5533042433971,
+            "peak_pct": 81.0987549046318
+          },
+          "Shared_PA": {
+            "attention_ms": 0.45145102066453546,
+            "kv_bytes_mean_per_step": 189722624.0,
+            "effective_GB_s": 420.2507366596015,
+            "peak_pct": 41.68757109041218
+          },
+          "Unconstrained": {
+            "attention_ms": 0.46476191458835575,
+            "kv_bytes_mean_per_step": 189722624.0,
+            "effective_GB_s": 408.2146536642083,
+            "peak_pct": 40.49362894647021
+          }
+        },
+        "attention_hot": {
+          "BF16_Dense": {
+            "attention_ms": 1.086351041526844,
+            "effective_GB_s": 858.1137223284604,
+            "peak_pct": 85.12222271772336
+          },
+          "Shared_PA": {
+            "attention_ms": 0.42523633120193455,
+            "effective_GB_s": 446.15807747129037,
+            "peak_pct": 44.25749903494215
+          },
+          "Unconstrained": {
+            "attention_ms": 0.4304097296747689,
+            "effective_GB_s": 440.7953884856654,
+            "peak_pct": 43.72553690180949
+          }
+        }
+      },
+      "qwen/16384/16": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA"
+        ],
+        "winners": {
+          "Unconstrained": {
+            "mode": "Unconstrained_Cartesian_Hoisted",
+            "PPS": 8
+          },
+          "Shared_PA": {
+            "mode": "Shared_PA_Cartesian_Hoisted",
+            "PPS": 8
+          }
+        },
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0060133438744185
+        },
+        "e2e_summary": {
+          "Unconstrained": {
+            "normal_median_ms": 21.89299201965332,
+            "boundary_median_ms": 22.189647674560547,
+            "boundary_delta_ms": 0.29665565490722656,
+            "amortized_ms": 21.89004746824503,
+            "clock_mean_MHz": 2671.2871769868357
+          },
+          "Shared_PA": {
+            "normal_median_ms": 21.755264282226562,
+            "boundary_median_ms": 22.059264183044434,
+            "boundary_delta_ms": 0.3039999008178711,
+            "amortized_ms": 21.75920190475881,
+            "clock_mean_MHz": 2664.8306332842417
+          }
+        },
+        "attention_clear_128MiB": {
+          "Unconstrained": {
+            "attention_ms": 4.406648437492549,
+            "kv_bytes_mean_per_step": 3035561984.0,
+            "effective_GB_s": 688.8595782166097,
+            "peak_pct": 68.33273599107721
+          },
+          "Shared_PA": {
+            "attention_ms": 4.2983362739905715,
+            "kv_bytes_mean_per_step": 3035561984.0,
+            "effective_GB_s": 706.2178923432128,
+            "peak_pct": 70.05462697433705
+          }
+        },
+        "attention_hot": {
+          "Unconstrained": {
+            "attention_ms": 4.375514815561473,
+            "effective_GB_s": 693.7611028544699,
+            "peak_pct": 68.818952049653
+          },
+          "Shared_PA": {
+            "attention_ms": 4.265829993411899,
+            "effective_GB_s": 711.5993812899457,
+            "peak_pct": 70.58845400536711
+          }
+        }
+      },
+      "qwen/16384/4": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "winners": {
+          "Unconstrained": {
+            "mode": "Unconstrained_Cartesian_Hoisted",
+            "PPS": 8
+          },
+          "Shared_PA": {
+            "mode": "Shared_PA_Cartesian_Hoisted",
+            "PPS": 8
+          },
+          "BF16_Dense": {
+            "mode": "BF16_Dense",
+            "PPS": 8
+          }
+        },
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0049888318290632,
+          "Dense_over_Unconstrained": 1.1492274341167847,
+          "Dense_over_Shared_PA": 1.1549607365189392
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 20.982272148132324,
+            "boundary_median_ms": 21.005824089050293,
+            "boundary_delta_ms": 0.02355194091796875,
+            "amortized_ms": 20.985675621777773,
+            "clock_mean_MHz": 2715.2465615565247
+          },
+          "Shared_PA": {
+            "normal_median_ms": 18.155519485473633,
+            "boundary_median_ms": 18.292223930358887,
+            "boundary_delta_ms": 0.1367044448852539,
+            "amortized_ms": 18.170033801347017,
+            "clock_mean_MHz": 2697.85050348567
+          },
+          "Unconstrained": {
+            "normal_median_ms": 18.2609920501709,
+            "boundary_median_ms": 18.3951358795166,
+            "boundary_delta_ms": 0.13414382934570312,
+            "amortized_ms": 18.26068104431033,
+            "clock_mean_MHz": 2694.563953488372
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 4.131949151555697,
+            "kv_bytes_mean_per_step": 3728850944.0,
+            "effective_GB_s": 902.4435701480186,
+            "peak_pct": 89.51960628234004
+          },
+          "Shared_PA": {
+            "attention_ms": 1.2108508748933673,
+            "kv_bytes_mean_per_step": 758890496.0,
+            "effective_GB_s": 626.7415019763116,
+            "peak_pct": 62.170815277147376
+          },
+          "Unconstrained": {
+            "attention_ms": 1.2548398934304714,
+            "kv_bytes_mean_per_step": 758890496.0,
+            "effective_GB_s": 604.7707759157634,
+            "peak_pct": 59.991387319834956
+          }
+        },
+        "attention_hot": {
+          "BF16_Dense": {
+            "attention_ms": 4.079368280557294,
+            "effective_GB_s": 914.0755841467177,
+            "peak_pct": 90.67346603366323
+          },
+          "Shared_PA": {
+            "attention_ms": 1.1804869785749663,
+            "effective_GB_s": 642.8622337843153,
+            "peak_pct": 63.769941928577765
+          },
+          "Unconstrained": {
+            "attention_ms": 1.2222396849344175,
+            "effective_GB_s": 620.9015345797092,
+            "peak_pct": 61.59150860431042
+          }
+        }
+      },
+      "qwen/4096/1": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "winners": {
+          "Unconstrained": {
+            "mode": "Unconstrained_Factored_Hoisted",
+            "PPS": 1
+          },
+          "Shared_PA": {
+            "mode": "Shared_PA_Cartesian_Hoisted",
+            "PPS": 1
+          },
+          "BF16_Dense": {
+            "mode": "BF16_Dense",
+            "PPS": 1
+          }
+        },
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0005354802265058,
+          "Dense_over_Unconstrained": 1.009365248006357,
+          "Dense_over_Shared_PA": 1.0099057431379868
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 16.669248580932617,
+            "boundary_median_ms": 16.669391632080078,
+            "boundary_delta_ms": 0.0001430511474609375,
+            "amortized_ms": 16.67025513201952,
+            "clock_mean_MHz": 2676.8715440238198
+          },
+          "Shared_PA": {
+            "normal_median_ms": 16.503551483154297,
+            "boundary_median_ms": 16.59335994720459,
+            "boundary_delta_ms": 0.08980846405029297,
+            "amortized_ms": 16.506743570168812,
+            "clock_mean_MHz": 2677.676810972996
+          },
+          "Unconstrained": {
+            "normal_median_ms": 16.513343811035156,
+            "boundary_median_ms": 16.601263999938965,
+            "boundary_delta_ms": 0.0879201889038086,
+            "amortized_ms": 16.51558260495464,
+            "clock_mean_MHz": 2676.105851979346
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 0.40364364416260895,
+            "kv_bytes_mean_per_step": 227569664.0,
+            "effective_GB_s": 563.7885478715056,
+            "peak_pct": 55.92607726560819
+          },
+          "Shared_PA": {
+            "attention_ms": 0.21681552260027578,
+            "kv_bytes_mean_per_step": 57602048.0,
+            "effective_GB_s": 265.6730814711821,
+            "peak_pct": 26.353946595481197
+          },
+          "Unconstrained": {
+            "attention_ms": 0.22281351824252246,
+            "kv_bytes_mean_per_step": 57602048.0,
+            "effective_GB_s": 258.5213341378272,
+            "peak_pct": 25.644515416966954
+          }
+        },
+        "attention_hot": {
+          "BF16_Dense": {
+            "attention_ms": 0.3562342900938044,
+            "effective_GB_s": 638.8202099805604,
+            "peak_pct": 63.36898568991053
+          },
+          "Shared_PA": {
+            "attention_ms": 0.16967168887883113,
+            "effective_GB_s": 339.49121612820016,
+            "peak_pct": 33.67647685619229
+          },
+          "Unconstrained": {
+            "attention_ms": 0.17038700191187672,
+            "effective_GB_s": 338.0659754186618,
+            "peak_pct": 33.53509739336946
+          }
+        }
+      },
+      "qwen/4096/16": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "winners": {
+          "Unconstrained": {
+            "mode": "Unconstrained_Cartesian_Hoisted",
+            "PPS": 1
+          },
+          "Shared_PA": {
+            "mode": "Shared_PA_Cartesian_Hoisted",
+            "PPS": 2
+          },
+          "BF16_Dense": {
+            "mode": "BF16_Dense",
+            "PPS": 8
+          }
+        },
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0078500945434163,
+          "Dense_over_Unconstrained": 1.124589451550772,
+          "Dense_over_Shared_PA": 1.1334175850679742
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 21.34427261352539,
+            "boundary_median_ms": 21.404399871826172,
+            "boundary_delta_ms": 0.06012725830078125,
+            "amortized_ms": 21.346165378888447,
+            "clock_mean_MHz": 2692.6495016611298
+          },
+          "Shared_PA": {
+            "normal_median_ms": 18.833984375,
+            "boundary_median_ms": 19.140463829040527,
+            "boundary_delta_ms": 0.30647945404052734,
+            "amortized_ms": 18.833451730509598,
+            "clock_mean_MHz": 2684.36230248307
+          },
+          "Unconstrained": {
+            "normal_median_ms": 18.98257541656494,
+            "boundary_median_ms": 19.286959648132324,
+            "boundary_delta_ms": 0.3043842315673828,
+            "amortized_ms": 18.981296107172966,
+            "clock_mean_MHz": 2682.6457399103138
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 4.062105454659711,
+            "kv_bytes_mean_per_step": 3641114624.0,
+            "effective_GB_s": 896.3614225778445,
+            "peak_pct": 88.91627608658743
+          },
+          "Shared_PA": {
+            "attention_ms": 1.3369980199107279,
+            "kv_bytes_mean_per_step": 921632768.0,
+            "effective_GB_s": 689.329942359629,
+            "peak_pct": 68.37939465682126
+          },
+          "Unconstrained": {
+            "attention_ms": 1.3640715620325257,
+            "kv_bytes_mean_per_step": 921632768.0,
+            "effective_GB_s": 675.6483997267177,
+            "peak_pct": 67.02222801466503
+          }
+        },
+        "attention_hot": {
+          "BF16_Dense": {
+            "attention_ms": 4.0116806463338435,
+            "effective_GB_s": 907.6282348963912,
+            "peak_pct": 90.03390896267729
+          },
+          "Shared_PA": {
+            "attention_ms": 1.305288416876768,
+            "effective_GB_s": 706.075956917812,
+            "peak_pct": 70.04054741986994
+          },
+          "Unconstrained": {
+            "attention_ms": 1.333306207942466,
+            "effective_GB_s": 691.2386385886907,
+            "peak_pct": 68.56873140937874
+          }
+        }
+      },
+      "qwen/4096/4": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "winners": {
+          "Unconstrained": {
+            "mode": "Unconstrained_Cartesian_Hoisted",
+            "PPS": 1
+          },
+          "Shared_PA": {
+            "mode": "Shared_PA_Cartesian_Hoisted",
+            "PPS": 2
+          },
+          "BF16_Dense": {
+            "mode": "BF16_Dense",
+            "PPS": 4
+          }
+        },
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.004471764053464,
+          "Dense_over_Unconstrained": 1.0290449722549904,
+          "Dense_over_Shared_PA": 1.033646618571318
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 17.980432510375977,
+            "boundary_median_ms": 17.997087478637695,
+            "boundary_delta_ms": 0.01665496826171875,
+            "amortized_ms": 17.98391289760669,
+            "clock_mean_MHz": 2726.8507638072856
+          },
+          "Shared_PA": {
+            "normal_median_ms": 17.39321517944336,
+            "boundary_median_ms": 17.531567573547363,
+            "boundary_delta_ms": 0.1383523941040039,
+            "amortized_ms": 17.39851180712382,
+            "clock_mean_MHz": 2722.6704545454545
+          },
+          "Unconstrained": {
+            "normal_median_ms": 17.469823837280273,
+            "boundary_median_ms": 17.602368354797363,
+            "boundary_delta_ms": 0.13254451751708984,
+            "amortized_ms": 17.476313846806686,
+            "clock_mean_MHz": 2722.8536880290208
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 1.1116639325240005,
+            "kv_bytes_mean_per_step": 910278656.0,
+            "effective_GB_s": 818.8433836593392,
+            "peak_pct": 81.22672678587547
+          },
+          "Shared_PA": {
+            "attention_ms": 0.45545500037648406,
+            "kv_bytes_mean_per_step": 230408192.0,
+            "effective_GB_s": 505.88574460603587,
+            "peak_pct": 50.18229857136978
+          },
+          "Unconstrained": {
+            "attention_ms": 0.4491340202318194,
+            "kv_bytes_mean_per_step": 230408192.0,
+            "effective_GB_s": 513.0054318331873,
+            "peak_pct": 50.88854948667461
+          }
+        },
+        "attention_hot": {
+          "BF16_Dense": {
+            "attention_ms": 1.0582578174459438,
+            "effective_GB_s": 860.1671927138846,
+            "peak_pct": 85.3259206180646
+          },
+          "Shared_PA": {
+            "attention_ms": 0.4187323533891079,
+            "effective_GB_s": 550.2517064543439,
+            "peak_pct": 54.58326453575293
+          },
+          "Unconstrained": {
+            "attention_ms": 0.41020568809472024,
+            "effective_GB_s": 561.689412621691,
+            "peak_pct": 55.71784955219453
+          }
+        }
+      },
+      "qwen3/16384/1": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "winners": {
+          "Unconstrained": {
+            "mode": "Unconstrained_Cartesian_Hoisted",
+            "PPS": 4
+          },
+          "Shared_PA": {
+            "mode": "Shared_PA_Cartesian_Hoisted",
+            "PPS": 4
+          },
+          "BF16_Dense": {
+            "mode": "BF16_Dense",
+            "PPS": 8
+          }
+        },
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0021115210378586,
+          "Dense_over_Unconstrained": 1.0916416875949855,
+          "Dense_over_Shared_PA": 1.0939467119841457
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 21.270943641662598,
+            "boundary_median_ms": 21.27678394317627,
+            "boundary_delta_ms": 0.005840301513671875,
+            "amortized_ms": 21.27430932223797,
+            "clock_mean_MHz": 2675.3043334435993
+          },
+          "Shared_PA": {
+            "normal_median_ms": 19.444239616394043,
+            "boundary_median_ms": 19.572911262512207,
+            "boundary_delta_ms": 0.12867164611816406,
+            "amortized_ms": 19.44729947919647,
+            "clock_mean_MHz": 2672.1148967017034
+          },
+          "Unconstrained": {
+            "normal_median_ms": 19.484560012817383,
+            "boundary_median_ms": 19.61939239501953,
+            "boundary_delta_ms": 0.13483238220214844,
+            "amortized_ms": 19.48836286117633,
+            "clock_mean_MHz": 2667.791878172589
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 2.6894860551692545,
+            "kv_bytes_mean_per_step": 2397118464.0,
+            "effective_GB_s": 891.2923937243262,
+            "peak_pct": 88.41344412876613
+          },
+          "Shared_PA": {
+            "attention_ms": 0.8492105615635713,
+            "kv_bytes_mean_per_step": 487858176.0,
+            "effective_GB_s": 574.4843482654676,
+            "peak_pct": 56.987067527841354
+          },
+          "Unconstrained": {
+            "attention_ms": 0.8929191250354052,
+            "kv_bytes_mean_per_step": 487858176.0,
+            "effective_GB_s": 546.3632285630077,
+            "peak_pct": 54.19753957589433
+          }
+        },
+        "attention_hot": {
+          "BF16_Dense": {
+            "attention_ms": 2.635988689648608,
+            "effective_GB_s": 909.3811644235656,
+            "peak_pct": 90.20779414099108
+          },
+          "Shared_PA": {
+            "attention_ms": 0.818552291408802,
+            "effective_GB_s": 596.0012342771067,
+            "peak_pct": 59.12147595835185
+          },
+          "Unconstrained": {
+            "attention_ms": 0.8555896039276073,
+            "effective_GB_s": 570.201149897654,
+            "peak_pct": 56.56218751960666
+          }
+        }
+      },
+      "qwen3/16384/4": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA"
+        ],
+        "winners": {
+          "Unconstrained": {
+            "mode": "Unconstrained_Cartesian_Hoisted",
+            "PPS": 8
+          },
+          "Shared_PA": {
+            "mode": "Shared_PA_Cartesian_Hoisted",
+            "PPS": 8
+          }
+        },
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0051599372940514
+        },
+        "e2e_summary": {
+          "Unconstrained": {
+            "normal_median_ms": 22.918527603149414,
+            "boundary_median_ms": 23.144448280334473,
+            "boundary_delta_ms": 0.2259206771850586,
+            "amortized_ms": 22.93367070518434,
+            "clock_mean_MHz": 2719.6319444444443
+          },
+          "Shared_PA": {
+            "normal_median_ms": 22.800175666809082,
+            "boundary_median_ms": 23.027679443359375,
+            "boundary_delta_ms": 0.22750377655029297,
+            "amortized_ms": 22.81594187580049,
+            "clock_mean_MHz": 2717.5746268656717
+          }
+        },
+        "attention_clear_128MiB": {
+          "Unconstrained": {
+            "attention_ms": 2.8430190943181515,
+            "kv_bytes_mean_per_step": 1951432704.0,
+            "effective_GB_s": 686.3945120523424,
+            "peak_pct": 68.08820906464686
+          },
+          "Shared_PA": {
+            "attention_ms": 2.7628193558193743,
+            "kv_bytes_mean_per_step": 1951432704.0,
+            "effective_GB_s": 706.319325543186,
+            "peak_pct": 70.0646888335224
+          }
+        },
+        "attention_hot": {
+          "Unconstrained": {
+            "attention_ms": 2.813091658987105,
+            "effective_GB_s": 693.6968078397566,
+            "peak_pct": 68.81257418338697
+          },
+          "Shared_PA": {
+            "attention_ms": 2.7410217714495957,
+            "effective_GB_s": 711.9362291558816,
+            "peak_pct": 70.62186827007365
+          }
+        }
+      },
+      "qwen3/4096/1": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "winners": {
+          "Unconstrained": {
+            "mode": "Unconstrained_Factored_Hoisted",
+            "PPS": 1
+          },
+          "Shared_PA": {
+            "mode": "Shared_PA_Cartesian_Hoisted",
+            "PPS": 1
+          },
+          "BF16_Dense": {
+            "mode": "BF16_Dense",
+            "PPS": 2
+          }
+        },
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0006138335552734,
+          "Dense_over_Unconstrained": 1.0203934521622313,
+          "Dense_over_Shared_PA": 1.0210198039027498
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 19.341039657592773,
+            "boundary_median_ms": 19.354000091552734,
+            "boundary_delta_ms": 0.012960433959960938,
+            "amortized_ms": 19.3429319995145,
+            "clock_mean_MHz": 2687.1530574880994
+          },
+          "Shared_PA": {
+            "normal_median_ms": 18.945951461791992,
+            "boundary_median_ms": 19.081647872924805,
+            "boundary_delta_ms": 0.1356964111328125,
+            "amortized_ms": 18.944717747469742,
+            "clock_mean_MHz": 2684.610022607385
+          },
+          "Unconstrained": {
+            "normal_median_ms": 18.95316791534424,
+            "boundary_median_ms": 19.08568000793457,
+            "boundary_delta_ms": 0.13251209259033203,
+            "amortized_ms": 18.956346650918324,
+            "clock_mean_MHz": 2682.3098434004473
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 0.7995547491979474,
+            "kv_bytes_mean_per_step": 585179136.0,
+            "effective_GB_s": 731.8812583966354,
+            "peak_pct": 72.6003533787095
+          },
+          "Shared_PA": {
+            "attention_ms": 0.36175958332993713,
+            "kv_bytes_mean_per_step": 148119552.0,
+            "effective_GB_s": 409.44195765758025,
+            "peak_pct": 40.61537370028056
+          },
+          "Unconstrained": {
+            "attention_ms": 0.36953585408627987,
+            "kv_bytes_mean_per_step": 148119552.0,
+            "effective_GB_s": 400.82592896497886,
+            "peak_pct": 39.76069034744497
+          }
+        },
+        "attention_hot": {
+          "BF16_Dense": {
+            "attention_ms": 0.748369729379192,
+            "effective_GB_s": 781.9385432457747,
+            "peak_pct": 77.56588095238693
+          },
+          "Shared_PA": {
+            "attention_ms": 0.3230429998366162,
+            "effective_GB_s": 458.51342414141044,
+            "peak_pct": 45.483111146300594
+          },
+          "Unconstrained": {
+            "attention_ms": 0.3336720002310661,
+            "effective_GB_s": 443.9076455244312,
+            "peak_pct": 44.03426315791663
+          }
+        }
+      },
+      "qwen3/4096/16": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA"
+        ],
+        "winners": {
+          "Unconstrained": {
+            "mode": "Unconstrained_Cartesian_Hoisted",
+            "PPS": 1
+          },
+          "Shared_PA": {
+            "mode": "Shared_PA_Cartesian_Hoisted",
+            "PPS": 2
+          }
+        },
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0093974780430544
+        },
+        "e2e_summary": {
+          "Unconstrained": {
+            "normal_median_ms": 24.013824462890625,
+            "boundary_median_ms": 24.608256340026855,
+            "boundary_delta_ms": 0.5944318771362305,
+            "amortized_ms": 24.017362976446748,
+            "clock_mean_MHz": 2745.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 23.788543701171875,
+            "boundary_median_ms": 24.38246440887451,
+            "boundary_delta_ms": 0.5939207077026367,
+            "amortized_ms": 23.79376162402332,
+            "clock_mean_MHz": 2743.5832587287377
+          }
+        },
+        "attention_clear_128MiB": {
+          "Unconstrained": {
+            "attention_ms": 3.156020349590108,
+            "kv_bytes_mean_per_step": 2369912832.0,
+            "effective_GB_s": 750.9181087212557,
+            "peak_pct": 74.48874995251005
+          },
+          "Shared_PA": {
+            "attention_ms": 3.083516002865508,
+            "kv_bytes_mean_per_step": 2369912832.0,
+            "effective_GB_s": 768.5748443652125,
+            "peak_pct": 76.2402434257464
+          }
+        },
+        "attention_hot": {
+          "Unconstrained": {
+            "attention_ms": 3.1279968444723636,
+            "effective_GB_s": 757.6455315765388,
+            "peak_pct": 75.15608945740671
+          },
+          "Shared_PA": {
+            "attention_ms": 3.039136811159551,
+            "effective_GB_s": 779.7980082034492,
+            "peak_pct": 77.35354650781763
+          }
+        }
+      },
+      "qwen3/4096/4": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "winners": {
+          "Unconstrained": {
+            "mode": "Unconstrained_Cartesian_Hoisted",
+            "PPS": 1
+          },
+          "Shared_PA": {
+            "mode": "Shared_PA_Cartesian_Hoisted",
+            "PPS": 2
+          },
+          "BF16_Dense": {
+            "mode": "BF16_Dense",
+            "PPS": 8
+          }
+        },
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.004131577598874,
+          "Dense_over_Unconstrained": 1.0724925135509737,
+          "Dense_over_Shared_PA": 1.0769235995949211
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 22.55014419555664,
+            "boundary_median_ms": 22.586416244506836,
+            "boundary_delta_ms": 0.03627204895019531,
+            "amortized_ms": 22.55464108536641,
+            "clock_mean_MHz": 2730.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 20.939104080200195,
+            "boundary_median_ms": 21.17632007598877,
+            "boundary_delta_ms": 0.23721599578857422,
+            "amortized_ms": 20.94358512883385,
+            "clock_mean_MHz": 2729.625253207292
+          },
+          "Unconstrained": {
+            "normal_median_ms": 21.022592544555664,
+            "boundary_median_ms": 21.25758457183838,
+            "boundary_delta_ms": 0.23499202728271484,
+            "amortized_ms": 21.03011517599225,
+            "clock_mean_MHz": 2729.778076664425
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 2.6312094788687923,
+            "kv_bytes_mean_per_step": 2340716544.0,
+            "effective_GB_s": 889.5971844120595,
+            "peak_pct": 88.24528461694715
+          },
+          "Shared_PA": {
+            "attention_ms": 0.916588207706809,
+            "kv_bytes_mean_per_step": 592478208.0,
+            "effective_GB_s": 646.3951892664074,
+            "peak_pct": 64.12040016688961
+          },
+          "Unconstrained": {
+            "attention_ms": 0.9202611242653802,
+            "kv_bytes_mean_per_step": 592478208.0,
+            "effective_GB_s": 643.8153176066842,
+            "peak_pct": 63.86448489099096
+          }
+        },
+        "attention_hot": {
+          "BF16_Dense": {
+            "attention_ms": 2.5760388551279902,
+            "effective_GB_s": 908.6495490316281,
+            "peak_pct": 90.13522016074145
+          },
+          "Shared_PA": {
+            "attention_ms": 0.8769596038231006,
+            "effective_GB_s": 675.6049029135373,
+            "peak_pct": 67.01791326555579
+          },
+          "Unconstrained": {
+            "attention_ms": 0.8818087282124907,
+            "effective_GB_s": 671.8897069674158,
+            "peak_pct": 66.64937733781464
+          }
+        }
+      }
+    },
+    "write_and_seal_microbench_us": {
+      "qwen": {
+        "1": {
+          "append_us": 39.93599861860275,
+          "pack_page_us": 105.47199845314026,
+          "write_amortized_us": 40.75999860651791,
+          "max_abs_err": 0.0
+        },
+        "4": {
+          "append_us": 43.007999658584595,
+          "pack_page_us": 142.33599603176117,
+          "write_amortized_us": 44.11999962758273,
+          "max_abs_err": 0.0
+        },
+        "16": {
+          "append_us": 47.10400104522705,
+          "pack_page_us": 302.0800054073334,
+          "write_amortized_us": 49.46400108747184,
+          "max_abs_err": 0.0
+        }
+      },
+      "llama": {
+        "1": {
+          "append_us": 48.128001391887665,
+          "pack_page_us": 135.16800105571747,
+          "write_amortized_us": 49.18400140013546,
+          "max_abs_err": 0.0
+        },
+        "4": {
+          "append_us": 50.175998359918594,
+          "pack_page_us": 220.15999257564545,
+          "write_amortized_us": 51.895998301915824,
+          "max_abs_err": 0.0
+        },
+        "16": {
+          "append_us": 57.34400078654289,
+          "pack_page_us": 500.7359981536865,
+          "write_amortized_us": 61.25600077211857,
+          "max_abs_err": 0.0
+        }
+      },
+      "mistral": {
+        "1": {
+          "append_us": 48.128001391887665,
+          "pack_page_us": 136.19199395179749,
+          "write_amortized_us": 49.19200134463608,
+          "max_abs_err": 0.0
+        },
+        "4": {
+          "append_us": 50.175998359918594,
+          "pack_page_us": 220.15999257564545,
+          "write_amortized_us": 51.895998301915824,
+          "max_abs_err": 0.0
+        },
+        "16": {
+          "append_us": 57.34400078654289,
+          "pack_page_us": 500.7359981536865,
+          "write_amortized_us": 61.25600077211857,
+          "max_abs_err": 0.0
+        }
+      },
+      "qwen3": {
+        "1": {
+          "append_us": 53.247999399900436,
+          "pack_page_us": 150.52799880504608,
+          "write_amortized_us": 54.42399939056486,
+          "max_abs_err": 0.0
+        },
+        "4": {
+          "append_us": 54.27199974656105,
+          "pack_page_us": 246.7840015888214,
+          "write_amortized_us": 56.19999975897372,
+          "max_abs_err": 0.0
+        },
+        "16": {
+          "append_us": 63.48799914121628,
+          "pack_page_us": 559.1040253639221,
+          "write_amortized_us": 67.85599933937192,
+          "max_abs_err": 0.0
+        }
+      }
+    }
+  },
+  "a800_sxm4_80gb_sm80": {
+    "peak_bandwidth_GB_s": 2039.04,
+    "l2_cache_MiB": 40,
+    "cell_count": 27,
+    "cells": {
+      "llama/16384/1": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 446693376,
+          "Shared_PA": 446693376,
+          "BF16_Dense": 2147483648
+        },
+        "peak_bytes": 23224975360,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0023078930330003,
+          "Dense_over_Unconstrained": 1.0038180041210467,
+          "Dense_over_Shared_PA": 1.0061347086991579
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 14.375935554504395,
+            "boundary_median_ms": 14.375935554504395,
+            "boundary_delta_ms": 0.0,
+            "amortized_ms": 14.37804795925816,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 14.288895606994629,
+            "boundary_median_ms": 14.478336334228516,
+            "boundary_delta_ms": 0.18944072723388672,
+            "amortized_ms": 14.290380636850992,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 14.319616317749023,
+            "boundary_median_ms": 14.509568214416504,
+            "boundary_delta_ms": 0.18995189666748047,
+            "amortized_ms": 14.323361306761702,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 1.7755820114786427,
+            "kv_bytes_mean_per_step": 2130771968.0,
+            "effective_GB_s": 1200.0414254172172,
+            "peak_pct": 58.85441027058446
+          },
+          "Shared_PA": {
+            "attention_ms": 1.621456002894168,
+            "kv_bytes_mean_per_step": 433651712.0,
+            "effective_GB_s": 267.44587039424243,
+            "peak_pct": 13.116521353322337
+          },
+          "Unconstrained": {
+            "attention_ms": 1.6403986458511401,
+            "kv_bytes_mean_per_step": 433651712.0,
+            "effective_GB_s": 264.3575164468602,
+            "peak_pct": 12.96505720681021
+          }
+        }
+      },
+      "llama/16384/16": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 7147094016,
+          "Shared_PA": 7147094016,
+          "BF16_Dense": 34359738368
+        },
+        "peak_bytes": 66864611328,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.019521347939559,
+          "Dense_over_Unconstrained": 0.9826695966007086,
+          "Dense_over_Shared_PA": 1.0018526317055771
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 34.61324691772461,
+            "boundary_median_ms": 34.69055938720703,
+            "boundary_delta_ms": 0.07731246948242188,
+            "amortized_ms": 34.61668198059002,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 34.546688079833984,
+            "boundary_median_ms": 35.13907241821289,
+            "boundary_delta_ms": 0.5923843383789062,
+            "amortized_ms": 34.552668611208595,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 35.231231689453125,
+            "boundary_median_ms": 35.80825614929199,
+            "boundary_delta_ms": 0.5770244598388672,
+            "amortized_ms": 35.22718327740828,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 20.559782003362972,
+            "kv_bytes_mean_per_step": 34092351488.0,
+            "effective_GB_s": 1658.2058838183937,
+            "peak_pct": 81.32446708280499
+          },
+          "Shared_PA": {
+            "attention_ms": 20.30553600812952,
+            "kv_bytes_mean_per_step": 6938427392.0,
+            "effective_GB_s": 341.70126753719444,
+            "peak_pct": 16.758276975831016
+          },
+          "Unconstrained": {
+            "attention_ms": 21.016129324833553,
+            "kv_bytes_mean_per_step": 6938427392.0,
+            "effective_GB_s": 330.1477300961057,
+            "peak_pct": 16.191649342624117
+          }
+        }
+      },
+      "llama/16384/32": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 14294188032,
+          "Shared_PA": 14294188032,
+          "BF16_Dense": 68719476736
+        },
+        "peak_bytes": 46933278720,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0137920741720063
+        },
+        "e2e_summary": {
+          "Unconstrained": {
+            "normal_median_ms": 55.26118469238281,
+            "boundary_median_ms": 56.2237434387207,
+            "boundary_delta_ms": 0.9625587463378906,
+            "amortized_ms": 55.26026498153806,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 54.496768951416016,
+            "boundary_median_ms": 55.46393585205078,
+            "boundary_delta_ms": 0.9671669006347656,
+            "amortized_ms": 54.50847998261452,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "Unconstrained": {
+            "attention_ms": 40.15478599816561,
+            "kv_bytes_mean_per_step": 13876854784.0,
+            "effective_GB_s": 345.58408017997994,
+            "peak_pct": 16.948704275624323
+          },
+          "Shared_PA": {
+            "attention_ms": 39.419404942542315,
+            "kv_bytes_mean_per_step": 13876854784.0,
+            "effective_GB_s": 352.03105689258604,
+            "peak_pct": 17.264887537645222
+          }
+        }
+      },
+      "llama/16384/4": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 1786773504,
+          "Shared_PA": 1786773504,
+          "BF16_Dense": 8589934592
+        },
+        "peak_bytes": 30183325696,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0076018948154897,
+          "Dense_over_Unconstrained": 0.98115041117587,
+          "Dense_over_Shared_PA": 0.9886090133998034
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 18.678783416748047,
+            "boundary_median_ms": 18.695167541503906,
+            "boundary_delta_ms": 0.016384124755859375,
+            "amortized_ms": 18.679012661178906,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 18.891775131225586,
+            "boundary_median_ms": 19.165184020996094,
+            "boundary_delta_ms": 0.2734088897705078,
+            "amortized_ms": 18.894236657768488,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 19.04435157775879,
+            "boundary_median_ms": 19.314176559448242,
+            "boundary_delta_ms": 0.2698249816894531,
+            "amortized_ms": 19.037868657459814,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 5.543534670335551,
+            "kv_bytes_mean_per_step": 8523087872.0,
+            "effective_GB_s": 1537.4825592069574,
+            "peak_pct": 75.40375474286205
+          },
+          "Shared_PA": {
+            "attention_ms": 5.584898639780779,
+            "kv_bytes_mean_per_step": 1734606848.0,
+            "effective_GB_s": 310.58877875500485,
+            "peak_pct": 15.23240700122633
+          },
+          "Unconstrained": {
+            "attention_ms": 5.741731326716642,
+            "kv_bytes_mean_per_step": 1734606848.0,
+            "effective_GB_s": 302.1051925451063,
+            "peak_pct": 14.816340978180792
+          }
+        }
+      },
+      "llama/4096/1": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 144703488,
+          "Shared_PA": 144703488,
+          "BF16_Dense": 536870912
+        },
+        "peak_bytes": 19229900800,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 0.9980088079035128,
+          "Dense_over_Unconstrained": 0.9915948548379017,
+          "Dense_over_Shared_PA": 0.9896203990000311
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 13.218815803527832,
+            "boundary_median_ms": 13.221888065338135,
+            "boundary_delta_ms": 0.0030722618103027344,
+            "amortized_ms": 13.218843949958682,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 13.3570556640625,
+            "boundary_median_ms": 13.549056053161621,
+            "boundary_delta_ms": 0.1920003890991211,
+            "amortized_ms": 13.35748935987552,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 13.329407691955566,
+            "boundary_median_ms": 13.521408081054688,
+            "boundary_delta_ms": 0.1920003890991211,
+            "amortized_ms": 13.330892032633225,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 0.5999573301911975,
+            "kv_bytes_mean_per_step": 520159232.0,
+            "effective_GB_s": 866.9937107597852,
+            "peak_pct": 42.52053510347157
+          },
+          "Shared_PA": {
+            "attention_ms": 0.6987053365058576,
+            "kv_bytes_mean_per_step": 131661824.0,
+            "effective_GB_s": 188.4368375636361,
+            "peak_pct": 9.241630091399513
+          },
+          "Unconstrained": {
+            "attention_ms": 0.7058373369509354,
+            "kv_bytes_mean_per_step": 131661824.0,
+            "effective_GB_s": 186.53281302566197,
+            "peak_pct": 9.148249780562136
+          }
+        }
+      },
+      "llama/4096/16": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 2315255808,
+          "Shared_PA": 2315255808,
+          "BF16_Dense": 8589934592
+        },
+        "peak_bytes": 31244484608,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.005866633556361,
+          "Dense_over_Unconstrained": 0.9842609054716669,
+          "Dense_over_Shared_PA": 0.9900352035279214
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 19.504127502441406,
+            "boundary_median_ms": 19.587072372436523,
+            "boundary_delta_ms": 0.08294486999511719,
+            "amortized_ms": 19.506163333853085,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 19.715584754943848,
+            "boundary_median_ms": 20.294143676757812,
+            "boundary_delta_ms": 0.5785589218139648,
+            "amortized_ms": 19.70249468336503,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 19.837952613830566,
+            "boundary_median_ms": 20.405248641967773,
+            "boundary_delta_ms": 0.567296028137207,
+            "amortized_ms": 19.818081999818485,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 5.456122667218248,
+            "kv_bytes_mean_per_step": 8322547712.0,
+            "effective_GB_s": 1525.3593475828452,
+            "peak_pct": 74.80918820906548
+          },
+          "Shared_PA": {
+            "attention_ms": 5.464995336097975,
+            "kv_bytes_mean_per_step": 2106589184.0,
+            "effective_GB_s": 385.4695300626023,
+            "peak_pct": 18.904832273791186
+          },
+          "Unconstrained": {
+            "attention_ms": 5.576832663267851,
+            "kv_bytes_mean_per_step": 2106589184.0,
+            "effective_GB_s": 377.73935694272814,
+            "peak_pct": 18.525716377769893
+          }
+        }
+      },
+      "llama/4096/4": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 578813952,
+          "Shared_PA": 578813952,
+          "BF16_Dense": 2147483648
+        },
+        "peak_bytes": 21570322432,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0017041565033544,
+          "Dense_over_Unconstrained": 0.998531912716595,
+          "Dense_over_Shared_PA": 1.000233567369458
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 14.880767822265625,
+            "boundary_median_ms": 14.892032146453857,
+            "boundary_delta_ms": 0.011264324188232422,
+            "amortized_ms": 14.880055343732238,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 14.874624252319336,
+            "boundary_median_ms": 15.15008020401001,
+            "boundary_delta_ms": 0.27545595169067383,
+            "amortized_ms": 14.87658065992097,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 14.899200439453125,
+            "boundary_median_ms": 15.176703929901123,
+            "boundary_delta_ms": 0.27750349044799805,
+            "amortized_ms": 14.901932681600252,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 1.698610665121426,
+            "kv_bytes_mean_per_step": 2080636928.0,
+            "effective_GB_s": 1224.9051361344564,
+            "peak_pct": 60.07381736804592
+          },
+          "Shared_PA": {
+            "attention_ms": 1.5730153305921704,
+            "kv_bytes_mean_per_step": 526647296.0,
+            "effective_GB_s": 334.8011209793745,
+            "peak_pct": 16.41986861105319
+          },
+          "Unconstrained": {
+            "attention_ms": 1.5957540141729016,
+            "kv_bytes_mean_per_step": 526647296.0,
+            "effective_GB_s": 330.03037518471643,
+            "peak_pct": 16.185893829559415
+          }
+        }
+      },
+      "mistral/16384/1": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 446693376,
+          "Shared_PA": 446693376,
+          "BF16_Dense": 2147483648
+        },
+        "peak_bytes": 21931032576,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0024911574790005,
+          "Dense_over_Unconstrained": 1.0038734943902718,
+          "Dense_over_Shared_PA": 1.0063743013537925
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 13.965312004089355,
+            "boundary_median_ms": 13.966847896575928,
+            "boundary_delta_ms": 0.0015358924865722656,
+            "amortized_ms": 13.965540000547966,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 13.875200271606445,
+            "boundary_median_ms": 14.062591552734375,
+            "boundary_delta_ms": 0.1873912811279297,
+            "amortized_ms": 13.877083289747437,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 13.910016059875488,
+            "boundary_median_ms": 14.095871925354004,
+            "boundary_delta_ms": 0.18585586547851562,
+            "amortized_ms": 13.911653289571404,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 1.7782806619846572,
+            "kv_bytes_mean_per_step": 2130771968.0,
+            "effective_GB_s": 1198.220288591534,
+            "peak_pct": 58.765095075602446
+          },
+          "Shared_PA": {
+            "attention_ms": 1.6184820225462317,
+            "kv_bytes_mean_per_step": 433651712.0,
+            "effective_GB_s": 267.937305425098,
+            "peak_pct": 13.140623120406964
+          },
+          "Unconstrained": {
+            "attention_ms": 1.640133972512558,
+            "kv_bytes_mean_per_step": 433651712.0,
+            "effective_GB_s": 264.4001766122064,
+            "peak_pct": 12.967149416979224
+          }
+        }
+      },
+      "mistral/16384/16": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 7147094016,
+          "Shared_PA": 7147094016,
+          "BF16_Dense": 34359738368
+        },
+        "peak_bytes": 65581154304,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0155245874438121,
+          "Dense_over_Unconstrained": 0.9870105004406455,
+          "Dense_over_Shared_PA": 1.002333431262697
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 34.1657600402832,
+            "boundary_median_ms": 34.232831954956055,
+            "boundary_delta_ms": 0.06707191467285156,
+            "amortized_ms": 34.16899870087703,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 34.08281707763672,
+            "boundary_median_ms": 34.67366409301758,
+            "boundary_delta_ms": 0.5908470153808594,
+            "amortized_ms": 34.08945330480734,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 34.62451171875,
+            "boundary_median_ms": 35.204607009887695,
+            "boundary_delta_ms": 0.5800952911376953,
+            "amortized_ms": 34.618678003549576,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 20.55475067347288,
+            "kv_bytes_mean_per_step": 34092351488.0,
+            "effective_GB_s": 1658.611774454564,
+            "peak_pct": 81.3443734406358
+          },
+          "Shared_PA": {
+            "attention_ms": 20.294430656979483,
+            "kv_bytes_mean_per_step": 6938427392.0,
+            "effective_GB_s": 341.88825048973706,
+            "peak_pct": 16.76744730209598
+          },
+          "Unconstrained": {
+            "attention_ms": 20.871014018853504,
+            "kv_bytes_mean_per_step": 6938427392.0,
+            "effective_GB_s": 332.4432337466824,
+            "peak_pct": 16.304229217591093
+          }
+        }
+      },
+      "mistral/16384/4": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 1786773504,
+          "Shared_PA": 1786773504,
+          "BF16_Dense": 8589934592
+        },
+        "peak_bytes": 28893577216,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0075605586779968,
+          "Dense_over_Unconstrained": 0.9799567139532276,
+          "Dense_over_Shared_PA": 0.9873657341909678
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 18.22412872314453,
+            "boundary_median_ms": 18.240511894226074,
+            "boundary_delta_ms": 0.01638317108154297,
+            "amortized_ms": 18.22818664337198,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 18.45145606994629,
+            "boundary_median_ms": 18.728447914123535,
+            "boundary_delta_ms": 0.2769918441772461,
+            "amortized_ms": 18.461433298885822,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 18.60147190093994,
+            "boundary_median_ms": 18.869759559631348,
+            "boundary_delta_ms": 0.26828765869140625,
+            "amortized_ms": 18.60101204862197,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 5.535906674650808,
+            "kv_bytes_mean_per_step": 8523087872.0,
+            "effective_GB_s": 1539.6010758323732,
+            "peak_pct": 75.5076545283165
+          },
+          "Shared_PA": {
+            "attention_ms": 5.584481967613101,
+            "kv_bytes_mean_per_step": 1734606848.0,
+            "effective_GB_s": 310.6119525606418,
+            "peak_pct": 15.233543529212445
+          },
+          "Unconstrained": {
+            "attention_ms": 5.74120865141352,
+            "kv_bytes_mean_per_step": 1734606848.0,
+            "effective_GB_s": 302.13269597385727,
+            "peak_pct": 14.817689846682553
+          }
+        }
+      },
+      "mistral/4096/1": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 144703488,
+          "Shared_PA": 144703488,
+          "BF16_Dense": 536870912
+        },
+        "peak_bytes": 17942249472,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 0.9979511754095161,
+          "Dense_over_Unconstrained": 0.9914576462071722,
+          "Dense_over_Shared_PA": 0.9894263234011996
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 12.809215545654297,
+            "boundary_median_ms": 12.812288284301758,
+            "boundary_delta_ms": 0.0030727386474609375,
+            "amortized_ms": 12.810036646823088,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 12.946432113647461,
+            "boundary_median_ms": 13.137920379638672,
+            "boundary_delta_ms": 0.19148826599121094,
+            "amortized_ms": 12.946933332830667,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 12.918784141540527,
+            "boundary_median_ms": 13.111295700073242,
+            "boundary_delta_ms": 0.19251155853271484,
+            "amortized_ms": 12.920407337447008,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 0.5984546617449572,
+            "kv_bytes_mean_per_step": 520159232.0,
+            "effective_GB_s": 869.1706577793786,
+            "peak_pct": 42.627300528660065
+          },
+          "Shared_PA": {
+            "attention_ms": 0.6946433345632007,
+            "kv_bytes_mean_per_step": 131661824.0,
+            "effective_GB_s": 189.5387423285223,
+            "peak_pct": 9.29567152175195
+          },
+          "Unconstrained": {
+            "attention_ms": 0.7036800033335263,
+            "kv_bytes_mean_per_step": 131661824.0,
+            "effective_GB_s": 187.10468306088225,
+            "peak_pct": 9.176296373755871
+          }
+        }
+      },
+      "mistral/4096/16": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 2315255808,
+          "Shared_PA": 2315255808,
+          "BF16_Dense": 8589934592
+        },
+        "peak_bytes": 29927473152,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0081979432341444,
+          "Dense_over_Unconstrained": 0.9811592293038742,
+          "Dense_over_Shared_PA": 0.9892027169693641
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 19.03104019165039,
+            "boundary_median_ms": 19.1144962310791,
+            "boundary_delta_ms": 0.08345603942871094,
+            "amortized_ms": 19.032042659819126,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 19.287551879882812,
+            "boundary_median_ms": 19.826176643371582,
+            "boundary_delta_ms": 0.5386247634887695,
+            "amortized_ms": 19.23978001003464,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 19.44115161895752,
+            "boundary_median_ms": 19.985407829284668,
+            "boundary_delta_ms": 0.5442562103271484,
+            "amortized_ms": 19.39750663439433,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 5.453498000279069,
+            "kv_bytes_mean_per_step": 8322547712.0,
+            "effective_GB_s": 1526.0934746054945,
+            "peak_pct": 74.84519247697374
+          },
+          "Shared_PA": {
+            "attention_ms": 5.461193327791989,
+            "kv_bytes_mean_per_step": 2106589184.0,
+            "effective_GB_s": 385.7378886917584,
+            "peak_pct": 18.91799356016471
+          },
+          "Unconstrained": {
+            "attention_ms": 5.565791347374518,
+            "kv_bytes_mean_per_step": 2106589184.0,
+            "effective_GB_s": 378.4887094256085,
+            "peak_pct": 18.56246735780326
+          }
+        }
+      },
+      "mistral/4096/4": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 578813952,
+          "Shared_PA": 578813952,
+          "BF16_Dense": 2147483648
+        },
+        "peak_bytes": 20259602432,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0017876971210795,
+          "Dense_over_Unconstrained": 0.999639359776087,
+          "Dense_over_Shared_PA": 1.0014264121816765
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 14.436351776123047,
+            "boundary_median_ms": 14.449151992797852,
+            "boundary_delta_ms": 0.012800216674804688,
+            "amortized_ms": 14.437626663595438,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 14.414848327636719,
+            "boundary_median_ms": 14.695423603057861,
+            "boundary_delta_ms": 0.2805752754211426,
+            "amortized_ms": 14.417061990747849,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 14.440447807312012,
+            "boundary_median_ms": 14.713344097137451,
+            "boundary_delta_ms": 0.27289628982543945,
+            "amortized_ms": 14.442835330963135,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 1.6938426666116964,
+            "kv_bytes_mean_per_step": 2080636928.0,
+            "effective_GB_s": 1228.353122171632,
+            "peak_pct": 60.242919184484165
+          },
+          "Shared_PA": {
+            "attention_ms": 1.5695673244384427,
+            "kv_bytes_mean_per_step": 526647296.0,
+            "effective_GB_s": 335.53660795558613,
+            "peak_pct": 16.455939576046404
+          },
+          "Unconstrained": {
+            "attention_ms": 1.595790669710065,
+            "kv_bytes_mean_per_step": 526647296.0,
+            "effective_GB_s": 330.0227943403662,
+            "peak_pct": 16.185522037291136
+          }
+        }
+      },
+      "qwen/16384/1": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 195428352,
+          "Shared_PA": 195428352,
+          "BF16_Dense": 939524096
+        },
+        "peak_bytes": 21274624000,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0007792939420537,
+          "Dense_over_Unconstrained": 0.9920191599433433,
+          "Dense_over_Shared_PA": 0.9927922344650884
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 12.902400016784668,
+            "boundary_median_ms": 12.90342378616333,
+            "boundary_delta_ms": 0.0010237693786621094,
+            "amortized_ms": 12.902685273438692,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 12.994560241699219,
+            "boundary_median_ms": 13.159423828125,
+            "boundary_delta_ms": 0.16486358642578125,
+            "amortized_ms": 12.99635998904705,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 13.004799842834473,
+            "boundary_median_ms": 13.16096019744873,
+            "boundary_delta_ms": 0.1561603546142578,
+            "amortized_ms": 13.006487973655263,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 0.9239706671020637,
+            "kv_bytes_mean_per_step": 932212736.0,
+            "effective_GB_s": 1008.9202711637878,
+            "peak_pct": 49.48113149405531
+          },
+          "Shared_PA": {
+            "attention_ms": 0.9490946700097993,
+            "kv_bytes_mean_per_step": 189722624.0,
+            "effective_GB_s": 199.89852434640807,
+            "peak_pct": 9.803753033173521
+          },
+          "Unconstrained": {
+            "attention_ms": 0.9635720041502888,
+            "kv_bytes_mean_per_step": 189722624.0,
+            "effective_GB_s": 196.89511856179757,
+            "peak_pct": 9.65645505452661
+          }
+        }
+      },
+      "qwen/16384/16": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 3126853632,
+          "Shared_PA": 3126853632,
+          "BF16_Dense": 15032385536
+        },
+        "peak_bytes": 38834077696,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0115965985941469,
+          "Dense_over_Unconstrained": 0.9729366475139607,
+          "Dense_over_Shared_PA": 0.9842194032727151
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 22.89151954650879,
+            "boundary_median_ms": 22.930944442749023,
+            "boundary_delta_ms": 0.039424896240234375,
+            "amortized_ms": 22.89835196485122,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 23.262208938598633,
+            "boundary_median_ms": 23.60678482055664,
+            "boundary_delta_ms": 0.3445758819580078,
+            "amortized_ms": 23.265495364864666,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 23.5284481048584,
+            "boundary_median_ms": 23.867904663085938,
+            "boundary_delta_ms": 0.33945655822753906,
+            "amortized_ms": 23.535295975704987,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 9.309622668350736,
+            "kv_bytes_mean_per_step": 14915403776.0,
+            "effective_GB_s": 1602.1491211138816,
+            "peak_pct": 78.57523889719872
+          },
+          "Shared_PA": {
+            "attention_ms": 9.314711993560195,
+            "kv_bytes_mean_per_step": 3035561984.0,
+            "effective_GB_s": 325.88897929411684,
+            "peak_pct": 15.982784663762473
+          },
+          "Unconstrained": {
+            "attention_ms": 9.563996683806181,
+            "kv_bytes_mean_per_step": 3035561984.0,
+            "effective_GB_s": 317.3947131474682,
+            "peak_pct": 15.56619485764925
+          }
+        }
+      },
+      "qwen/16384/4": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 781713408,
+          "Shared_PA": 781713408,
+          "BF16_Dense": 3758096384
+        },
+        "peak_bytes": 22711173120,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0032932037878195,
+          "Dense_over_Unconstrained": 0.9912871936707571,
+          "Dense_over_Shared_PA": 0.9945517044117708
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 15.186944007873535,
+            "boundary_median_ms": 15.191551685333252,
+            "boundary_delta_ms": 0.004607677459716797,
+            "amortized_ms": 15.188239339118203,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 15.269887924194336,
+            "boundary_median_ms": 15.473663806915283,
+            "boundary_delta_ms": 0.20377588272094727,
+            "amortized_ms": 15.271442672858635,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 15.320063591003418,
+            "boundary_median_ms": 15.522815704345703,
+            "boundary_delta_ms": 0.20275211334228516,
+            "amortized_ms": 15.321734645714363,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 2.800279332945744,
+            "kv_bytes_mean_per_step": 3728850944.0,
+            "effective_GB_s": 1331.5996372681323,
+            "peak_pct": 65.30650501560237
+          },
+          "Shared_PA": {
+            "attention_ms": 2.7044546715915203,
+            "kv_bytes_mean_per_step": 758890496.0,
+            "effective_GB_s": 280.6075856887656,
+            "peak_pct": 13.762019896457362
+          },
+          "Unconstrained": {
+            "attention_ms": 2.7513133037524917,
+            "kv_bytes_mean_per_step": 758890496.0,
+            "effective_GB_s": 275.82845434758593,
+            "peak_pct": 13.527633857164588
+          }
+        }
+      },
+      "qwen/4096/1": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 63307776,
+          "Shared_PA": 63307776,
+          "BF16_Dense": 234881024
+        },
+        "peak_bytes": 18242142208,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0011110433172419,
+          "Dense_over_Unconstrained": 0.9967117345089549,
+          "Dense_over_Shared_PA": 0.9978191244207977
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 12.384256362915039,
+            "boundary_median_ms": 12.386816024780273,
+            "boundary_delta_ms": 0.002559661865234375,
+            "amortized_ms": 12.384748669341207,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 12.409855842590332,
+            "boundary_median_ms": 12.569087982177734,
+            "boundary_delta_ms": 0.15923213958740234,
+            "amortized_ms": 12.411817298581203,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 12.424192428588867,
+            "boundary_median_ms": 12.583936214447021,
+            "boundary_delta_ms": 0.1597437858581543,
+            "amortized_ms": 12.42560736524562,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 0.39030533607971546,
+            "kv_bytes_mean_per_step": 227569664.0,
+            "effective_GB_s": 583.0554772469764,
+            "peak_pct": 28.59516808469722
+          },
+          "Shared_PA": {
+            "attention_ms": 0.4227379981117944,
+            "kv_bytes_mean_per_step": 57602048.0,
+            "effective_GB_s": 136.25945208920385,
+            "peak_pct": 6.682660720412155
+          },
+          "Unconstrained": {
+            "attention_ms": 0.43167533572219935,
+            "kv_bytes_mean_per_step": 57602048.0,
+            "effective_GB_s": 133.43835802810207,
+            "peak_pct": 6.5443039739137845
+          }
+        }
+      },
+      "qwen/4096/16": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 1012924416,
+          "Shared_PA": 1012924416,
+          "BF16_Dense": 3758096384
+        },
+        "peak_bytes": 23292084224,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0060396501593207,
+          "Dense_over_Unconstrained": 0.986368316556119,
+          "Dense_over_Shared_PA": 0.992325636116356
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 16.425983428955078,
+            "boundary_median_ms": 16.443903923034668,
+            "boundary_delta_ms": 0.017920494079589844,
+            "amortized_ms": 16.428762638320524,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 16.563199996948242,
+            "boundary_median_ms": 16.9036808013916,
+            "boundary_delta_ms": 0.3404808044433594,
+            "amortized_ms": 16.555818010121584,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 16.665599822998047,
+            "boundary_median_ms": 16.992255210876465,
+            "boundary_delta_ms": 0.32665538787841797,
+            "amortized_ms": 16.6558093590041,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 2.6531340004876256,
+            "kv_bytes_mean_per_step": 3641114624.0,
+            "effective_GB_s": 1372.382481748299,
+            "peak_pct": 67.30664451928882
+          },
+          "Shared_PA": {
+            "attention_ms": 2.6129606499647102,
+            "kv_bytes_mean_per_step": 921632768.0,
+            "effective_GB_s": 352.7159002614323,
+            "peak_pct": 17.29847475534244
+          },
+          "Unconstrained": {
+            "attention_ms": 2.663142008551707,
+            "kv_bytes_mean_per_step": 921632768.0,
+            "effective_GB_s": 346.0697045221446,
+            "peak_pct": 16.972521065333233
+          }
+        }
+      },
+      "qwen/4096/4": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 253231104,
+          "Shared_PA": 253231104,
+          "BF16_Dense": 939524096
+        },
+        "peak_bytes": 18858704896,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0049972902751483,
+          "Dense_over_Unconstrained": 0.9907989367420224,
+          "Dense_over_Shared_PA": 0.9957502466332305
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 13.351936340332031,
+            "boundary_median_ms": 13.350911617279053,
+            "boundary_delta_ms": -0.0010247230529785156,
+            "amortized_ms": 13.352421988422671,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 13.407232284545898,
+            "boundary_median_ms": 13.608960151672363,
+            "boundary_delta_ms": 0.20172786712646484,
+            "amortized_ms": 13.40940866805613,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 13.47379207611084,
+            "boundary_median_ms": 13.676544189453125,
+            "boundary_delta_ms": 0.20275211334228516,
+            "amortized_ms": 13.476419375588497,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 0.8920706662659844,
+            "kv_bytes_mean_per_step": 910278656.0,
+            "effective_GB_s": 1020.4109275448214,
+            "peak_pct": 50.04467521063371
+          },
+          "Shared_PA": {
+            "attention_ms": 0.8851540028117597,
+            "kv_bytes_mean_per_step": 230408192.0,
+            "effective_GB_s": 260.3029430676364,
+            "peak_pct": 12.766206133773242
+          },
+          "Unconstrained": {
+            "attention_ms": 0.9064546624043336,
+            "kv_bytes_mean_per_step": 230408192.0,
+            "effective_GB_s": 254.18611824319132,
+            "peak_pct": 12.466214725021644
+          }
+        }
+      },
+      "qwen25_14b/16384/8": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 5360320512,
+          "Shared_PA": 5360320512,
+          "BF16_Dense": 25769803776
+        },
+        "peak_bytes": 68615733248,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0126743924981203,
+          "Dense_over_Unconstrained": 0.978828443149505,
+          "Dense_over_Shared_PA": 0.9912344990263059
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 39.092735290527344,
+            "boundary_median_ms": 39.15519905090332,
+            "boundary_delta_ms": 0.06246376037597656,
+            "amortized_ms": 39.09058534602324,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 39.430145263671875,
+            "boundary_median_ms": 40.012800216674805,
+            "boundary_delta_ms": 0.5826549530029297,
+            "amortized_ms": 39.43626395612955,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 39.9288330078125,
+            "boundary_median_ms": 40.514047622680664,
+            "boundary_delta_ms": 0.5852146148681641,
+            "amortized_ms": 39.93609464416901,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 15.765103337044517,
+            "kv_bytes_mean_per_step": 25569263616.0,
+            "effective_GB_s": 1621.8900104459112,
+            "peak_pct": 79.54340414153562
+          },
+          "Shared_PA": {
+            "attention_ms": 15.883881964410344,
+            "kv_bytes_mean_per_step": 5203820544.0,
+            "effective_GB_s": 327.6164199444289,
+            "peak_pct": 16.06750465642123
+          },
+          "Unconstrained": {
+            "attention_ms": 16.364979960024357,
+            "kv_bytes_mean_per_step": 5203820544.0,
+            "effective_GB_s": 317.98514612982484,
+            "peak_pct": 15.595151845503915
+          }
+        }
+      },
+      "qwen3/16384/1": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 502530048,
+          "Shared_PA": 502530048,
+          "BF16_Dense": 2415919104
+        },
+        "peak_bytes": 23902355456,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.001731421065062,
+          "Dense_over_Unconstrained": 1.0044647778339237,
+          "Dense_over_Shared_PA": 1.0062039293093783
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 16.267263412475586,
+            "boundary_median_ms": 16.270336151123047,
+            "boundary_delta_ms": 0.0030727386474609375,
+            "amortized_ms": 16.267372008413076,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 16.16486358642578,
+            "boundary_median_ms": 16.375296592712402,
+            "boundary_delta_ms": 0.2104330062866211,
+            "amortized_ms": 16.167072632660467,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 16.19353675842285,
+            "boundary_median_ms": 16.40550422668457,
+            "boundary_delta_ms": 0.21196746826171875,
+            "amortized_ms": 16.195064642777044,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 1.9981739943226178,
+            "kv_bytes_mean_per_step": 2397118464.0,
+            "effective_GB_s": 1199.6545199821924,
+            "peak_pct": 58.83543501629193
+          },
+          "Shared_PA": {
+            "attention_ms": 1.8159799994900823,
+            "kv_bytes_mean_per_step": 487858176.0,
+            "effective_GB_s": 268.6473287905087,
+            "peak_pct": 13.175445257013669
+          },
+          "Unconstrained": {
+            "attention_ms": 1.8398606683282803,
+            "kv_bytes_mean_per_step": 487858176.0,
+            "effective_GB_s": 265.1603919786349,
+            "peak_pct": 13.004433152458798
+          }
+        }
+      },
+      "qwen3/16384/16": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 8040480768,
+          "Shared_PA": 8040480768,
+          "BF16_Dense": 38654705664
+        },
+        "peak_bytes": 73458057216,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0093089093939553,
+          "Dense_over_Unconstrained": 0.9982229954127992,
+          "Dense_over_Shared_PA": 1.00751536283206
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 38.51673698425293,
+            "boundary_median_ms": 38.60428810119629,
+            "boundary_delta_ms": 0.08755111694335938,
+            "amortized_ms": 38.522187319894634,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 38.2479362487793,
+            "boundary_median_ms": 38.893056869506836,
+            "boundary_delta_ms": 0.6451206207275391,
+            "amortized_ms": 38.234838634729385,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 38.59404754638672,
+            "boundary_median_ms": 39.24838447570801,
+            "boundary_delta_ms": 0.6543369293212891,
+            "amortized_ms": 38.59076328327259,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 23.223792693267267,
+            "kv_bytes_mean_per_step": 38353895424.0,
+            "effective_GB_s": 1651.4914652643731,
+            "peak_pct": 80.99516749702664
+          },
+          "Shared_PA": {
+            "attention_ms": 22.864233306298654,
+            "kv_bytes_mean_per_step": 7805730816.0,
+            "effective_GB_s": 341.3948200856432,
+            "peak_pct": 16.743247674626932
+          },
+          "Unconstrained": {
+            "attention_ms": 23.222262671838205,
+            "kv_bytes_mean_per_step": 7805730816.0,
+            "effective_GB_s": 336.13136352410925,
+            "peak_pct": 16.485108559299128
+          }
+        }
+      },
+      "qwen3/16384/32": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 16080961536,
+          "Shared_PA": 16080961536,
+          "BF16_Dense": 77309411328
+        },
+        "peak_bytes": 51033210880,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.007498290455708
+        },
+        "e2e_summary": {
+          "Unconstrained": {
+            "normal_median_ms": 60.68889617919922,
+            "boundary_median_ms": 61.758975982666016,
+            "boundary_delta_ms": 1.0700798034667969,
+            "amortized_ms": 60.662136022001505,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 60.212223052978516,
+            "boundary_median_ms": 61.3125114440918,
+            "boundary_delta_ms": 1.1002883911132812,
+            "amortized_ms": 60.21065901219845,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "Unconstrained": {
+            "attention_ms": 44.615165032446384,
+            "kv_bytes_mean_per_step": 15611461632.0,
+            "effective_GB_s": 349.91379322807757,
+            "peak_pct": 17.16104920196555
+          },
+          "Shared_PA": {
+            "attention_ms": 44.17493699491024,
+            "kv_bytes_mean_per_step": 15611461632.0,
+            "effective_GB_s": 353.40088054452065,
+            "peak_pct": 17.332068687813663
+          }
+        }
+      },
+      "qwen3/16384/4": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 2010120192,
+          "Shared_PA": 2010120192,
+          "BF16_Dense": 9663676416
+        },
+        "peak_bytes": 32175620096,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0069957911855398,
+          "Dense_over_Unconstrained": 0.9851154539567929,
+          "Dense_over_Shared_PA": 0.9920071159663228
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 20.590591430664062,
+            "boundary_median_ms": 20.610559463500977,
+            "boundary_delta_ms": 0.019968032836914062,
+            "amortized_ms": 20.59246664866805,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 20.755456924438477,
+            "boundary_median_ms": 21.06419277191162,
+            "boundary_delta_ms": 0.30873584747314453,
+            "amortized_ms": 20.75838602085908,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 20.908031463623047,
+            "boundary_median_ms": 21.207039833068848,
+            "boundary_delta_ms": 0.2990083694458008,
+            "amortized_ms": 20.90360735480984,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 6.2426333365341025,
+            "kv_bytes_mean_per_step": 9588473856.0,
+            "effective_GB_s": 1535.9662083442981,
+            "peak_pct": 75.32938736362424
+          },
+          "Shared_PA": {
+            "attention_ms": 6.280308682471514,
+            "kv_bytes_mean_per_step": 1951432704.0,
+            "effective_GB_s": 310.7224186999747,
+            "peak_pct": 15.238961191759426
+          },
+          "Unconstrained": {
+            "attention_ms": 6.4505306690310436,
+            "kv_bytes_mean_per_step": 1951432704.0,
+            "effective_GB_s": 302.5228162031406,
+            "peak_pct": 14.836822766215821
+          }
+        }
+      },
+      "qwen3/4096/1": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 162791424,
+          "Shared_PA": 162791424,
+          "BF16_Dense": 603979776
+        },
+        "peak_bytes": 19802423296,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 0.998035639468107,
+          "Dense_over_Unconstrained": 0.9916167041832383,
+          "Dense_over_Shared_PA": 0.989668811466775
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 14.964735984802246,
+            "boundary_median_ms": 14.967296123504639,
+            "boundary_delta_ms": 0.002560138702392578,
+            "amortized_ms": 14.96524065049986,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 15.120384216308594,
+            "boundary_median_ms": 15.33184003829956,
+            "boundary_delta_ms": 0.2114558219909668,
+            "amortized_ms": 15.12146333915492,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 15.09068775177002,
+            "boundary_median_ms": 15.304192066192627,
+            "boundary_delta_ms": 0.21350431442260742,
+            "amortized_ms": 15.091759333387017,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 0.6730380048975348,
+            "kv_bytes_mean_per_step": 585179136.0,
+            "effective_GB_s": 869.4592753184708,
+            "peak_pct": 42.64145538589852
+          },
+          "Shared_PA": {
+            "attention_ms": 0.7833339984839162,
+            "kv_bytes_mean_per_step": 148119552.0,
+            "effective_GB_s": 189.08862922670818,
+            "peak_pct": 9.273596332844933
+          },
+          "Unconstrained": {
+            "attention_ms": 0.7957760005956516,
+            "kv_bytes_mean_per_step": 148119552.0,
+            "effective_GB_s": 186.13221797230634,
+            "peak_pct": 9.128603137435329
+          }
+        }
+      },
+      "qwen3/4096/16": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 2604662784,
+          "Shared_PA": 2604662784,
+          "BF16_Dense": 9663676416
+        },
+        "peak_bytes": 33404551168,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0080633080867687,
+          "Dense_over_Unconstrained": 0.9860467572883639,
+          "Dense_over_Shared_PA": 0.9939975560803392
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 21.403648376464844,
+            "boundary_median_ms": 21.50041675567627,
+            "boundary_delta_ms": 0.09676837921142578,
+            "amortized_ms": 21.404751983781654,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 21.56390380859375,
+            "boundary_median_ms": 22.194687843322754,
+            "boundary_delta_ms": 0.6307840347290039,
+            "amortized_ms": 21.534008663147688,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 21.75487995147705,
+            "boundary_median_ms": 22.36723232269287,
+            "boundary_delta_ms": 0.6123523712158203,
+            "amortized_ms": 21.707644009341795,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 6.135561331485708,
+            "kv_bytes_mean_per_step": 9362866176.0,
+            "effective_GB_s": 1525.9999322234482,
+            "peak_pct": 74.8406048172363
+          },
+          "Shared_PA": {
+            "attention_ms": 6.13926868699491,
+            "kv_bytes_mean_per_step": 2369912832.0,
+            "effective_GB_s": 386.0252666608799,
+            "peak_pct": 18.9320876243688
+          },
+          "Unconstrained": {
+            "attention_ms": 6.233850015016894,
+            "kv_bytes_mean_per_step": 2369912832.0,
+            "effective_GB_s": 380.16840737121544,
+            "peak_pct": 18.64484587401743
+          }
+        }
+      },
+      "qwen3/4096/4": {
+        "resident": [
+          "Unconstrained",
+          "Shared_PA",
+          "BF16_Dense"
+        ],
+        "residency_status": "within_cap",
+        "cache_bytes": {
+          "Unconstrained": 651165696,
+          "Shared_PA": 651165696,
+          "BF16_Dense": 2415919104
+        },
+        "peak_bytes": 22470000640,
+        "e2e_ratio_of_totals": {
+          "Unconstrained_over_Shared_PA": 1.0017585450563657,
+          "Dense_over_Unconstrained": 1.0049742854838921,
+          "Dense_over_Shared_PA": 1.0067415780454045
+        },
+        "e2e_summary": {
+          "BF16_Dense": {
+            "normal_median_ms": 16.313343048095703,
+            "boundary_median_ms": 16.333824157714844,
+            "boundary_delta_ms": 0.020481109619140625,
+            "amortized_ms": 16.31584332262476,
+            "clock_mean_MHz": 1410.0
+          },
+          "Shared_PA": {
+            "normal_median_ms": 16.20377540588379,
+            "boundary_median_ms": 16.516608238220215,
+            "boundary_delta_ms": 0.3128328323364258,
+            "amortized_ms": 16.206585362553596,
+            "clock_mean_MHz": 1410.0
+          },
+          "Unconstrained": {
+            "normal_median_ms": 16.23244857788086,
+            "boundary_median_ms": 16.545791625976562,
+            "boundary_delta_ms": 0.3133430480957031,
+            "amortized_ms": 16.235085373123486,
+            "clock_mean_MHz": 1410.0
+          }
+        },
+        "attention_clear_128MiB": {
+          "BF16_Dense": {
+            "attention_ms": 1.904966666052739,
+            "kv_bytes_mean_per_step": 2340716544.0,
+            "effective_GB_s": 1228.7440960057183,
+            "peak_pct": 60.26209396791164
+          },
+          "Shared_PA": {
+            "attention_ms": 1.7605473295940708,
+            "kv_bytes_mean_per_step": 592478208.0,
+            "effective_GB_s": 336.53069022382243,
+            "peak_pct": 16.504692997735283
+          },
+          "Unconstrained": {
+            "attention_ms": 1.7887866640618693,
+            "kv_bytes_mean_per_step": 592478208.0,
+            "effective_GB_s": 331.21792548175426,
+            "peak_pct": 16.24413562931605
+          }
+        }
+      }
+    },
+    "capacity_boundary": {
+      "qwen25_14b/16384/16": {
+        "timed": false,
+        "solo": {
+          "BF16_Dense": {
+            "status": "exceeds_experiment_cap",
+            "resident": [
+              "BF16_Dense"
+            ],
+            "cache_bytes": {
+              "Unconstrained": 10720641024,
+              "Shared_PA": 10720641024,
+              "BF16_Dense": 51539607552
+            },
+            "weight_bytes": 29540067328,
+            "physical_bytes": 85093777408,
+            "cap_bytes": 81604378624,
+            "device_used_before_caches_bytes": 30139023360,
+            "capture_reserve_bytes": 268435456,
+            "lower_bound_bytes": 81079674880,
+            "projected_bytes": 81994697216,
+            "solo_dense_projected_bytes": 81994697216,
+            "dual_projected_bytes": 51896371712,
+            "triple_shortfall_bytes": 21831600640,
+            "allocation_attempted": false,
+            "peak_bytes": null
+          },
+          "Unconstrained": {
+            "status": "fits",
+            "resident": [
+              "Unconstrained"
+            ],
+            "cache_bytes": {
+              "Unconstrained": 10720641024,
+              "Shared_PA": 10720641024,
+              "BF16_Dense": 51539607552
+            },
+            "weight_bytes": 29540067328,
+            "physical_bytes": 85093777408,
+            "cap_bytes": 81604378624,
+            "device_used_before_caches_bytes": 30139023360,
+            "capture_reserve_bytes": 268435456,
+            "lower_bound_bytes": 40260708352,
+            "projected_bytes": 41175730688,
+            "solo_dense_projected_bytes": 81994697216,
+            "dual_projected_bytes": 51896371712,
+            "triple_shortfall_bytes": 21831600640,
+            "allocation_attempted": true,
+            "peak_bytes": 41984000000,
+            "seal_count": 2,
+            "pack_max_abs_err": 0.0,
+            "residency": {
+              "status": "within_cap",
+              "resident": [
+                "Unconstrained"
+              ],
+              "cache_bytes": {
+                "Unconstrained": 10720641024,
+                "Shared_PA": 10720641024,
+                "BF16_Dense": 51539607552
+              },
+              "weight_bytes": 29540067328,
+              "physical_bytes": 85093777408,
+              "cap_bytes": 81604378624,
+              "device_used_before_caches_bytes": 30308892672,
+              "capture_reserve_bytes": 268435456,
+              "lower_bound_bytes": 40260708352,
+              "projected_bytes": 41345600000,
+              "solo_dense_projected_bytes": 82164566528,
+              "dual_projected_bytes": 52066241024,
+              "triple_shortfall_bytes": 22001469952,
+              "prefix_snapshots": "current_batch_only"
+            }
+          }
+        },
+        "dual_check": {
+          "Unconstrained": {
+            "seal_count": 2,
+            "pack_max_abs_err": 0.0
+          },
+          "Shared_PA": {
+            "seal_count": 2,
+            "pack_max_abs_err": 0.0
+          }
+        },
+        "capacity": {
+          "solo_dense_status": "exceeds_experiment_cap",
+          "solo_u_status": "fits",
+          "solo_dense_projected_bytes": 81994697216,
+          "solo_u_peak_bytes": 41984000000,
+          "dual_us_peak_bytes": 52836761600,
+          "triple_shortfall_bytes": 22001469952,
+          "compression_bpe": 3.0,
+          "same_quality_untying_savings": "historical_estimate"
+        },
+        "residency": {
+          "status": "within_cap",
+          "resident": [
+            "Unconstrained",
+            "Shared_PA"
+          ],
+          "cache_bytes": {
+            "Unconstrained": 10720641024,
+            "Shared_PA": 10720641024,
+            "BF16_Dense": 51539607552
+          },
+          "weight_bytes": 29540067328,
+          "physical_bytes": 85093777408,
+          "cap_bytes": 81604378624,
+          "device_used_before_caches_bytes": 30308892672,
+          "capture_reserve_bytes": 268435456,
+          "lower_bound_bytes": 50981349376,
+          "projected_bytes": 52066241024,
+          "solo_dense_projected_bytes": 82164566528,
+          "dual_projected_bytes": 52066241024,
+          "triple_shortfall_bytes": 22001469952,
+          "prefix_snapshots": "current_batch_only"
+        }
+      }
+    }
+  }
+}
