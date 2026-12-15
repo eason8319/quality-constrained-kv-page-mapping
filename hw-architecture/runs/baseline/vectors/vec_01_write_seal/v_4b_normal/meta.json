@@ -1,0 +1,14 @@
+{
+  "case": "v_4b_normal",
+  "bits": 4,
+  "axis": "token_V",
+  "in_beats": 512,
+  "code_beats": 128,
+  "meta_beats": 8,
+  "pack_unpack_max_abs_err": 0.0,
+  "sha256": {
+    "in": "26516a1c2597335423ae67f82d502148aee50c7d757b4dec25636d020b094e53",
+    "code": "9be1a5268b67af8dacf5af70c681a240f57b677afe287a8788ceab06fd34cca9",
+    "meta": "bd1472ea43db0137041b2502d6f64971f5be143a304219e5342b853ec371c3a0"
+  }
+}

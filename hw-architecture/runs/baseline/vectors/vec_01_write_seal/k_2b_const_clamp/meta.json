@@ -1,0 +1,14 @@
+{
+  "case": "k_2b_const_clamp",
+  "bits": 2,
+  "axis": "channel_K",
+  "in_beats": 512,
+  "code_beats": 64,
+  "meta_beats": 8,
+  "pack_unpack_max_abs_err": 0.0,
+  "sha256": {
+    "in": "b4381689eb382bb65730bb77c9aeed05949804ce5bf53180a531ddbb56710559",
+    "code": "ff554f49ad83add161d3f83b38468b53de0c0d9bcf989519d7a6e9f9c518811e",
+    "meta": "8819b2dc7aa54c762d88a067361fe778da69413d5b839270c7be6788ca16e6f0"
+  }
+}

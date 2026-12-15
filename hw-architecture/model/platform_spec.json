@@ -1,0 +1,119 @@
+{
+  "schema_version": "1.0",
+  "description": "Phase 2 hardware platform specification and baseline contract for Edge SoC Attention IP.",
+  "phase1_interface": {
+    "codec_script": "interface/kv_page_codec.py",
+    "workload_bundle": "interface/kv_workload_bundle.json",
+    "head_lut_profiles": "interface/head_lut_profiles.json",
+    "gpu_baseline_reference": "interface/gpu_baseline_reference.json",
+    "page_len": 128,
+    "head_dim": 128,
+    "window_bf16_pages": 1,
+    "sink_bf16_pages": 1,
+    "valid_configs": ["2g128", "4g128"],
+    "layout": "BF16_32b_SoA",
+    "budget_bpe": 3.0,
+    "offline_head_permutation": "pi_l"
+  },
+  "locked_platform": {
+    "target_scenario": {"value": "Edge SoC Attention IP", "status": "locked"},
+    "process_node": {"value": "TSMC 28nm HPC+", "status": "confirm_with_lib"},
+    "target_freq_mhz": {"value": 500.0, "clock_period_ns": 2.0, "status": "locked"},
+    "typical_power_corner": {"value": "TT 0.9V 25C", "status": "confirm_with_lib"},
+    "eda_toolchain": {"value": ["VCS", "DC", "PrimeTime", "PTPX"], "status": "locked"},
+    "compute_precision": {
+      "mul": "BF16",
+      "acc": "FP32",
+      "status": "locked_baseline"
+    },
+    "onchip_sram_budget_kib": {"value": 512, "bytes": 524288, "status": "locked"},
+    "kv_arbitration_baseline": {
+      "value": "shared_read_port_dual_fifo",
+      "status": "baseline"
+    }
+  },
+  "external_memory": {
+    "standard": {"value": "LPDDR5X-8533", "status": "locked"},
+    "channels": {"count": 2, "width_bits_per_channel": 16, "total_width_bits": 32, "status": "locked"},
+    "capacity_gb": {"value": 16, "status": "recommended"},
+    "data_rate_mtps": 8533.0,
+    "peak_bw_gb_s": 34.132,
+    "burst_length": 32,
+    "burst_bytes": 64,
+    "channel_interleave_bytes": 64,
+    "timing_model_params": {
+      "banks_per_channel": 16,
+      "bank_groups_per_channel": 4,
+      "row_buffer_bytes_per_channel": 2048,
+      "sustained_seq_efficiency_default": 0.80,
+      "sustained_seq_efficiency_sweep": [0.75, 0.80, 0.85, 0.9375],
+      "rw_turnaround_cycles_500mhz": 20,
+      "refresh_penalty_fraction": 0.035
+    },
+    "energy_pj_per_bit": {
+      "primary": 8.0,
+      "sensitivity_sweep": [4.0, 8.0, 12.0],
+      "status": "tentative_with_sensitivity",
+      "notes": "System-level effective access energy (DRAM core + I/O + PHY); applied uniformly to read and write bytes."
+    }
+  },
+  "onchip_bus_interface": {
+    "protocol": "AXI4_split_rw",
+    "read_bus_bits": {"value": 512, "bytes_per_beat": 64, "peak_bw_gb_s": 32.0, "status": "locked_default"},
+    "write_bus_bits": {"value": 512, "bytes_per_beat": 64, "status": "completed_spec"},
+    "write_buffer_beats": 32,
+    "external_channel_sharing": "half_duplex_shared_lpddr5x",
+    "rw_arbitration": "read_priority_with_write_high_watermark_75pct",
+    "outstanding_read_requests": 32
+  },
+  "softmax_fixed_contract": {
+    "algorithm": "online_safe_softmax_2pass",
+    "default_tile_tokens": 128,
+    "supported_tile_tokens": [32, 64, 128],
+    "score_in_dtype": "FP32",
+    "state_dtype": "FP32",
+    "prob_out_dtype": "BF16",
+    "rescale_alpha_dtype": "FP32",
+    "final_inv_l_dtype": "FP32",
+    "exp_approx": {
+      "method": "base2_shift_lut64_pwl",
+      "lut_entries": 64,
+      "max_rel_err_spec": 1.0e-3,
+      "domain": "x <= 0, clamp x < -61.0 -> 0"
+    },
+    "valid_mask_support": true,
+    "shared_rtl_across_all_variants": true
+  },
+  "exploration_variables": {
+    "compute_array_candidates": [
+      {"name": "A256_q4t1d64",   "p_q": 4, "p_t": 1, "p_d": 64,  "macs": 256},
+      {"name": "A512_q4t1d128",  "p_q": 4, "p_t": 1, "p_d": 128, "macs": 512},
+      {"name": "A512_q8t1d64",   "p_q": 8, "p_t": 1, "p_d": 64,  "macs": 512},
+      {"name": "A1024_q8t1d128", "p_q": 8, "p_t": 1, "p_d": 128, "macs": 1024},
+      {"name": "A1024_q4t2d128", "p_q": 4, "p_t": 2, "p_d": 128, "macs": 1024},
+      {"name": "A2048_q8t2d128", "p_q": 8, "p_t": 2, "p_d": 128, "macs": 2048}
+    ],
+    "softmax_throughput_scores_per_cycle": [2, 4, 8, 16],
+    "sram_banking_candidates": [
+      {"name": "B8x64KiB_SP",  "num_banks": 8,  "bank_kib": 64, "port_type": "SP", "bank_width_bits": 64},
+      {"name": "B16x32KiB_SP", "num_banks": 16, "bank_kib": 32, "port_type": "SP", "bank_width_bits": 64},
+      {"name": "B32x16KiB_SP", "num_banks": 32, "bank_kib": 16, "port_type": "SP", "bank_width_bits": 64},
+      {"name": "B8x64KiB_DP",  "num_banks": 8,  "bank_kib": 64, "port_type": "DP", "bank_width_bits": 64}
+    ]
+  },
+  "baseline_pair": {
+    "B0_BF16_Dense": {
+      "kv_format": "native_bf16_pages",
+      "compute_core": "bf16_mac_fp32_acc",
+      "write_path": "bf16_token_append_only",
+      "read_frontend": "shared_read_port_dual_fifo"
+    },
+    "B1_Naive_Asym_KV": {
+      "kv_format": "BF16_32b_SoA_at_3.000_bpe_W1",
+      "compute_core": "naive_dequant_to_bf16_then_same_bf16_mac",
+      "write_path": "naive_standalone_seal_k_transpose_v_stream",
+      "read_frontend": "shared_read_port_dual_fifo",
+      "supports_shared_pa_lut": true
+    }
+  }
+}
